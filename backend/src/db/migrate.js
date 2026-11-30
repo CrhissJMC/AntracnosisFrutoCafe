@@ -138,9 +138,9 @@ async function seed(client) {
   }
   // Descripciones de objetivos anteriores: se actualizan solo si nadie las editó.
   for (const [code, , description] of OBJECTIVES) {
-    const previous = LEGACY_DEFAULTS.objectiveDescriptions[code];
-    if (!previous) continue;
-    await client.query('UPDATE objectives SET description = $3, updated_at = now() WHERE code = $1 AND description = $2', [code, previous, description]);
+    const previous = [LEGACY_DEFAULTS.objectiveDescriptions[code]].flat().filter(Boolean);
+    if (!previous.length) continue;
+    await client.query('UPDATE objectives SET description = $3, updated_at = now() WHERE code = $1 AND description = ANY($2::text[])', [code, previous, description]);
   }
 
   // Matriz de requisitos: se carga si está vacía (cada requisito, ligado a su objetivo por código).

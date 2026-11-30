@@ -22,6 +22,9 @@ export function Footer() {
                 <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/encuesta">Encuesta de usabilidad</Link>
+            </li>
           </ul>
         </nav>
         <div>

@@ -42,6 +42,7 @@ El repositorio contiene el sitio del proyecto (React + Node.js + PostgreSQL), el
 | **Diagnóstico** | `/diagnostico` | Tomar o subir la foto de un fruto, elegir el modelo y ver el resultado con semáforo (sano, revisar o antracnosis), probabilidad, Grad-CAM y recomendación |
 | **Trazabilidad** | `/trazabilidad` | Avance del proyecto: anillo del ciclo del café, objetivos, bitácora con fases SECI y matriz de requisitos |
 | Contacto | `/contacto` | Formulario de contacto |
+| Encuesta | `/encuesta` | Encuesta de usabilidad SUS (10 afirmaciones de 1 a 5), anónima; los resultados se ven en el panel (`/admin/encuesta`) |
 
 ### Roles
 
@@ -49,7 +50,7 @@ El repositorio contiene el sitio del proyecto (React + Node.js + PostgreSQL), el
 - **Usuario registrado:** comenta en el blog, borra sus propios comentarios y **usa el diagnóstico** (cada análisis queda registrado). Toda cuenta nueva tiene el perfil de **productor**: ve solo sus capturas.
 - **Especialista** (perfil del módulo, lo asigna el administrador en `/admin/usuarios`): **valida los diagnósticos** en `/validacion`. El administrador también puede validar; cada validación guarda quién la hizo y con qué perfil.
 - **Notificaciones** (campana en la barra superior, con sesión): cuando una captura queda en «revisar» o los dos modelos no coinciden, se avisa a los especialistas (si no hay ninguno, al administrador) y al autor de la foto. Cuando un especialista o el administrador valida la captura, el autor recibe el resultado y el aviso del especialista queda atendido. Cada aviso lleva al caso: el especialista va a Validación y el autor, a su captura en el Historial. Se actualizan cada minuto y al volver a la pestaña. Son avisos dentro del sitio: no se envían correos.
-- **Historial** (`/historial`): cada usuario ve sus capturas; el especialista y el administrador ven todas. Se filtra por periodo, clase vigente y validación, y se exporta en CSV (separado por «;» para Excel).
+- **Historial** (`/historial`): cada usuario ve sus capturas; el especialista y el administrador ven todas. Quien tomó la foto puede eliminar su captura mientras no esté validada; el administrador, cualquiera (se borran la foto, los diagnósticos, las validaciones y los avisos). Se filtra por periodo, clase vigente y validación, y se exporta en CSV (separado por «;» para Excel).
 - **Tablero** (`/tablero`, especialista y administrador): frutos analizados, incidencia de antracnosis, pendientes de validar y coincidencia del modelo con el especialista; frutos por mes y clase, incidencia mensual y distribución por clase, con una tabla de los datos. Cuenta la clase validada cuando existe; si no, el resultado del modelo. Los gráficos son SVG propios y su paleta se validó para daltonismo.
 
 Todo el contenido vive en la base de datos y se edita desde el panel (`/admin`), sin tocar el código.
@@ -274,6 +275,7 @@ Se ejecuta después de `schema.sql` en cada arranque, sin duplicar nada (informe
 | `clima_diario` | Clima diario de la finca (lluvia, humedad y temperatura de Open-Meteo), como caché; marca los días de pronóstico |
 | `migraciones_aplicadas` | Cargas de contenido que se aplican una sola vez (fichas de manejo, artículos) |
 | `notificaciones` | Avisos dentro del sitio: tipo (`caso_revisar`, `caso_en_revision`, `validacion`), destinatario, captura, mensaje y si se leyó |
+| `encuesta_sus` | Respuestas de la encuesta de usabilidad: tipo de participante, las 10 respuestas (1 a 5), puntaje SUS de 0 a 100 calculado por la API y comentario opcional |
 
 **Validación experta** (decisión del equipo): solo validan los usuarios con perfil `especialista` y el administrador. Las validaciones no se editan ni se borran; una corrección es una validación nueva y vale la más reciente. Un disparador de la base de datos rechaza a cualquier otro usuario, impide editar una validación y toma el nombre del validador de su cuenta, así no se puede falsificar.
 
@@ -339,10 +341,12 @@ Cada nivel solo usa los niveles inferiores (átomos → moléculas → organismo
 | `POST /diagnostico/analizar` (`{ image, model, latitud?, longitud? }`, con `model` = `efficientnet_b0`, `mobilenet_v2` o `ambos`): analiza y registra la captura | usuario registrado |
 | `GET /diagnostico/capturas/:id/imagen`, `POST /diagnostico/capturas/:id/gradcam` | autor de la captura, especialista o admin |
 | `GET /validacion/casos` (`estado` = `pendientes`, `validados` o `todos`), `GET /validacion/casos/:id`, `POST /validacion/casos/:id` (`{ clase_confirmada, comentario }`) | especialista o admin |
+| `DELETE /historial/:id` (borra la captura y su foto) | el autor, si no está validada; el admin, siempre |
 | `GET /historial` (`desde`, `hasta`, `clase`, `estado`, `limit`, `offset`), `GET /historial/:id`, `GET /historial/exportar` (CSV con los mismos filtros) | con sesión: cada usuario ve sus capturas; especialista y admin, todas |
 | `GET /tablero` (`desde`, `hasta`): resumen, incidencia por mes, lluvia y días favorables por mes, y distribución por clase | especialista o admin |
 | `GET /clima`: últimos 7 días, pronóstico de 7 días y nivel de riesgo de antracnosis | público |
 | `GET /notificaciones` (las 20 más recientes y cuántas no se leyeron), `POST /notificaciones/leer` (`{ id }` o todas) | con sesión: cada usuario, solo las suyas |
+| `GET /encuesta/preguntas`, `POST /encuesta` (`participante`, `respuestas` [10], `usoElSistema`, `comentario`); `GET /encuesta/resultados` y `DELETE /encuesta/:id` | público (las respuestas, con límite por IP); resultados y borrado, solo admin |
 | `GET /admin/modelos`, `PATCH /admin/modelos/:id` (`{ activo: true }` o `{ notas }`), `GET /admin/modelos/reentrenamiento` (ZIP con `sano/`, `antracnosis/` y `manifiesto.csv`) | admin |
 | `GET /health` | público (estado de la API y la base de datos) |
 
@@ -368,13 +372,15 @@ El servicio `ml` expone `GET /health` y `POST /predict` **solo en la red interna
 
 | Hecho | Pendiente |
 |---|---|
-| Sitio con blog, panel y contenido editable | Fotos de campo para medir el recall real y RNF04 |
+| Sitio con blog, panel y contenido editable | Reunir las respuestas de la encuesta SUS (página `/encuesta`) |
 | Trazabilidad con SECI y matriz de requisitos | Que EfficientNet-B0 alcance el recall de 85 % |
-| Modelos entrenados con la GPU de la PC: MobileNetV2 v1 con aumento de datos (recomendado, cumple RNF01) y EfficientNet-B0 v0 | Reflejar en el informe (4.3 y Anexo 4) los cambios del módulo |
-| Módulos de diagnóstico, validación, historial, tablero y modelo de diagnóstico | Pruebas: usabilidad (SUS) y fotos de campo (RNF04) |
-| Base de conocimiento: fichas de manejo vinculadas a cada resultado (RF07) | |
+| Modelos entrenados con la GPU de la PC: MobileNetV2 v1 con aumento de datos (recomendado, cumple RNF01) y EfficientNet-B0 v0 | Reentrenar con más variación de luz: el RNF04 no se cumple con sombra ni poca luz |
+| Módulos de diagnóstico, validación, historial, tablero y modelo de diagnóstico | Reflejar en el informe (4.3 y Anexo 4) los cambios del módulo |
+| Base de conocimiento: fichas de manejo vinculadas a cada resultado (RF07) | Trabajo futuro: fotos tomadas en una finca y encuesta a técnicos y productores |
 | Clima de la finca y riesgo de antracnosis (Open-Meteo, sin sensores) | |
 | Casos de prueba CP01–CP10: los diez aprobados, con actas y evidencia en [`pruebas/`](pruebas/LEEME.md) | |
+| Prueba de iluminación simulada (RNF04) en [`datos/evaluaciones/`](datos/evaluaciones/LEEME.md): cumple con sol directo y luz cálida, no con sombra ni poca luz; el sistema avisa si la foto está oscura | |
+| Evaluación heurística de usabilidad (Nielsen) en [`pruebas/evaluacion_heuristica.md`](pruebas/evaluacion_heuristica.md) y encuesta SUS en el sitio | |
 | Publicación con Docker y túnel de Cloudflare | |
 
 ### Historial de cambios

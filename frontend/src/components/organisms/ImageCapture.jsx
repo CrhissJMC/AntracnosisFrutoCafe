@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Button, Icon, Spinner } from '../atoms';
 import { ChipList } from '../molecules';
-import { CAPTURE_GUIDE, prepareImage } from '../../lib/diagnosis.js';
+import { CAPTURE_GUIDE, DARK_PHOTO_LIMIT, photoBrightness, prepareImage } from '../../lib/diagnosis.js';
 import './ImageCapture.css';
 
 /**
@@ -14,13 +14,17 @@ export function ImageCapture({ value, onChange, disabled = false }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [dark, setDark] = useState(false);
 
   const handleFile = async (file) => {
     if (!file) return;
     setError('');
+    setDark(false);
     setBusy(true);
     try {
-      onChange(await prepareImage(file));
+      const image = await prepareImage(file);
+      onChange(image);
+      setDark((await photoBrightness(image).catch(() => 255)) < DARK_PHOTO_LIMIT);
     } catch (err) {
       setError(err.message || 'No se pudo leer la foto.');
     } finally {
@@ -68,6 +72,12 @@ export function ImageCapture({ value, onChange, disabled = false }) {
           {error}
         </p>
       )}
+      {value && dark && (
+        <p className="image-capture__warning" role="status">
+          <Icon name="alert" size={16} /> La foto está oscura. Con sombra o poca luz el modelo pierde frutos enfermos: si puedes,
+          tómala de nuevo con luz de día pareja.
+        </p>
+      )}
       <div className="image-capture__actions">
         <Button variant="secondary" onClick={() => cameraRef.current?.click()} disabled={disabled || busy}>
           <Icon name="camera" size={16} /> Tomar foto
@@ -79,7 +89,15 @@ export function ImageCapture({ value, onChange, disabled = false }) {
       <input ref={cameraRef} type="file" accept="image/jpeg,image/png" capture="environment" onChange={pick} hidden />
       <input ref={fileRef} type="file" accept="image/jpeg,image/png" onChange={pick} hidden />
       {value && (
-        <button type="button" className="image-capture__clear" onClick={() => onChange(null)} disabled={disabled}>
+        <button
+          type="button"
+          className="image-capture__clear"
+          onClick={() => {
+            onChange(null);
+            setDark(false);
+          }}
+          disabled={disabled}
+        >
           Quitar foto
         </button>
       )}

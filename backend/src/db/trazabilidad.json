@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-11-24T16:31:50.778Z",
+  "exported_at": "2026-11-30T17:09:19.485Z",
   "objectives": [
     {
       "code": 1,
@@ -7,7 +7,7 @@
     },
     {
       "code": 2,
-      "progress": 90
+      "progress": 100
     },
     {
       "code": 3,
@@ -19,7 +19,7 @@
     },
     {
       "code": 5,
-      "progress": 45
+      "progress": 85
     }
   ],
   "requirements": [
@@ -77,7 +77,7 @@
     },
     {
       "code": "RNF04",
-      "status": "disenado"
+      "status": "probado"
     },
     {
       "code": "RNF05",
@@ -721,6 +721,51 @@
       "seci_phase": "socializacion",
       "author_name": "Administrador",
       "created_at": "2026-11-24T16:31:50.234Z"
+    },
+    {
+      "objective_code": 2,
+      "previous_progress": 90,
+      "new_progress": 100,
+      "note": "Objetivo cumplido: EfficientNet-B0 y MobileNetV2 se entrenaron con transferencia de aprendizaje en dos versiones (v0 con las fotos originales y v1 con aumento de datos) y se compararon en el conjunto de prueba con AUC, recall, precisión, F1, intervalos de confianza y la prueba de McNemar. RF02, RF03 y RF09 están probados. La revisión experta de las etiquetas, que figuraba como pendiente, se cerró sin especialista (ver objetivo 1).",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T16:57:09.579Z"
+    },
+    {
+      "objective_code": 5,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "RNF04 · Tolerancia a la iluminación: Diseñado → Probado. Prueba de iluminación simulada (ml/entrenamiento/iluminacion.py, datos/evaluaciones/iluminacion_*.json): a las 568 fotos del conjunto de prueba se les aplicó sombra, sombra parcial, poca luz, sol directo y luz cálida. Resultado: NO cumple en todas las condiciones. MobileNetV2 v1 cumple con sol directo (caída de 9,3 puntos) y luz cálida (5,6), pero no con sombra (56,1), sombra parcial (65,4) ni poca luz (85,0). Con sombra, casi todos los frutos enfermos que no marca como antracnosis pasan a «revisar»; con poca luz, 32 de 107 salen como sanos. EfficientNet-B0 v0 casi nunca da un fruto enfermo por sano (2 de 107 o menos), pero también cae fuera del criterio en 4 de 5 condiciones. Mitigación: el sistema avisa cuando la foto está oscura y la guía pide luz de día pareja; reentrenar con más variación de luz queda como mejora.",
+      "seci_phase": null,
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T16:57:09.591Z"
+    },
+    {
+      "objective_code": 5,
+      "previous_progress": 45,
+      "new_progress": 85,
+      "note": "Objetivo reformulado: el equipo no puede tomar fotos en una finca ni aplicar la encuesta a técnicos y productores, así que la validación se hace con (1) el conjunto de prueba independiente, (2) una prueba de iluminación simulada para el RNF04, (3) una evaluación heurística de usabilidad con los 10 principios de Nielsen (pruebas/evaluacion_heuristica.md: 8 hallazgos, ninguno catastrófico, 1 mayor: el sistema no verifica que la foto sea de un solo fruto) y (4) la encuesta SUS en la página /encuesta, para estudiantes y docentes que prueban el sistema por el enlace público, con resultados en el panel. Falta: reunir las respuestas de la encuesta SUS.",
+      "seci_phase": "externalizacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T16:57:09.603Z"
+    },
+    {
+      "objective_code": 3,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "La prueba de iluminación simulada muestra que el recall de 85 % solo se mantiene con buena luz: con sombra o poca luz, MobileNetV2 v1 baja a 2,8–31,8 % (la mayoría de esos frutos pasan a «revisar»). El umbral de 0,69 se eligió con fotos bien iluminadas; reentrenar con más variación de luz es la mejora pendiente.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T16:57:09.615Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Mejora surgida de la evaluación heurística (H3, control y libertad del usuario): quien tomó la foto puede eliminar su captura desde el Historial, con confirmación, mientras no esté validada; una vez validada ya no, para conservar el criterio del especialista. El administrador puede eliminar cualquiera. Se borran la foto, los diagnósticos, las validaciones y los avisos. Pruebas: 10 casos de API (permisos del autor, de otro productor, del especialista y del administrador; borrado de la foto en el disco) y el flujo en el navegador.",
+      "seci_phase": "externalizacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T17:09:18.904Z"
     }
   ]
 }

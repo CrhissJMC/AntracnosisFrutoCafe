@@ -44,3 +44,7 @@ docker compose cp api:/tmp/pruebas/resultados.json pruebas/resultados.json
 ```
 
 El script usa la cuenta de administrador del `.env` y respeta el límite de 20 análisis por minuto, así que tarda unos dos minutos.
+
+## Evaluación heurística de usabilidad
+
+[`evaluacion_heuristica.md`](evaluacion_heuristica.md): inspección del sistema con los 10 principios de Nielsen (30/11/2026). Resultado: 8 hallazgos, de los cuales 1 es mayor, 3 son menores y 4 son cosméticos; ninguno es catastrófico. Complementa la encuesta SUS de la página `/encuesta`, cuyos resultados se ven en el panel, en Encuesta SUS.

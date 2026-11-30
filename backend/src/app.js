@@ -20,6 +20,7 @@ import dashboardRoutes from './routes/dashboard.js';
 import climaRoutes from './routes/clima.js';
 import notificacionesRoutes from './routes/notificaciones.js';
 import modelRoutes from './routes/models.js';
+import encuestaRoutes from './routes/encuesta.js';
 
 export function createApp() {
   const app = express();
@@ -89,6 +90,7 @@ export function createApp() {
   app.use('/api/tablero', dashboardRoutes);
   app.use('/api/clima', climaRoutes);
   app.use('/api/notificaciones', notificacionesRoutes);
+  app.use('/api/encuesta', encuestaRoutes);
 
   app.use('/api', (req, res, next) => next(new HttpError(404, 'Ruta no encontrada')));
   app.use(errorHandler);

@@ -1,0 +1,19 @@
+.survey { display: flex; flex-direction: column; gap: var(--space-5); max-width: 760px; }
+.survey--done { align-items: flex-start; }
+.survey__scale-hint { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.survey__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.survey__item fieldset { min-width: 0; margin: 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.survey__item.is-missing fieldset { border-color: var(--color-brand); box-shadow: inset 3px 0 0 var(--color-brand); }
+.survey__item legend { float: left; width: 100%; padding: 0; margin-bottom: var(--space-3); font-weight: 600; line-height: 1.45; }
+.survey__num { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--color-surface-tint); font-size: var(--text-xs); font-weight: 700; }
+.survey__options { clear: both; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); }
+.survey__option { position: relative; display: block; }
+.survey__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.survey__option span { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius); font-weight: 700; transition: background var(--duration) var(--ease-out); }
+.survey__option input:checked + span { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.survey__option input:focus-visible + span { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+@media (hover: hover) {
+  .survey__option input:not(:checked):hover + span { background: var(--color-surface-tint); }
+}
+.survey__ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--text-xs); color: var(--color-text-muted); }
+.survey__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

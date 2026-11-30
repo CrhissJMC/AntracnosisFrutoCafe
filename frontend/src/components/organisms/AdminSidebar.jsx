@@ -13,6 +13,7 @@ export const ADMIN_LINKS = [
   { to: '/admin/mensajes', label: 'Mensajes', icon: 'inbox' },
   { to: '/admin/usuarios', label: 'Usuarios', icon: 'users' },
   { to: '/admin/modelo', label: 'Modelo de diagnóstico', icon: 'scan' },
+  { to: '/admin/encuesta', label: 'Encuesta SUS', icon: 'check' },
 ];
 
 export function AdminSidebar({ open, onNavigate, onLogout }) {

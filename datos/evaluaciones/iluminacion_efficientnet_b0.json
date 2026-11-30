@@ -1,0 +1,132 @@
+{
+  "modelo": "efficientnet_b0",
+  "version": "v0-preliminar",
+  "fecha": "2026-11-30T16:53:53",
+  "umbrales": {
+    "inferior": 0.04,
+    "superior": 0.8
+  },
+  "criterio": "RNF04: el recall de antracnosis no cae más de 10 puntos respecto de las fotos originales",
+  "condiciones": {
+    "original": {
+      "n": 568,
+      "auc": 0.96,
+      "perdida_logaritmica": 0.2682,
+      "matriz_confusion": {
+        "VP": 88,
+        "FP": 32,
+        "FN": 19,
+        "VN": 429
+      },
+      "recall_antracnosis": 0.8224,
+      "precision_antracnosis": 0.7333,
+      "f1_antracnosis": 0.7753,
+      "exactitud": 0.9102,
+      "porcentaje_revisar": 22.01,
+      "antracnosis_dadas_por_sanas": 2,
+      "cumple_RNF01": false
+    },
+    "sombra": {
+      "n": 568,
+      "auc": 0.9525,
+      "perdida_logaritmica": 0.2186,
+      "matriz_confusion": {
+        "VP": 52,
+        "FP": 8,
+        "FN": 55,
+        "VN": 453
+      },
+      "recall_antracnosis": 0.486,
+      "precision_antracnosis": 0.8667,
+      "f1_antracnosis": 0.6228,
+      "exactitud": 0.8891,
+      "porcentaje_revisar": 27.29,
+      "antracnosis_dadas_por_sanas": 2,
+      "cumple_RNF01": false,
+      "caida_recall_puntos": 33.6,
+      "cumple_RNF04": false
+    },
+    "sombra_parcial": {
+      "n": 568,
+      "auc": 0.9479,
+      "perdida_logaritmica": 0.2288,
+      "matriz_confusion": {
+        "VP": 38,
+        "FP": 4,
+        "FN": 69,
+        "VN": 457
+      },
+      "recall_antracnosis": 0.3551,
+      "precision_antracnosis": 0.9048,
+      "f1_antracnosis": 0.5101,
+      "exactitud": 0.8715,
+      "porcentaje_revisar": 32.04,
+      "antracnosis_dadas_por_sanas": 2,
+      "cumple_RNF01": false,
+      "caida_recall_puntos": 46.7,
+      "cumple_RNF04": false
+    },
+    "poca_luz": {
+      "n": 568,
+      "auc": 0.9351,
+      "perdida_logaritmica": 0.2616,
+      "matriz_confusion": {
+        "VP": 48,
+        "FP": 12,
+        "FN": 59,
+        "VN": 449
+      },
+      "recall_antracnosis": 0.4486,
+      "precision_antracnosis": 0.8,
+      "f1_antracnosis": 0.5749,
+      "exactitud": 0.875,
+      "porcentaje_revisar": 37.15,
+      "antracnosis_dadas_por_sanas": 2,
+      "cumple_RNF01": false,
+      "caida_recall_puntos": 37.4,
+      "cumple_RNF04": false
+    },
+    "sol_directo": {
+      "n": 568,
+      "auc": 0.9544,
+      "perdida_logaritmica": 0.2666,
+      "matriz_confusion": {
+        "VP": 81,
+        "FP": 29,
+        "FN": 26,
+        "VN": 432
+      },
+      "recall_antracnosis": 0.757,
+      "precision_antracnosis": 0.7364,
+      "f1_antracnosis": 0.7465,
+      "exactitud": 0.9032,
+      "porcentaje_revisar": 25.88,
+      "antracnosis_dadas_por_sanas": 1,
+      "cumple_RNF01": false,
+      "caida_recall_puntos": 6.5,
+      "cumple_RNF04": true
+    },
+    "luz_calida": {
+      "n": 568,
+      "auc": 0.9555,
+      "perdida_logaritmica": 0.2103,
+      "matriz_confusion": {
+        "VP": 50,
+        "FP": 9,
+        "FN": 57,
+        "VN": 452
+      },
+      "recall_antracnosis": 0.4673,
+      "precision_antracnosis": 0.8475,
+      "f1_antracnosis": 0.6024,
+      "exactitud": 0.8838,
+      "porcentaje_revisar": 31.51,
+      "antracnosis_dadas_por_sanas": 2,
+      "cumple_RNF01": false,
+      "caida_recall_puntos": 35.5,
+      "cumple_RNF04": false
+    }
+  },
+  "peor_caida_puntos": 46.7,
+  "cumple_RNF04": false
+}

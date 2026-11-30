@@ -226,3 +226,15 @@ SELECT c.id AS captura_id, c.imagen, v.clase_confirmada AS clase, v.perfil_valid
 FROM capturas c
 JOIN v_validacion_vigente v ON v.captura_id = c.id
 WHERE v.clase_confirmada IN ('sano', 'antracnosis');
+
+-- Encuesta de usabilidad SUS (objetivo 5, Anexo 4) -----------------------------
+-- Diez respuestas de 1 a 5; el puntaje (0 a 100) lo calcula la API con la fórmula de Brooke (1996).
+CREATE TABLE IF NOT EXISTS encuesta_sus (
+  id            SERIAL PRIMARY KEY,
+  participante  VARCHAR(12)   NOT NULL CHECK (participante IN ('estudiante', 'docente', 'otro')),
+  respuestas    SMALLINT[]    NOT NULL CHECK (array_length(respuestas, 1) = 10 AND 1 <= ALL (respuestas) AND 5 >= ALL (respuestas)),
+  puntaje       NUMERIC(5,1)  NOT NULL CHECK (puntaje BETWEEN 0 AND 100),
+  comentario    VARCHAR(1000) NOT NULL DEFAULT '',
+  usuario_id    INTEGER       REFERENCES users(id) ON DELETE SET NULL,
+  created_at    TIMESTAMPTZ   NOT NULL DEFAULT now()
+);

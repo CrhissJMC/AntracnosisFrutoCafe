@@ -1,6 +1,9 @@
+import { unlink } from 'node:fs/promises';
+import path from 'node:path';
 import { Router } from 'express';
-import { query } from '../db/pool.js';
-import { asyncHandler, notFound, parseId } from '../lib/http.js';
+import { query, withTransaction } from '../db/pool.js';
+import { asyncHandler, HttpError, notFound, parseId } from '../lib/http.js';
+import { CAPTURES_DIR } from './diagnosis.js';
 import { captureDetail, historyFilters, historyWhere, seesAllCaptures } from '../lib/capturas.js';
 import { canSeeCapture } from '../lib/modulo.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -106,8 +109,37 @@ router.get(
   asyncHandler(async (req, res) => {
     const capture = await captureDetail(parseId(req.params.id, 'Captura'));
     if (!canSeeCapture(req.user, capture)) throw notFound('Captura');
+    // Misma regla que DELETE: el autor, mientras no esté validada; el administrador, siempre.
+    capture.puede_eliminar = req.user.role === 'admin' || (capture.autor_id === req.user.id && capture.historial.length === 0);
     delete capture.autor_id;
     res.json({ captura: capture });
+  }),
+);
+
+// DELETE /api/historial/:id — eliminar una captura con su foto, sus diagnósticos y sus avisos.
+// El autor puede eliminar la suya mientras no esté validada (una foto tomada por error);
+// el administrador puede eliminar cualquiera (también se borran sus validaciones).
+router.delete(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    const id = parseId(req.params.id, 'Captura');
+    const isAdmin = req.user.role === 'admin';
+    const imagen = await withTransaction(async (client) => {
+      const { rows } = await client.query(
+        `SELECT c.autor_id, c.imagen, EXISTS (SELECT 1 FROM validaciones v WHERE v.captura_id = c.id) AS validada
+           FROM capturas c WHERE c.id = $1 FOR UPDATE`,
+        [id],
+      );
+      const c = rows[0];
+      if (!c || (!isAdmin && c.autor_id !== req.user.id && !canSeeCapture(req.user, c))) throw notFound('Captura');
+      if (!isAdmin && c.autor_id !== req.user.id) throw new HttpError(403, 'Solo quien tomó la foto o el administrador pueden eliminar la captura.');
+      if (!isAdmin && c.validada) throw new HttpError(409, 'La captura ya fue validada por un especialista: ya no se puede eliminar.');
+      await client.query('DELETE FROM capturas WHERE id = $1', [id]);
+      return c.imagen;
+    });
+    // La foto se borra después de confirmar la transacción (si falla, queda un archivo huérfano, no un registro sin foto).
+    if (imagen) await unlink(path.join(CAPTURES_DIR, imagen)).catch(() => {});
+    res.status(204).end();
   }),
 );
 

@@ -106,10 +106,11 @@ export const LEGACY_DEFAULTS = {
     2: 'Entrenar y comparar redes neuronales convolucionales mediante transferencia de aprendizaje para reconocer los patrones visuales de la enfermedad en la piel del fruto.',
     3: 'Ajustar los hiperparámetros y el umbral de decisión del modelo para alcanzar un recall mínimo de 85 % en frutos con infección incipiente.',
     4: 'Desarrollar la validación experta, la base de recomendaciones y el tablero de incidencia, integrados con el clasificador en la aplicación web.',
-    5: 'Evaluar el desempeño del modelo con imágenes tomadas en campo y la usabilidad del sistema con técnicos y productores.',
+    5: ['Evaluar el desempeño del modelo con imágenes tomadas en campo y la usabilidad del sistema con técnicos y productores.', 'Evaluar el desempeño del modelo con un conjunto de prueba independiente y con fotos de la finca, y la usabilidad del sistema con estudiantes y docentes de la UNTRM.'],
   },
   // Descripciones anteriores de la matriz de requisitos (código → texto): igual que los objetivos.
   requirementDescriptions: {
+    RNF04: 'El recall en fotos de campo con sombra o sol directo no baja más de 10 puntos respecto del conjunto de prueba.',
     RF03: 'Clasificar el fruto como sano, con infección incipiente o con infección avanzada (EfficientNet-B0 o MobileNetV2).',
     RF04: 'Mostrar la categoría, el nivel de confianza, el semáforo y la recomendación asociada.',
     RF06: 'Permitir que el agrónomo confirme o corrija un diagnóstico y lo comente.',
@@ -132,7 +133,7 @@ export const OBJECTIVES = [
   [2, 'Entrenar el modelo de deep learning', 'Entrenar y comparar dos redes neuronales convolucionales preentrenadas, EfficientNet-B0 y MobileNetV2, mediante transferencia de aprendizaje para reconocer los patrones visuales de la enfermedad en la piel del fruto.'],
   [3, 'Maximizar la sensibilidad del diagnóstico', 'Ajustar los hiperparámetros y los umbrales de decisión del modelo para alcanzar un recall mínimo de 85 % en frutos con antracnosis.'],
   [4, 'Implementar los módulos de gestión del conocimiento', 'Desarrollar la validación experta, la base de conocimiento y el tablero de incidencia, integrados con el clasificador en el sitio web del proyecto.'],
-  [5, 'Validar el sistema', 'Evaluar el desempeño del modelo con un conjunto de prueba independiente y con fotos de la finca, y la usabilidad del sistema con estudiantes y docentes de la UNTRM.'],
+  [5, 'Validar el sistema', 'Evaluar el desempeño del modelo con un conjunto de prueba independiente, incluida su tolerancia a cambios de iluminación simulados, y la usabilidad del sistema mediante una evaluación heurística y el cuestionario SUS.'],
 ];
 
 export const CONTENT_ITEMS = [
@@ -366,7 +367,8 @@ const LIMITACIONES_V2 = [
   ['limitaciones', 'Clima estimado, no medido', 'El riesgo climático usa datos de Open-Meteo calculados por modelos meteorológicos para una zona de algunos kilómetros, no medidos en la parcela; en la montaña el clima cambia en poca distancia. La regla de riesgo es conocimiento experto con umbrales editables, no un modelo entrenado, y no entra al modelo de las fotos.'],
 ];
 
-export const METHOD_ITEMS = [
+// v6 (24/11/2026): antes de reformular la validación (sin fotos de finca: iluminación simulada, heurística y SUS).
+const METHOD_ITEMS_V6 = [
   // El problema
   ['problema', 'El café importa', 'Es una actividad productiva clave para muchas comunidades rurales; las enfermedades afectan el rendimiento y la calidad de la cosecha.'],
   ['problema', 'Antracnosis', 'Enfermedad causada por hongos del género Colletotrichum: produce lesiones oscuras y hundidas que pueden necrosar, tumbar o momificar la cereza.'],
@@ -432,6 +434,20 @@ export const METHOD_ITEMS = [
   ['limitaciones', 'Clima estimado, no medido', 'El riesgo climático usa datos de Open-Meteo calculados por modelos meteorológicos para una zona de algunos kilómetros, no medidos en la parcela; en la montaña el clima cambia en poca distancia. La regla de riesgo es conocimiento experto con umbrales editables, no un modelo entrenado, y no entra al modelo de las fotos.'],
 ];
 
+// Versión vigente (30/11/2026): validación con iluminación simulada, evaluación heurística y encuesta SUS.
+const METHOD_TEXTS_V7 = {
+  'flujo|Evaluación': (b) => b.replace('Luego, mapas Grad-CAM y una prueba local con al menos 100 fotos de frutos tomadas en la finca.', 'Luego, mapas Grad-CAM, una prueba de iluminación simulada (sombra, sombra parcial, poca luz, sol directo y luz cálida) sobre el mismo conjunto de prueba, una evaluación heurística de usabilidad con los 10 principios de Nielsen y la encuesta SUS.'),
+  'alcance|Incluye': (b) => b.replace('Prueba local con fotos de la finca y prueba de usabilidad (SUS), de octubre a diciembre de 2026', 'Validación con el conjunto de prueba, prueba de iluminación simulada, evaluación heurística y encuesta de usabilidad (SUS) con estudiantes y docentes, de octubre a diciembre de 2026'),
+  'alcance|No incluye': (b) => b.replace('Reemplazo del diagnóstico de laboratorio', 'Prueba con fotos tomadas en una finca y encuesta a técnicos y productores (trabajo futuro)\nReemplazo del diagnóstico de laboratorio'),
+  'estado|Validación del sistema': () => 'Casi listo. Hecho: casos de prueba CP01–CP10 (los diez aprobados); evaluación en el conjunto de prueba independiente; prueba de iluminación simulada (RNF04): con MobileNetV2 v1 el recall se mantiene con sol directo y luz cálida, pero cae con sombra y poca luz, por eso el sistema avisa cuando la foto está oscura; evaluación heurística con los 10 principios de Nielsen (8 hallazgos, ninguno catastrófico); y encuesta SUS en la página /encuesta. Falta: reunir las respuestas de la encuesta SUS. Sin acceso a una finca, la prueba con fotos de campo queda como trabajo futuro.',
+};
+const LIMITACION_ILUMINACION = ['limitaciones', 'Sensible a la iluminación', 'En la prueba de iluminación simulada, MobileNetV2 v1 mantiene el recall con sol directo (78,5 %) y luz cálida (82,2 %), pero con sombra o poca luz cae de 87,9 % a entre 2,8 % y 31,8 %. Con sombra, la mayoría de esos frutos pasan a «revisar»; con poca luz, 32 de 107 salen como sanos. El sistema avisa cuando la foto está oscura, y reentrenar con más variación de luz queda como mejora.'];
+export const METHOD_ITEMS = METHOD_ITEMS_V6.flatMap((i) => {
+  const t = METHOD_TEXTS_V7[`${i[0]}|${i[1]}`];
+  const item = t ? [i[0], i[1], t(i[2])] : i;
+  return i[0] === 'limitaciones' && i[1] === 'Modelos sin validar en campo' ? [item, LIMITACION_ILUMINACION] : [item];
+});
+
 // v5: Arquitectura, métricas y alcance antes de describir la v1 y las funciones de gestión del conocimiento
 // (solo esas secciones; se actualizan si nadie las editó).
 const METHOD_ITEMS_V5_TEXTS = {
@@ -440,7 +456,7 @@ const METHOD_ITEMS_V5_TEXTS = {
   'flujo|Entrenamiento': 'Transferencia de aprendizaje en dos fases con Adam (primero solo la cabeza y luego las últimas capas de la red), pesos por clase y parada temprana según la AUC de validación, con la GPU RTX 4060 de la PC del equipo. Una neurona sigmoide entrega la probabilidad de antracnosis y dos umbrales, elegidos con validación, la convierten en sano, revisar o antracnosis.',
   'alcance|Incluye': 'Clasificación de frutos individuales en sano o antracnosis, con el estado «revisar» para los casos dudosos\nEntrenamiento y comparación de EfficientNet-B0 y MobileNetV2 con transferencia de aprendizaje\nMódulo web de diagnóstico, validación experta y tablero de incidencia para productor, especialista y administrador\nPrueba local con fotos de la finca y prueba de usabilidad (SUS), de octubre a diciembre de 2026',
 };
-const METHOD_ITEMS_V5 = METHOD_ITEMS.filter(([s, t]) => ['flujo', 'alcance'].includes(s) || (s === 'metricas' && !['AUC', 'Casos «revisar»'].includes(t))).map(
+const METHOD_ITEMS_V5 = METHOD_ITEMS_V6.filter(([s, t]) => ['flujo', 'alcance'].includes(s) || (s === 'metricas' && !['AUC', 'Casos «revisar»'].includes(t))).map(
   ([s, t, b]) => [s, t, METHOD_ITEMS_V5_TEXTS[`${s}|${t}`] ?? b],
 );
 
@@ -1010,6 +1026,7 @@ export const LEGACY_METHOD_VERSIONS = [
   TECNOLOGIAS_LIMITACIONES_V1,
   FLUJO_V1,
   METHOD_ITEMS_V5,
+  METHOD_ITEMS_V6,
   ESTADO_ITEMS_V17,
   // Alcance cuando existía el perfil «propietario»
   METHOD_ITEMS_V5.map((i) =>
@@ -1037,7 +1054,7 @@ export const REQUIREMENTS = [
   ['RNF01', 'Sensibilidad del modelo', 'Recall de al menos 85 % en la clase antracnosis, medido en el conjunto de prueba.', 3, 'Modelo', 'Evaluación en el conjunto de prueba', null, 'pendiente'],
   ['RNF02', 'Tiempo de respuesta', 'El diagnóstico tarda como máximo 3 segundos desde el envío de la foto.', 4, 'Servicio del modelo', 'Prueba de rendimiento (30 imágenes)', null, 'pendiente'],
   ['RNF03', 'Ejecución local', 'El sistema se ejecuta en contenedores Docker y el modelo se entrena con la GPU de la PC del equipo, sin servicios de nube pagados.', 4, 'Infraestructura', 'Despliegue con Docker Compose', null, 'implementado'],
-  ['RNF04', 'Tolerancia a la iluminación', 'El recall en fotos de campo con sombra o sol directo no baja más de 10 puntos respecto del conjunto de prueba.', 5, 'Modelo', 'Prueba con fotos de campo', null, 'pendiente'],
+  ['RNF04', 'Tolerancia a la iluminación', 'El recall en las fotos del conjunto de prueba con iluminación simulada (sombra, sombra parcial, poca luz, sol directo y luz cálida) no baja más de 10 puntos respecto de las fotos originales.', 5, 'Modelo', 'Prueba de iluminación simulada', null, 'pendiente'],
   ['RNF05', 'Interfaz simplificada', 'Resultado con semáforo: verde (sano), ámbar (revisar: el modelo no está seguro) y rojo (antracnosis).', 4, 'Nuevo diagnóstico', 'CP04', null, 'disenado'],
   ['RNF06', 'Seguridad', 'Acceso con usuario y contraseña cifrada; permisos según rol y perfil.', 4, 'Sitio y API', 'Prueba de permisos por rol', null, 'implementado'],
   ['RNF07', 'Mantenibilidad', 'Código modular, documentado y versionado en GitHub.', 4, 'Repositorio', 'Revisión del repositorio', null, 'implementado'],

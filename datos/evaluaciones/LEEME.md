@@ -68,3 +68,26 @@ Comparación pareada en las mismas 568 fotos de prueba (`comparacion_v0_v1.json`
   porque el modelo ve muchas variantes de las mismas fotos. La brecha de AUC sigue siendo pequeña (0,03).
 - **Entrenamiento:** el ajuste fino de MobileNetV2 falló dos veces con `CUDNN_STATUS_EXECUTION_FAILED` y funcionó sin el
   compilador XLA (`entrenar.py --sin-xla`).
+
+## Prueba de iluminación simulada (RNF04), 30/11/2026
+
+Sin acceso a una finca, el RNF04 se midió con `ml/entrenamiento/iluminacion.py`. Las 568 fotos del conjunto de prueba se transformaron para imitar cinco condiciones de luz, y se comparó el recall con el de las fotos originales. Criterio: el recall no cae más de 10 puntos.
+
+| Archivo | Qué es |
+|---|---|
+| `iluminacion_mobilenet_v2.json` | MobileNetV2 v1-aumento (versión activa) en cada condición |
+| `iluminacion_efficientnet_b0.json` | EfficientNet-B0 v0-preliminar (versión activa) en cada condición |
+| `iluminacion_ejemplos/` | Un fruto con antracnosis en cada condición |
+
+Recall de antracnosis (en paréntesis, frutos enfermos clasificados como sanos, de 107):
+
+| Condición | MobileNetV2 v1 | EfficientNet-B0 v0 |
+|---|---|---|
+| Original | 87,9 % (2) | 82,2 % (2) |
+| Sombra (brillo × 0,55) | 31,8 % (4) — no cumple | 48,6 % (2) — no cumple |
+| Sombra parcial | 22,4 % (10) — no cumple | 35,5 % (2) — no cumple |
+| Poca luz (brillo × 0,35 y ruido) | 2,8 % (32) — no cumple | 44,9 % (2) — no cumple |
+| Sol directo (brillo × 1,5) | 78,5 % (2) — cumple | 75,7 % (1) — cumple |
+| Luz cálida | 82,2 % (2) — cumple | 46,7 % (2) — no cumple |
+
+La AUC baja poco (MobileNetV2: de 0,972 a entre 0,883 y 0,968): el modelo sigue ordenando bien los frutos, pero con poca luz sus probabilidades bajan y no llegan al umbral de 0,69. Por eso, con sombra, la mayoría de los frutos enfermos pasan a «revisar». Como mitigación, el sistema avisa cuando la foto está oscura (brillo medio menor que 60 de 255). Reentrenar con más variación de luz queda como mejora.

@@ -198,6 +198,14 @@ export function DiagnosisPage() {
             </Alert>
           )}
           <DiagnosisPanel status={status} error={error} response={response} photo={photo} descriptions={descriptions} />
+          {status === 'done' && (
+            <Callout label="Encuesta de usabilidad">
+              <p>¿Nos ayudas a validar el sistema? Son 10 preguntas y unos 3 minutos.</p>
+              <Button to="/encuesta" size="sm" variant="secondary">
+                Responder la encuesta
+              </Button>
+            </Callout>
+          )}
         </div>
       }
     />

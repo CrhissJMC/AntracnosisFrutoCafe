@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Icon, Input, Select, Spinner, Text } from '../components/atoms';
-import { Alert, Callout, EmptyState } from '../components/molecules';
+import { Alert, Callout, ConfirmButton, EmptyState } from '../components/molecules';
 import { CaptureView, ModuleTabs, PageHero, Section, ValidationHistory } from '../components/organisms';
 import { MainLayout } from '../components/templates';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -154,7 +154,15 @@ function HistoryWorkspace({ user }) {
         </div>
         <div className="vx-card vx-detail">
           {selected ? (
-            <HistoryDetail key={selected} id={selected} user={user} />
+            <HistoryDetail
+              key={selected}
+              id={selected}
+              user={user}
+              onDeleted={() => {
+                setSelected(null);
+                list.reload();
+              }}
+            />
           ) : (
             <EmptyState icon="image" title="Elige una captura">
               Selecciona una captura de la lista para ver su detalle.
@@ -166,7 +174,8 @@ function HistoryWorkspace({ user }) {
   );
 }
 
-function HistoryDetail({ id, user }) {
+function HistoryDetail({ id, user, onDeleted }) {
+  const [deleteError, setDeleteError] = useState('');
   const detail = useAsync(() => api.get(`/historial/${id}`).then((d) => d.captura), [id]);
   if (detail.loading && !detail.data) return <Spinner label="Cargando captura" />;
   if (detail.error) return <Alert tone="error">{detail.error.message}</Alert>;
@@ -182,6 +191,32 @@ function HistoryDetail({ id, user }) {
         </div>
       )}
       <ValidationHistory history={c.historial} />
+      {c.puede_eliminar && (
+        <div className="vx-delete">
+          <ConfirmButton
+            icon="trash"
+            variant="secondary"
+            confirmText="¿Eliminar? No se puede deshacer"
+            onConfirm={async () => {
+              setDeleteError('');
+              try {
+                await api.del(`/historial/${c.id}`);
+                onDeleted();
+              } catch (err) {
+                setDeleteError(err.message);
+              }
+            }}
+          >
+            Eliminar captura
+          </ConfirmButton>
+          <Text size="sm" className="vx-delete__hint">
+            {c.historial.length
+              ? 'Como administrador puedes eliminarla aunque esté validada: se borran también su foto y sus validaciones.'
+              : 'Si la foto se tomó por error, puedes eliminarla mientras no esté validada: se borran la foto y su resultado.'}
+          </Text>
+          {deleteError && <Alert tone="error">{deleteError}</Alert>}
+        </div>
+      )}
     </div>
   );
 }

@@ -101,6 +101,28 @@ export const MAX_FILE_BYTES = 8 * 1024 * 1024;
  * Reduce la foto a `max` px por lado y la vuelve a codificar como JPEG.
  * Así se sube más rápido por datos móviles y se eliminan los metadatos EXIF (incluida la ubicación GPS).
  */
+/**
+ * Brillo medio de la foto (luminancia de 0 a 255, en una copia de 64 × 64 px).
+ * En la prueba de iluminación simulada (RNF04), el recall cae mucho con sombra y poca luz: por debajo de
+ * DARK_PHOTO_LIMIT se avisa al usuario. Ese límite marca cerca del 3 % de las fotos originales del conjunto
+ * de prueba y la mayoría de las fotos con poca luz.
+ */
+export const DARK_PHOTO_LIMIT = 60;
+export async function photoBrightness(dataUrl) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, 64, 64);
+  const d = ctx.getImageData(0, 0, 64, 64).data;
+  let sum = 0;
+  for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  return sum / (d.length / 4);
+}
+
 export async function prepareImage(file, max = 1024) {
   if (!ACCEPTED_TYPES.includes(file.type)) throw new Error('Usa una foto JPG o PNG.');
   if (file.size > MAX_FILE_BYTES) throw new Error('La foto supera los 8 MB.');
