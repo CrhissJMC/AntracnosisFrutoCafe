@@ -2,12 +2,12 @@ import { Heading } from '../atoms';
 import './Section.css';
 
 /** Contenedor de sección con título opcional. tone: default | alt | dark */
-export function Section({ title, titleTone = 'brand', tone = 'default', children, className = '', id }) {
+export function Section({ title, titleTone = 'default', tone = 'default', children, className = '', id }) {
   return (
     <section className={`section section--${tone} ${className}`} id={id} aria-labelledby={title && id ? `${id}-title` : undefined}>
       <div className="container">
         {title && (
-          <Heading id={id ? `${id}-title` : undefined} size="lg" tone={tone === 'dark' ? 'inverse' : titleTone} className="section__title">
+          <Heading id={id ? `${id}-title` : undefined} size="xl" tone={tone === 'dark' ? 'inverse' : titleTone} className="section__title">
             {title}
           </Heading>
         )}

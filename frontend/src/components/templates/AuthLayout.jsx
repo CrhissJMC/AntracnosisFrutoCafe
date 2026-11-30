@@ -8,7 +8,7 @@ export function AuthLayout({ children }) {
   return (
     <div className="auth-layout">
       <div className="auth-layout__aside" style={settings.hero_image ? { '--auth-image': `url("${encodeURI(settings.hero_image)}")` } : undefined}>
-        <Logo tone="inverse" name={settings.site_name || 'Proyecto Antracnosis'} />
+        <Logo tone="inverse" name={settings.site_name || 'DiagnostiCafé'} />
         <div>
           <p className="auth-layout__quote">Del conocimiento a la parcela.</p>
           <Text tone="inverse-muted" size="sm">
@@ -18,7 +18,7 @@ export function AuthLayout({ children }) {
       </div>
       <main className="auth-layout__main page-enter">
         <div className="auth-layout__mobile-logo">
-          <Logo name={settings.site_name || 'Proyecto Antracnosis'} />
+          <Logo name={settings.site_name || 'DiagnostiCafé'} />
         </div>
         <div className="auth-layout__card">{children}</div>
       </main>

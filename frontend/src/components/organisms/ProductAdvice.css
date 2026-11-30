@@ -1,5 +1,11 @@
-.product-advice { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-left: 4px solid var(--pa-color, var(--color-brand)); border-radius: var(--radius); background: var(--color-surface); }
+.product-advice { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-1) var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-left: 4px solid var(--pa-color, var(--color-brand)); border-radius: var(--radius); background: var(--color-surface); }
 .product-advice__title { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; font-size: var(--text-sm); font-weight: 700; }
 .product-advice__class { color: var(--pa-color, var(--color-text)); }
 .product-advice__list { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); line-height: 1.5; overflow-wrap: anywhere; }
 .product-advice__note { color: var(--color-text-muted); }
+/* Plegable (H8 de la evaluación heurística): cerrado, para que el resultado y «qué hacer» queden arriba */
+.product-advice > summary, .kb-links > summary { min-height: var(--tap); cursor: pointer; list-style: none; }
+.product-advice > summary::-webkit-details-marker, .kb-links > summary::-webkit-details-marker { display: none; }
+.product-advice > summary::after, .kb-links > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform var(--duration) var(--ease-out); }
+.product-advice[open] > summary::after, .kb-links[open] > summary::after { transform: rotate(225deg); }
+.product-advice:not([open]), .kb-links:not([open]) { padding-bottom: var(--space-1); }

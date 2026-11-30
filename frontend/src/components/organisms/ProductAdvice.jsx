@@ -14,10 +14,10 @@ export function ProductAdvice({ clase }) {
   const cls = healthClass(clase);
 
   return (
-    <section className="product-advice" style={{ '--pa-color': cls?.color }} aria-label={`Productos de apoyo: ${cls?.short ?? clase}`}>
-      <p className="product-advice__title">
+    <details className="product-advice" style={{ '--pa-color': cls?.color }} aria-label={`Productos de apoyo: ${cls?.short ?? clase}`}>
+      <summary className="product-advice__title">
         <Icon name="layers" size={16} /> Productos y abonos de apoyo · <span className="product-advice__class">{cls?.short ?? clase}</span>
-      </p>
+      </summary>
       <ul className="product-advice__list">
         {lines.map(({ label, text }, i) => (
           <li key={i}>
@@ -30,6 +30,6 @@ export function ProductAdvice({ clase }) {
         Recomendaciones generales y sin dosis: la dosis la fija la etiqueta del producto registrado, y el plan, un
         ingeniero agrónomo.
       </Text>
-    </section>
+    </details>
   );
 }

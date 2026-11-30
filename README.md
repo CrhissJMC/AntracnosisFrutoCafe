@@ -1,4 +1,4 @@
-# Proyecto Antracnosis
+# DiagnostiCafé · Antracnosis en el fruto del café
 
 **Gestión del conocimiento utilizando un modelo de deep learning para la detección de antracnosis en frutos de café mediante imágenes digitales.**
 
@@ -43,6 +43,8 @@ El repositorio contiene el sitio del proyecto (React + Node.js + PostgreSQL), el
 | **Trazabilidad** | `/trazabilidad` | Avance del proyecto: anillo del ciclo del café, objetivos, bitácora con fases SECI y matriz de requisitos |
 | Contacto | `/contacto` | Formulario de contacto |
 | Encuesta | `/encuesta` | Encuesta de usabilidad SUS (10 afirmaciones de 1 a 5), anónima; los resultados se ven en el panel (`/admin/encuesta`) |
+| Ayuda | `/ayuda` | Preguntas frecuentes: qué significa cada resultado, cómo tomar la foto, perfiles, privacidad, cómo ser especialista |
+| Mi perfil | `/perfil` | Cada usuario ve y edita sus datos (nombre, correo, lugar, presentación), su foto y su contraseña, ve su actividad, postula como especialista y puede darse de baja. Panel: `/admin/especialistas` para revisar las postulaciones y ver a los especialistas activos |
 
 ### Roles
 
@@ -276,6 +278,7 @@ Se ejecuta después de `schema.sql` en cada arranque, sin duplicar nada (informe
 | `migraciones_aplicadas` | Cargas de contenido que se aplican una sola vez (fichas de manejo, artículos) |
 | `notificaciones` | Avisos dentro del sitio: tipo (`caso_revisar`, `caso_en_revision`, `validacion`), destinatario, captura, mensaje y si se leyó |
 | `encuesta_sus` | Respuestas de la encuesta de usabilidad: tipo de participante, las 10 respuestas (1 a 5), puntaje SUS de 0 a 100 calculado por la API y comentario opcional |
+| `postulaciones` | Postulaciones a especialista: profesión, institución, especialidad, años de experiencia, motivación y enlace; estado (pendiente, aprobada, rechazada o retirada), respuesta y quién la revisó. Una sola pendiente por persona. `users` guarda además `bio`, `ubicacion` y la `foto` de perfil (JPEG de 400 px) |
 
 **Validación experta** (decisión del equipo): solo validan los usuarios con perfil `especialista` y el administrador. Las validaciones no se editan ni se borran; una corrección es una validación nueva y vale la más reciente. Un disparador de la base de datos rechaza a cualquier otro usuario, impide editar una validación y toma el nombre del validador de su cuenta, así no se puede falsificar.
 
@@ -347,6 +350,8 @@ Cada nivel solo usa los niveles inferiores (átomos → moléculas → organismo
 | `GET /clima`: últimos 7 días, pronóstico de 7 días y nivel de riesgo de antracnosis | público |
 | `GET /notificaciones` (las 20 más recientes y cuántas no se leyeron), `POST /notificaciones/leer` (`{ id }` o todas) | con sesión: cada usuario, solo las suyas |
 | `GET /encuesta/preguntas`, `POST /encuesta` (`participante`, `respuestas` [10], `usoElSistema`, `comentario`); `GET /encuesta/resultados` y `DELETE /encuesta/:id` | público (las respuestas, con límite por IP); resultados y borrado, solo admin |
+| `GET /cuenta`, `PATCH /cuenta` (nombre, correo, `bio`, `ubicacion`), `PUT /cuenta/foto`, `GET /cuenta/foto/:id`, `PATCH /cuenta/clave` (`actual`, `nueva`), `POST /cuenta/baja` (`password`, `confirmacion: "ELIMINAR"`, `borrarCapturas`) | con sesión; la baja borra la cuenta, comentarios, avisos y postulaciones, y deja las capturas sin autor (o borra las no validadas si se pide). Un administrador no puede darse de baja |
+| `POST /cuenta/postulacion`, `DELETE /cuenta/postulacion` (retirar); `GET /admin/postulaciones?estado=`, `PATCH /admin/postulaciones/:id` (`decision`, `respuesta`) | postular: con sesión; revisar: solo admin (al aprobar, el perfil pasa a especialista y la persona recibe un aviso) |
 | `GET /admin/modelos`, `PATCH /admin/modelos/:id` (`{ activo: true }` o `{ notas }`), `GET /admin/modelos/reentrenamiento` (ZIP con `sano/`, `antracnosis/` y `manifiesto.csv`) | admin |
 | `GET /health` | público (estado de la API y la base de datos) |
 

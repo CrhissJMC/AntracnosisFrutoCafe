@@ -19,10 +19,12 @@ const GROUPS = [
   {
     title: 'Inicio',
     fields: [
-      ['hero_label', 'Etiqueta superior'],
-      ['hero_title', 'Título principal'],
+      ['hero_label', 'Etiquetas superiores (separadas por «·»)'],
+      ['hero_title', 'Título principal (*palabra* = color de acento)'],
       ['hero_desc', 'Descripción', 'area'],
-      ['hero_image', 'Imagen de fondo (URL)'],
+      ['hero_image', 'Imagen principal (URL; por defecto /img/frutos-cafe.webp)'],
+      ['inicio_cifras', 'Cifras bajo la portada (una por línea: «valor | texto»)', 'area'],
+      ['inicio_puntos', 'Puntos clave de «¿Qué es?» (uno por línea)', 'area'],
       ['que_es', '“¿Qué es?” (*cursiva* permitida, párrafos separados por línea en blanco)', 'area'],
     ],
   },

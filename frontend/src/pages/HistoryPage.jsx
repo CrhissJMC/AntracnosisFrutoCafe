@@ -12,6 +12,16 @@ import './ValidationPage.css';
 import './HistoryPage.css';
 
 const PAGE = 25;
+// H4 (evaluación heurística): el selector de fecha usa el formato del navegador (en inglés, mm/dd/aaaa).
+// Por eso hay periodos rápidos y, bajo cada fecha, el día escrito en español.
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const longDate = (v) =>
+  v ? new Date(`${v}T12:00:00`).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const QUICK = [
+  { id: '7d', label: 'Últimos 7 días', from: (t) => new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6) },
+  { id: 'mes', label: 'Este mes', from: (t) => new Date(t.getFullYear(), t.getMonth(), 1) },
+  { id: '3m', label: 'Últimos 3 meses', from: (t) => new Date(t.getFullYear(), t.getMonth() - 3, t.getDate()) },
+];
 const EMPTY = { desde: '', hasta: '', clase: '', estado: '' };
 const CLASSES = [
   { id: 'sano', label: 'Sano' },
@@ -85,17 +95,33 @@ function HistoryWorkspace({ user }) {
     setPages(1);
   };
   const badRange = draft.desde && draft.hasta && draft.desde > draft.hasta;
+  const quick = (q) => {
+    const today = new Date();
+    const next = { ...draft, desde: iso(q.from(today)), hasta: iso(today) };
+    setDraft(next);
+    setFilters(next);
+    setPages(1);
+  };
 
   return (
     <div className="hx">
       <form className="vx-card hx-filters" onSubmit={apply}>
+        <div className="hx-quick" role="group" aria-label="Periodo rápido">
+          {QUICK.map((q) => (
+            <button key={q.id} type="button" className="hx-chip" onClick={() => quick(q)}>
+              {q.label}
+            </button>
+          ))}
+        </div>
         <label className="hx-field">
           <span>Desde</span>
-          <Input type="date" value={draft.desde} onChange={set('desde')} max={draft.hasta || undefined} />
+          <Input type="date" lang="es" value={draft.desde} onChange={set('desde')} max={draft.hasta || undefined} />
+          <small className="hx-date">{longDate(draft.desde) || 'Sin límite'}</small>
         </label>
         <label className="hx-field">
           <span>Hasta</span>
-          <Input type="date" value={draft.hasta} onChange={set('hasta')} min={draft.desde || undefined} />
+          <Input type="date" lang="es" value={draft.hasta} onChange={set('hasta')} min={draft.desde || undefined} />
+          <small className="hx-date">{longDate(draft.hasta) || 'Sin límite'}</small>
         </label>
         <label className="hx-field">
           <span>Clase vigente</span>

@@ -19,10 +19,10 @@ export function KnowledgeLinks({ clase, limit = 3, title = 'Fichas de manejo' })
   const cls = healthClass(clase);
 
   return (
-    <section className="kb-links" style={{ '--kb-color': cls?.color }} aria-label={`${title}: ${cls?.short ?? clase}`}>
-      <p className="kb-links__title">
+    <details className="kb-links" style={{ '--kb-color': cls?.color }} aria-label={`${title}: ${cls?.short ?? clase}`}>
+      <summary className="kb-links__title">
         <Icon name="doc" size={16} /> {title} · <span className="kb-links__class">{cls?.short ?? clase}</span>
-      </p>
+      </summary>
       {loading && <Spinner size={18} label="Cargando fichas" />}
       {data && (
         <ul className="kb-links__list">
@@ -51,6 +51,6 @@ export function KnowledgeLinks({ clase, limit = 3, title = 'Fichas de manejo' })
       <Text size="sm" className="kb-links__note">
         Puedes comentar cada ficha y compartir tu experiencia con otros productores.
       </Text>
-    </section>
+    </details>
   );
 }

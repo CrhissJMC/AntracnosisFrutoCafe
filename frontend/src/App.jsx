@@ -26,6 +26,9 @@ import { HistoryPage } from './pages/HistoryPage.jsx';
 import { DashboardPage as ModuleDashboardPage } from './pages/DashboardPage.jsx';
 import { TraceabilityAdminPage } from './pages/admin/TraceabilityAdminPage.jsx';
 import { SurveyPage } from './pages/SurveyPage.jsx';
+import { HelpPage } from './pages/HelpPage.jsx';
+import { ProfilePage } from './pages/ProfilePage.jsx';
+import { SpecialistsAdminPage } from './pages/admin/SpecialistsAdminPage.jsx';
 import { SurveyAdminPage } from './pages/admin/SurveyAdminPage.jsx';
 
 // Tabla de rutas: patrón → página
@@ -43,6 +46,8 @@ const ROUTES = [
   ['/trazabilidad', TraceabilityPage],
   ['/contacto', ContactPage],
   ['/encuesta', SurveyPage],
+  ['/ayuda', HelpPage],
+  ['/perfil', ProfilePage],
   ['/login', LoginPage],
   ['/registro', RegisterPage],
   ['/admin', DashboardPage],
@@ -56,6 +61,7 @@ const ROUTES = [
   ['/admin/usuarios', UsersAdminPage],
   ['/admin/modelo', ModelAdminPage],
   ['/admin/encuesta', SurveyAdminPage],
+  ['/admin/especialistas', SpecialistsAdminPage],
 ];
 
 function Routes() {

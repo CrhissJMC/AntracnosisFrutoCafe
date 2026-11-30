@@ -238,3 +238,39 @@ CREATE TABLE IF NOT EXISTS encuesta_sus (
   usuario_id    INTEGER       REFERENCES users(id) ON DELETE SET NULL,
   created_at    TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
+
+-- Gestión del perfil propio -----------------------------------------------------
+-- Cada usuario ve y edita sus datos, cambia su foto y su contraseña, y puede darse de baja.
+-- La foto se guarda como data URL JPEG (el navegador la reduce a 400 px) y se sirve aparte,
+-- para no cargarla en cada petición.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS bio        VARCHAR(280);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ubicacion  VARCHAR(120);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS foto       TEXT CHECK (foto IS NULL OR (foto LIKE 'data:image/jpeg;base64,%' AND length(foto) <= 400000));
+ALTER TABLE users ADD COLUMN IF NOT EXISTS foto_en    TIMESTAMPTZ;
+
+-- Postulaciones para ser especialista ----------------------------------------------
+-- Una persona registrada postula con su formación y experiencia; el administrador la revisa
+-- y, si la aprueba, su perfil pasa a «especialista» (puede validar las capturas).
+CREATE TABLE IF NOT EXISTS postulaciones (
+  id                SERIAL        PRIMARY KEY,
+  usuario_id        INTEGER       NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  profesion         VARCHAR(120)  NOT NULL CHECK (length(trim(profesion)) > 1),
+  institucion       VARCHAR(160)  NOT NULL DEFAULT '',
+  especialidad      VARCHAR(160)  NOT NULL DEFAULT '',
+  experiencia_anios SMALLINT      NOT NULL CHECK (experiencia_anios BETWEEN 0 AND 60),
+  motivacion        VARCHAR(1000) NOT NULL CHECK (length(trim(motivacion)) >= 30),
+  enlace            VARCHAR(300)  CHECK (enlace IS NULL OR enlace ~ '^https?://'),
+  estado            VARCHAR(10)   NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'aprobada', 'rechazada', 'retirada')),
+  respuesta         VARCHAR(500)  NOT NULL DEFAULT '',
+  revisor_id        INTEGER       REFERENCES users(id) ON DELETE SET NULL,
+  created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
+  revisada_en       TIMESTAMPTZ
+);
+-- Una sola postulación pendiente por persona
+CREATE UNIQUE INDEX IF NOT EXISTS postulaciones_pendiente_uq ON postulaciones (usuario_id) WHERE estado = 'pendiente';
+CREATE INDEX IF NOT EXISTS postulaciones_estado_idx ON postulaciones (estado, created_at DESC);
+
+-- Avisos de las postulaciones: al administrador cuando llega una y al postulante con la respuesta
+ALTER TABLE notificaciones DROP CONSTRAINT IF EXISTS notificaciones_tipo_check;
+ALTER TABLE notificaciones ADD CONSTRAINT notificaciones_tipo_check
+  CHECK (tipo IN ('caso_revisar', 'caso_en_revision', 'validacion', 'postulacion', 'postulacion_resp'));

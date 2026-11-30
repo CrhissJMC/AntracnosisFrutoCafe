@@ -19,9 +19,9 @@ export function ArticlePage({ slug }) {
   );
 
   useEffect(() => {
-    if (article) document.title = `${article.title} – Proyecto Antracnosis`;
+    if (article) document.title = `${article.title} – DiagnostiCafé`;
     return () => {
-      document.title = 'Proyecto Antracnosis – Fitopatología del Café';
+      document.title = 'DiagnostiCafé – Antracnosis del fruto del café';
     };
   }, [article]);
 
@@ -72,7 +72,7 @@ export function ArticlePage({ slug }) {
             </Heading>
             {article.subtitle && <Text size="lg">{article.subtitle}</Text>}
             <div className="article__byline">
-              <span>Equipo Proyecto Antracnosis</span>
+              <span>Equipo DiagnostiCafé</span>
               <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
               <span>
                 <Icon name="clock" size={14} /> {article.read_minutes} min de lectura

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Avatar, Button, Icon, Logo } from '../atoms';
+import { Avatar, Button, Icon, Link, Logo } from '../atoms';
 import { NavItem } from '../molecules';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
@@ -54,7 +54,7 @@ export function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
-        <Logo name={settings.site_name || 'Proyecto Antracnosis'} />
+        <Logo name={settings.site_name || 'DiagnostiCafé'} />
 
         <nav className="navbar__links" aria-label="Principal">
           {NAV_LINKS.map((l) => (
@@ -72,10 +72,10 @@ export function Navbar() {
                   <Icon name="grid" size={15} /> Panel
                 </Button>
               )}
-              <span className="navbar__user" title={user.email}>
-                <Avatar name={user.name} size={30} />
+              <Link to="/perfil" className="navbar__user" title={`Mi perfil (${user.email})`}>
+                <Avatar name={user.name} src={user.foto} size={30} />
                 <span className="navbar__user-name">{user.name.split(' ')[0]}</span>
-              </span>
+              </Link>
               <Button variant="ghost" size="sm" iconOnly onClick={handleLogout} aria-label="Cerrar sesión" title="Cerrar sesión">
                 <Icon name="logout" size={18} />
               </Button>
@@ -119,8 +119,11 @@ export function Navbar() {
           {user ? (
             <>
               <p className="navbar__drawer-user">
-                <Avatar name={user.name} size={32} /> {user.name}
+                <Avatar name={user.name} src={user.foto} size={32} /> {user.name}
               </p>
+              <Button to="/perfil" variant="secondary" block>
+                <Icon name="user" size={16} /> Mi perfil
+              </Button>
               {isAdmin && (
                 <Button to="/admin" variant="secondary" block>
                   <Icon name="grid" size={16} /> Panel de administración

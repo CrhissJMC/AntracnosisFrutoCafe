@@ -27,6 +27,7 @@ atributo `capture="environment"` del campo.
 | Archivo | Contenido |
 |---|---|
 | `casos_de_prueba.mjs` | Pruebas automáticas contra la API real (50 verificaciones; con las 12 del navegador, 62 en total) |
+| `perfil_y_postulaciones.mjs` | Gestión del perfil propio y postulaciones a especialista: 33 verificaciones (editar datos, foto, contraseña, postular, aprobar, darse de baja). Usa cuentas de prueba propias y nunca da de baja la cuenta real del administrador |
 | `resultados.json` | Resultado de cada verificación, con su detalle |
 | `verificacion_navegador.json` | Lo que solo se ve en la pantalla: cámara, mensajes de error, semáforo, botón a las fichas, filtro del blog y pestañas por perfil |
 | `evaluacion_prueba.json` | Métricas del conjunto de prueba (568 imágenes) usadas como evidencia en CP03 |

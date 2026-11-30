@@ -8,7 +8,14 @@ import './NotificationBell.css';
 const REFRESH_MS = 60_000;
 
 /** A dónde lleva cada aviso: el especialista va al caso en Validación; el autor, a su captura en el Historial. */
-const target = (n) => (n.tipo === 'caso_revisar' ? `/validacion?caso=${n.captura_id}` : `/historial?captura=${n.captura_id}`);
+const target = (n) =>
+  n.tipo === 'postulacion'
+    ? '/admin/especialistas'
+    : n.tipo === 'postulacion_resp'
+      ? '/perfil#especialista'
+      : n.tipo === 'caso_revisar'
+        ? `/validacion?caso=${n.captura_id}`
+        : `/historial?captura=${n.captura_id}`;
 
 function ago(iso) {
   const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -35,7 +42,7 @@ function NotifSection({ title, items, empty, onOpen, highlight = false }) {
             <li key={n.id}>
               <button type="button" className={`notif__item ${n.leida ? '' : 'is-unread'}`} onClick={() => onOpen(n)}>
                 <span className="notif__icon" aria-hidden="true">
-                  <Icon name={n.tipo === 'validacion' ? 'check' : n.tipo === 'caso_revisar' ? 'alert' : 'clock'} size={16} />
+                  <Icon name={n.tipo === 'validacion' ? 'check' : n.tipo === 'caso_revisar' ? 'alert' : n.tipo.startsWith('postulacion') ? 'user' : 'clock'} size={16} />
                 </span>
                 <span className="notif__text">
                   {n.mensaje}

@@ -1,5 +1,5 @@
 -- =========================================================
---  Proyecto Antracnosis — esquema de base de datos
+--  DiagnostiCafé — esquema de base de datos
 --  Idempotente: se puede ejecutar en cada arranque.
 -- =========================================================
 

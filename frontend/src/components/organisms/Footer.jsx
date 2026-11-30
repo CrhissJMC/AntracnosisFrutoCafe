@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div>
-          <p className="footer__brand">{s.site_name || 'Proyecto Antracnosis'}</p>
+          <p className="footer__brand">{s.site_name || 'DiagnostiCafé'}</p>
           <p className="footer__tagline">{s.footer_tagline}</p>
           <p className="footer__loc">{s.contact_location}</p>
         </div>
@@ -22,6 +22,12 @@ export function Footer() {
                 <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/ayuda">Ayuda y preguntas frecuentes</Link>
+            </li>
+            <li>
+              <Link to="/perfil#especialista">Postula como especialista</Link>
+            </li>
             <li>
               <Link to="/encuesta">Encuesta de usabilidad</Link>
             </li>
@@ -40,7 +46,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer__bottom">
-        <p>© {year} {s.site_name || 'Proyecto Antracnosis'} · Fines educativos</p>
+        <p>© {year} {s.site_name || 'DiagnostiCafé'} · Fines educativos</p>
         <p>{s.footer_note}</p>
       </div>
     </footer>

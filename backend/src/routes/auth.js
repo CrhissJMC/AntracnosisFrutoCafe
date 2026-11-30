@@ -5,6 +5,7 @@ import { query } from '../db/pool.js';
 import { asyncHandler, HttpError } from '../lib/http.js';
 import { registerSchema, loginSchema } from '../lib/schemas.js';
 import { setSessionCookie, clearSessionCookie } from '../middleware/auth.js';
+import { photoUrl } from '../lib/usuarios.js';
 
 const router = Router();
 
@@ -20,7 +21,7 @@ const authLimiter = rateLimit({
 // Hash ficticio para que el login tarde lo mismo exista o no el correo.
 const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', 10);
 
-const publicUser = ({ id, name, email, role, perfil = null }) => ({ id, name, email, role, perfil });
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, perfil: u.perfil ?? null, foto: photoUrl(u) });
 
 router.post(
   '/register',
@@ -54,7 +55,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const data = loginSchema.parse(req.body);
     const { rows } = await query(
-      'SELECT id, name, email, role, perfil, password_hash FROM users WHERE lower(email) = $1',
+      'SELECT id, name, email, role, perfil, foto_en, password_hash FROM users WHERE lower(email) = $1',
       [data.email],
     );
     const user = rows[0];

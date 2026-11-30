@@ -57,3 +57,29 @@ export async function notifyValidated(capturaId, validador, perfil, clase) {
     log('notificacion_error', { error: err.message });
   }
 }
+
+/** Nueva postulación a especialista: avisa a los administradores (no hace fallar la postulación). */
+export async function notifyNewApplication(postulacionId, usuario) {
+  try {
+    const { rowCount } = await query(
+      `INSERT INTO notificaciones (usuario_id, tipo, mensaje)
+       SELECT id, 'postulacion', $1 FROM users WHERE role = 'admin' AND id <> $2`,
+      [`${usuario.name} postuló para ser especialista (postulación N.º ${postulacionId}). Revísala en el panel.`.slice(0, 300), usuario.id],
+    );
+    log('notificacion_postulacion', { postulacion: postulacionId, administradores: rowCount });
+  } catch (err) {
+    log('notificacion_error', { error: err.message });
+  }
+}
+
+/** Respuesta a una postulación: avisa a quien postuló. */
+export async function notifyApplicationDecision(usuarioId, aprobada) {
+  try {
+    const mensaje = aprobada
+      ? '¡Tu postulación fue aprobada! Ya tienes el perfil de especialista: revisa los casos en Validación.'
+      : 'Tu postulación a especialista fue revisada. Mira la respuesta del administrador en tu perfil.';
+    await query(`INSERT INTO notificaciones (usuario_id, tipo, mensaje) VALUES ($1, 'postulacion_resp', $2)`, [usuarioId, mensaje]);
+  } catch (err) {
+    log('notificacion_error', { error: err.message });
+  }
+}

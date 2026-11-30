@@ -18,6 +18,8 @@ import validationRoutes from './routes/validation.js';
 import historyRoutes from './routes/history.js';
 import dashboardRoutes from './routes/dashboard.js';
 import climaRoutes from './routes/clima.js';
+import cuentaRoutes from './routes/cuenta.js';
+import postulacionesRoutes from './routes/postulaciones.js';
 import notificacionesRoutes from './routes/notificaciones.js';
 import modelRoutes from './routes/models.js';
 import encuestaRoutes from './routes/encuesta.js';
@@ -33,7 +35,10 @@ export function createApp() {
   // Las fotos del diagnóstico llegan en el cuerpo (data URL): esa ruta admite hasta 12 MB; el resto, 200 KB.
   const jsonSmall = express.json({ limit: '200kb' });
   const jsonImages = express.json({ limit: '12mb' });
-  app.use((req, res, next) => (req.path === '/api/diagnostico/analizar' ? jsonImages : jsonSmall)(req, res, next));
+  const jsonPhoto = express.json({ limit: '1mb' }); // foto de perfil (ya reducida a 400 px en el navegador)
+  app.use((req, res, next) =>
+    (req.path === '/api/diagnostico/analizar' ? jsonImages : req.path === '/api/cuenta/foto' ? jsonPhoto : jsonSmall)(req, res, next),
+  );
   app.use(cookieParser());
 
   // Id de petición + log estructurado de cada respuesta
@@ -82,6 +87,7 @@ export function createApp() {
   app.use('/api/settings', settingsRoutes);
   app.use('/api/messages', messageRoutes);
   app.use('/api/admin/modelos', modelRoutes);
+  app.use('/api/admin/postulaciones', postulacionesRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/traceability', traceabilityRoutes);
   app.use('/api/diagnostico', diagnosisRoutes);
@@ -91,6 +97,7 @@ export function createApp() {
   app.use('/api/clima', climaRoutes);
   app.use('/api/notificaciones', notificacionesRoutes);
   app.use('/api/encuesta', encuestaRoutes);
+  app.use('/api/cuenta', cuentaRoutes);
 
   app.use('/api', (req, res, next) => next(new HttpError(404, 'Ruta no encontrada')));
   app.use(errorHandler);

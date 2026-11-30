@@ -4,39 +4,41 @@
    ========================================================= */
 :root {
   /* Color */
-  --color-brand: #8b1a1a;
-  --color-brand-hover: #6e1414;
-  --color-brand-soft: #f6e9e9;
-  --color-forest-900: #0d1f18;
-  --color-forest-700: #1c3a2a;
-  --color-forest-300: #a8c5a0;
+  --color-brand: #c94a22; /* terracota de la cereza madura (4,7:1 con texto blanco) */
+  --color-brand-hover: #a83b1a;
+  --color-accent: #e8622f; /* solo para cifras y detalles grandes */
+  --color-brand-light: #f6a988;
+  --color-brand-soft: #fdece5;
+  --color-forest-900: #2f2d2c; /* carbón: encabezado, pie y secciones oscuras */
+  --color-forest-700: #3e3b39;
+  --color-forest-300: #f6a988;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f8f6;
-  --color-surface-tint: #eef2ee;
-  --color-text: #1a1a1a;
-  --color-text-muted: #555b57;
+  --color-surface-alt: #f3f2ef;
+  --color-surface-tint: #ebe8e3;
+  --color-text: #353434;
+  --color-text-muted: #66615d;
   --color-text-inverse: #ffffff;
-  --color-border: #d6dbd6;
+  --color-border: #dedad4;
   --color-success-bg: #e6f4eb;
   --color-success-border: #9cc9a8;
   --color-success-text: #1c5c30;
   --color-danger-bg: #fbeaea;
   --color-danger-border: #e2a5a5;
   --color-danger-text: #8b1a1a;
-  --color-info-bg: #eef2ee;
-  --color-info-text: #1c3a2a;
+  --color-info-bg: #f1eeea;
+  --color-info-text: #3e3b39;
 
   /* Tipografía */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: clamp(1.5rem, 3vw, 1.75rem);
-  --text-3xl: clamp(1.8rem, 4vw, 2.6rem);
-  --text-4xl: clamp(2rem, 5vw, 3.1rem);
+  --text-3xl: clamp(1.9rem, 4vw, 2.8rem);
+  --text-4xl: clamp(2.2rem, 5.4vw, 4rem);
 
   /* Espaciado (escala de 4px) */
   --space-1: 0.25rem;
@@ -54,6 +56,7 @@
   --radius-sm: 4px;
   --radius: 6px;
   --radius-lg: 10px;
+  --radius-xl: 28px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.09);
   --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
@@ -72,6 +75,6 @@
   /* Layout */
   --container: 1100px;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --navbar-h: 60px;
+  --navbar-h: 68px;
   --tap: 44px;
 }

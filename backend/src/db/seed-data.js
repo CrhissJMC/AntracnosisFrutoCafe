@@ -2,12 +2,17 @@
 // Se inserta solo cuando la tabla correspondiente está vacía.
 
 export const SETTINGS = {
-  site_name: 'Proyecto Antracnosis',
-  hero_label: 'FITOPATOLOGÍA DEL CAFÉ',
-  hero_title: 'Antracnosis en el fruto del café',
+  site_name: 'DiagnostiCafé',
+  hero_label: 'Fitopatología del café · Colletotrichum · Diagnóstico con fotos',
+  hero_title: '*Antracnosis* en el fruto del café',
   hero_desc:
     'Causada por hongos del género *Colletotrichum*, es una de las enfermedades que más pérdidas provoca en la cereza. Aprende a reconocerla y manejarla.',
-  hero_image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&q=80',
+  hero_image: '/img/frutos-cafe.webp',
+  // Cifras bajo la portada: «valor | texto», una por línea (datos de la evaluación en el conjunto de prueba)
+  inicio_cifras:
+    '87,9 % | de frutos enfermos detectados en la prueba\n568 | frutos en el conjunto de prueba\n0,4 s | por diagnóstico\n3 | resultados: sano, revisar o antracnosis',
+  inicio_puntos:
+    'Ataca flores y frutos verdes y maduros\nDeja granos negros o vinagres\nAvanza con lluvia y humedad alta\nSe controla con manejo integrado',
   que_es:
     'La antracnosis es una enfermedad fúngica producida principalmente por *Colletotrichum gloeosporioides* y, en África, por *C. kahawae* (CBD, "Coffee Berry Disease"), la forma más agresiva.\n\nAtaca flores, frutos verdes y maduros, afectando el rendimiento y la calidad de taza al generar granos negros o vinagres.',
   nosotros_title: 'Un proyecto del curso de Gestión del Conocimiento',
@@ -74,6 +79,10 @@ export const UNIVERSITY_ITEMS = [
 export const LEGACY_DEFAULTS = {
   // clave → valores anteriores que se reemplazan por el actual de SETTINGS
   settings: {
+    site_name: ['Proyecto Antracnosis'],
+    hero_label: ['FITOPATOLOGÍA DEL CAFÉ'],
+    hero_title: ['Antracnosis en el fruto del café'],
+    hero_image: ['https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&q=80'],
     docente: ['Dr. FUENTES MAZA FRANS'],
     traz_general: [
       'Desarrollar y evaluar un modelo de Deep Learning basado en redes neuronales convolucionales para detectar antracnosis en frutos de café mediante el análisis de imágenes digitales.',

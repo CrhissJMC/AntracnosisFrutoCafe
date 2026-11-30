@@ -1,4 +1,4 @@
-import { Icon, Spinner } from '../atoms';
+import { Icon, Link, Spinner } from '../atoms';
 import { Alert, Callout, EmptyState } from '../molecules';
 import { healthClass, knowledgeClass } from '../../lib/diagnosis.js';
 import { DiagnosisResult } from './DiagnosisResult.jsx';
@@ -63,7 +63,9 @@ export function DiagnosisPanel({ status, error, response, photo, descriptions })
       </div>
       <ProductAdvice clase={knowledgeClass(ready.map((r) => r.class))} />
       <KnowledgeLinks clase={knowledgeClass(ready.map((r) => r.class))} />
-      <p className="dx-panel__note">Herramienta de apoyo a la decisión: no reemplaza el diagnóstico de laboratorio.</p>
+      <p className="dx-panel__note">
+        Herramienta de apoyo a la decisión: no reemplaza el diagnóstico de laboratorio. ¿Dudas? <Link to="/ayuda">Ayuda y preguntas frecuentes</Link>.
+      </p>
     </div>
   );
 }

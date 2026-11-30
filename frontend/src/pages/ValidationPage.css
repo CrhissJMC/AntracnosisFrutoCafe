@@ -15,7 +15,7 @@
   border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface);
   font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); cursor: pointer;
 }
-.vx-filter.is-active { background: var(--color-forest-700); border-color: var(--color-forest-700); color: var(--color-text-inverse); }
+.vx-filter.is-active { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-text-inverse); }
 .vx-filter__count { font-weight: 400; opacity: 0.85; }
 .vx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .vx-item {

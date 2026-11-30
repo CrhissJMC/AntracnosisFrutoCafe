@@ -12,6 +12,7 @@ export const ADMIN_LINKS = [
   { to: '/admin/textos', label: 'Textos del sitio', icon: 'settings' },
   { to: '/admin/mensajes', label: 'Mensajes', icon: 'inbox' },
   { to: '/admin/usuarios', label: 'Usuarios', icon: 'users' },
+  { to: '/admin/especialistas', label: 'Especialistas', icon: 'user' },
   { to: '/admin/modelo', label: 'Modelo de diagnóstico', icon: 'scan' },
   { to: '/admin/encuesta', label: 'Encuesta SUS', icon: 'check' },
 ];
@@ -21,7 +22,7 @@ export function AdminSidebar({ open, onNavigate, onLogout }) {
   return (
     <aside className={`admin-sidebar ${open ? 'is-open' : ''}`} aria-label="Administración">
       <div className="admin-sidebar__brand">
-        <Logo tone="inverse" name="Panel Antracnosis" to="/admin" />
+        <Logo tone="inverse" name="Panel DiagnostiCafé" to="/admin" />
       </div>
       <nav className="admin-sidebar__nav">
         {ADMIN_LINKS.map((l) => (
@@ -35,7 +36,7 @@ export function AdminSidebar({ open, onNavigate, onLogout }) {
           <Icon name="home" size={18} /> Ver sitio público
         </NavItem>
         <div className="admin-sidebar__user">
-          <Avatar name={user?.name} size={32} />
+          <Avatar name={user?.name} src={user?.foto} size={32} />
           <div className="admin-sidebar__user-info">
             <p>{user?.name}</p>
             <p>{user?.email}</p>
