@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-11-30T17:09:19.485Z",
+  "exported_at": "2026-11-30T22:22:42.488Z",
   "objectives": [
     {
       "code": 1,
@@ -15,7 +15,7 @@
     },
     {
       "code": 4,
-      "progress": 95
+      "progress": 100
     },
     {
       "code": 5,
@@ -766,6 +766,51 @@
       "seci_phase": "externalizacion",
       "author_name": "Administrador",
       "created_at": "2026-11-30T17:09:18.904Z"
+    },
+    {
+      "objective_code": 5,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Rediseño de la interfaz guiado por la evaluación heurística: se corrigen los cuatro hallazgos cosméticos (H2, H4, H8 y H10). El productor ya no ve términos técnicos («Zona que miró el modelo» en lugar de Grad-CAM; la versión del modelo solo la ven el especialista y el administrador), el Historial tiene periodos rápidos y fechas en español, los productos y las fichas del resultado son plegables y se agrega la página Ayuda y preguntas frecuentes (/ayuda). Quedan 6 de 8 hallazgos corregidos; H5 y H7 se aceptan como limitaciones.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T22:22:37.106Z"
+    },
+    {
+      "objective_code": 5,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Encuesta SUS: 9 respuestas reales (7 estudiantes y 2 externos) por la página /encuesta. Puntaje medio 74,2 (DE 12,6; mediana 72,5; IC 95 % 64,5–83,9), por encima del valor de referencia de 68: usabilidad buena según Bangor et al. (2009). Lo mejor valorado: no hace falta un técnico (1,78 de 5) y no hay inconsistencias (1,78); lo más débil: «la mayoría aprendería a usarlo rápido» (3,56). Resultado preliminar por el tamaño de la muestra.",
+      "seci_phase": "internalizacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T22:22:37.127Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Gestión del perfil propio (página Mi perfil, /perfil): cada usuario ve y edita su nombre, correo, lugar y presentación, sube su foto, cambia su contraseña, ve su actividad (capturas, validaciones y comentarios) y puede darse de baja. Al darse de baja se borran la cuenta, los comentarios y los avisos; las capturas quedan anónimas (o se borran las no validadas, si lo pide) y las validaciones se conservan. Un administrador no puede darse de baja desde su perfil.",
+      "seci_phase": "externalizacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T22:22:37.136Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Postulaciones a especialista: una persona registrada postula desde su perfil (profesión, institución, especialidad, años de experiencia, motivación y enlace a su CV); el administrador recibe un aviso, la revisa en Panel → Especialistas y, al aprobarla, el perfil pasa a especialista automáticamente. La misma página lista a los especialistas activos con cuántos casos validó cada uno. Atiende la limitación «sin especialista vinculado»: el sistema ya tiene un canal para sumar validadores. Probado con pruebas/perfil_y_postulaciones.mjs (33 de 33).",
+      "seci_phase": "socializacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T22:22:37.146Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": 95,
+      "new_progress": 100,
+      "note": "Objetivo cumplido. Están implementados y probados los módulos de gestión del conocimiento: validación experta con historial que no se edita, base de conocimiento con fichas por clase y acceso contextual desde el resultado (RF07), productos de apoyo, tablero de incidencia, clima y riesgo de la finca, notificaciones, eliminación de capturas tomadas por error, gestión del perfil propio y postulaciones a especialista, todo integrado con el clasificador. Casos CP01–CP10 aprobados.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-11-30T22:22:37.154Z"
     }
   ]
 }
