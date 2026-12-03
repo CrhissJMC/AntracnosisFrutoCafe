@@ -1,12 +1,12 @@
 {
-  "version": "v1-aumento",
+  "version": "v1-aumento-u10",
   "classes": [
     "sano",
     "antracnosis"
   ],
   "input_size": 224,
   "preprocess": "none",
-  "umbral_inferior": 0.01,
+  "umbral_inferior": 0.1,
   "umbral_superior": 0.69,
   "gradcam_layer": "out_relu"
 }

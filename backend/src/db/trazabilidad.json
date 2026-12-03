@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-11-30T22:22:42.488Z",
+  "exported_at": "2026-12-03T22:58:23.540Z",
   "objectives": [
     {
       "code": 1,
@@ -811,6 +811,15 @@
       "seci_phase": "combinacion",
       "author_name": "Administrador",
       "created_at": "2026-11-30T22:22:37.154Z"
+    },
+    {
+      "objective_code": 3,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Umbral inferior en 10 % en ambos modelos (antes 1 % en MobileNetV2 y 4 % en EfficientNet-B0) para mandar menos fotos a «revisar»; el superior no cambia, así que el recall sigue igual. En el conjunto de prueba, las fotos en «revisar» bajan de 15,5 % a 7,2 % con MobileNetV2 (antracnosis dadas por sanas: de 2 a 4 de 107) y de 22,0 % a 17,8 % con EfficientNet-B0 (siguen 2 de 107). Se registran como versiones nuevas con el mismo archivo (v1-aumento-u10 y v0-preliminar-u10) para no alterar los diagnósticos anteriores. Evidencia: datos/evaluaciones/umbral_inferior_10.json. CP01–CP10 aprobados con los nuevos umbrales.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-12-03T22:58:22.821Z"
     }
   ]
 }

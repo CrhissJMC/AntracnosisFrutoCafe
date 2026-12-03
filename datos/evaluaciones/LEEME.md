@@ -91,3 +91,24 @@ Recall de antracnosis (en paréntesis, frutos enfermos clasificados como sanos, 
 | Luz cálida | 82,2 % (2) — cumple | 46,7 % (2) — no cumple |
 
 La AUC baja poco (MobileNetV2: de 0,972 a entre 0,883 y 0,968): el modelo sigue ordenando bien los frutos, pero con poca luz sus probabilidades bajan y no llegan al umbral de 0,69. Por eso, con sombra, la mayoría de los frutos enfermos pasan a «revisar». Como mitigación, el sistema avisa cuando la foto está oscura (brillo medio menor que 60 de 255). Reentrenar con más variación de luz queda como mejora.
+
+## Umbral inferior en 10 % (03/12/2026)
+
+Para mandar menos fotos a «revisar», el umbral inferior de ambos modelos pasa a **0,10**; el superior no cambia.
+Una foto sale «sano» si la probabilidad de antracnosis es menor que 10 %, «antracnosis» si es igual o mayor que el
+umbral superior (69 % en MobileNetV2 y 80 % en EfficientNet-B0) y «revisar» en medio. Como el umbral superior es el
+mismo, el recall, la precisión, el F1 y las falsas alarmas no cambian.
+
+Se registran como versiones nuevas que usan el mismo archivo entrenado (`v1-aumento-u10` y `v0-preliminar-u10`), para
+que los diagnósticos anteriores conserven los umbrales con que se decidieron (RNF08).
+
+| Modelo | Umbrales | Fotos a «revisar» (prueba) | Antracnosis dadas por sanas (prueba) | Ídem (validación) |
+|---|---|---|---|---|
+| MobileNetV2 v1 | antes 0,01 / 0,69 | 15,5 % (88) | 2 de 107 | 3 de 108 |
+| MobileNetV2 v1 | **ahora 0,10 / 0,69** | **7,2 % (41)** | **4 de 107** | **7 de 108** |
+| EfficientNet-B0 v0 | antes 0,04 / 0,80 | 22,0 % (125) | 2 de 107 | 2 de 108 |
+| EfficientNet-B0 v0 | **ahora 0,10 / 0,80** | **17,8 % (101)** | **2 de 107** | **3 de 108** |
+
+El costo está en MobileNetV2: 2 frutos con antracnosis más (de 107) salen como sanos en lugar de ir al especialista.
+El barrido completo de umbrales está en `umbral_inferior_10.json`; las probabilidades se obtienen con
+`ml/entrenamiento/predicciones_umbral.py`.

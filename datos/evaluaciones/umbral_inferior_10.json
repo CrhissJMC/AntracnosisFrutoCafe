@@ -1,0 +1,628 @@
+{
+  "fecha": "2026-12-03",
+  "motivo": "Mandar menos fotos a «revisar». El umbral superior no cambia; solo el inferior pasa a 0,10.",
+  "modelos": {
+    "mobilenet_v2": {
+      "version_nueva": "v1-aumento-u10",
+      "umbrales_antes": [
+        0.01,
+        0.69
+      ],
+      "umbrales_despues": [
+        0.1,
+        0.69
+      ],
+      "antes": {
+        "val": {
+          "n": 569,
+          "sanos": 461,
+          "antracnosis": 108,
+          "porcentaje_revisar": 17,
+          "fotos_en_revisar": 97,
+          "sanos_en_revisar": 84,
+          "antracnosis_dadas_por_sanas": 3,
+          "recall_antracnosis": 0.8519,
+          "falsas_alarmas": 17
+        },
+        "test": {
+          "n": 568,
+          "sanos": 461,
+          "antracnosis": 107,
+          "porcentaje_revisar": 15.5,
+          "fotos_en_revisar": 88,
+          "sanos_en_revisar": 77,
+          "antracnosis_dadas_por_sanas": 2,
+          "recall_antracnosis": 0.8785,
+          "falsas_alarmas": 26
+        }
+      },
+      "despues": {
+        "val": {
+          "n": 569,
+          "sanos": 461,
+          "antracnosis": 108,
+          "porcentaje_revisar": 9.1,
+          "fotos_en_revisar": 52,
+          "sanos_en_revisar": 43,
+          "antracnosis_dadas_por_sanas": 7,
+          "recall_antracnosis": 0.8519,
+          "falsas_alarmas": 17
+        },
+        "test": {
+          "n": 568,
+          "sanos": 461,
+          "antracnosis": 107,
+          "porcentaje_revisar": 7.2,
+          "fotos_en_revisar": 41,
+          "sanos_en_revisar": 32,
+          "antracnosis_dadas_por_sanas": 4,
+          "recall_antracnosis": 0.8785,
+          "falsas_alarmas": 26
+        }
+      },
+      "barrido_umbral_inferior": [
+        {
+          "umbral_inferior": 0.01,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 17,
+            "fotos_en_revisar": 97,
+            "sanos_en_revisar": 84,
+            "antracnosis_dadas_por_sanas": 3,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 15.5,
+            "fotos_en_revisar": 88,
+            "sanos_en_revisar": 77,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.02,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 15.1,
+            "fotos_en_revisar": 86,
+            "sanos_en_revisar": 75,
+            "antracnosis_dadas_por_sanas": 5,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 12.7,
+            "fotos_en_revisar": 72,
+            "sanos_en_revisar": 61,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.03,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 13.9,
+            "fotos_en_revisar": 79,
+            "sanos_en_revisar": 68,
+            "antracnosis_dadas_por_sanas": 5,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 12.1,
+            "fotos_en_revisar": 69,
+            "sanos_en_revisar": 58,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.04,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 13.4,
+            "fotos_en_revisar": 76,
+            "sanos_en_revisar": 66,
+            "antracnosis_dadas_por_sanas": 6,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 10.4,
+            "fotos_en_revisar": 59,
+            "sanos_en_revisar": 50,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.05,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 12.5,
+            "fotos_en_revisar": 71,
+            "sanos_en_revisar": 61,
+            "antracnosis_dadas_por_sanas": 6,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 9.2,
+            "fotos_en_revisar": 52,
+            "sanos_en_revisar": 43,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.08,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 10.9,
+            "fotos_en_revisar": 62,
+            "sanos_en_revisar": 52,
+            "antracnosis_dadas_por_sanas": 6,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 7.7,
+            "fotos_en_revisar": 44,
+            "sanos_en_revisar": 35,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.1,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 9.1,
+            "fotos_en_revisar": 52,
+            "sanos_en_revisar": 43,
+            "antracnosis_dadas_por_sanas": 7,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 7.2,
+            "fotos_en_revisar": 41,
+            "sanos_en_revisar": 32,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.15,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 7,
+            "fotos_en_revisar": 40,
+            "sanos_en_revisar": 31,
+            "antracnosis_dadas_por_sanas": 7,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 6,
+            "fotos_en_revisar": 34,
+            "sanos_en_revisar": 25,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.2,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 5.8,
+            "fotos_en_revisar": 33,
+            "sanos_en_revisar": 24,
+            "antracnosis_dadas_por_sanas": 7,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 5.5,
+            "fotos_en_revisar": 31,
+            "sanos_en_revisar": 23,
+            "antracnosis_dadas_por_sanas": 5,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        },
+        {
+          "umbral_inferior": 0.3,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 3.7,
+            "fotos_en_revisar": 21,
+            "sanos_en_revisar": 16,
+            "antracnosis_dadas_por_sanas": 11,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 17
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 4.2,
+            "fotos_en_revisar": 24,
+            "sanos_en_revisar": 16,
+            "antracnosis_dadas_por_sanas": 5,
+            "recall_antracnosis": 0.8785,
+            "falsas_alarmas": 26
+          }
+        }
+      ]
+    },
+    "efficientnet_b0": {
+      "version_nueva": "v0-preliminar-u10",
+      "umbrales_antes": [
+        0.04,
+        0.8
+      ],
+      "umbrales_despues": [
+        0.1,
+        0.8
+      ],
+      "antes": {
+        "val": {
+          "n": 569,
+          "sanos": 461,
+          "antracnosis": 108,
+          "porcentaje_revisar": 19.7,
+          "fotos_en_revisar": 112,
+          "sanos_en_revisar": 98,
+          "antracnosis_dadas_por_sanas": 2,
+          "recall_antracnosis": 0.8519,
+          "falsas_alarmas": 25
+        },
+        "test": {
+          "n": 568,
+          "sanos": 461,
+          "antracnosis": 107,
+          "porcentaje_revisar": 22,
+          "fotos_en_revisar": 125,
+          "sanos_en_revisar": 108,
+          "antracnosis_dadas_por_sanas": 2,
+          "recall_antracnosis": 0.8224,
+          "falsas_alarmas": 32
+        }
+      },
+      "despues": {
+        "val": {
+          "n": 569,
+          "sanos": 461,
+          "antracnosis": 108,
+          "porcentaje_revisar": 15.1,
+          "fotos_en_revisar": 86,
+          "sanos_en_revisar": 73,
+          "antracnosis_dadas_por_sanas": 3,
+          "recall_antracnosis": 0.8519,
+          "falsas_alarmas": 25
+        },
+        "test": {
+          "n": 568,
+          "sanos": 461,
+          "antracnosis": 107,
+          "porcentaje_revisar": 17.8,
+          "fotos_en_revisar": 101,
+          "sanos_en_revisar": 84,
+          "antracnosis_dadas_por_sanas": 2,
+          "recall_antracnosis": 0.8224,
+          "falsas_alarmas": 32
+        }
+      },
+      "barrido_umbral_inferior": [
+        {
+          "umbral_inferior": 0.01,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 27.8,
+            "fotos_en_revisar": 158,
+            "sanos_en_revisar": 144,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 31.2,
+            "fotos_en_revisar": 177,
+            "sanos_en_revisar": 158,
+            "antracnosis_dadas_por_sanas": 0,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.02,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 23,
+            "fotos_en_revisar": 131,
+            "sanos_en_revisar": 117,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 26.6,
+            "fotos_en_revisar": 151,
+            "sanos_en_revisar": 134,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.03,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 20.9,
+            "fotos_en_revisar": 119,
+            "sanos_en_revisar": 105,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 23.8,
+            "fotos_en_revisar": 135,
+            "sanos_en_revisar": 118,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.04,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 19.7,
+            "fotos_en_revisar": 112,
+            "sanos_en_revisar": 98,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 22,
+            "fotos_en_revisar": 125,
+            "sanos_en_revisar": 108,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.05,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 18.3,
+            "fotos_en_revisar": 104,
+            "sanos_en_revisar": 91,
+            "antracnosis_dadas_por_sanas": 3,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 20.8,
+            "fotos_en_revisar": 118,
+            "sanos_en_revisar": 101,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.08,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 16,
+            "fotos_en_revisar": 91,
+            "sanos_en_revisar": 78,
+            "antracnosis_dadas_por_sanas": 3,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 18.5,
+            "fotos_en_revisar": 105,
+            "sanos_en_revisar": 88,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.1,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 15.1,
+            "fotos_en_revisar": 86,
+            "sanos_en_revisar": 73,
+            "antracnosis_dadas_por_sanas": 3,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 17.8,
+            "fotos_en_revisar": 101,
+            "sanos_en_revisar": 84,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.15,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 13.4,
+            "fotos_en_revisar": 76,
+            "sanos_en_revisar": 66,
+            "antracnosis_dadas_por_sanas": 6,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 15.1,
+            "fotos_en_revisar": 86,
+            "sanos_en_revisar": 69,
+            "antracnosis_dadas_por_sanas": 2,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.2,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 11.8,
+            "fotos_en_revisar": 67,
+            "sanos_en_revisar": 58,
+            "antracnosis_dadas_por_sanas": 7,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 12.7,
+            "fotos_en_revisar": 72,
+            "sanos_en_revisar": 56,
+            "antracnosis_dadas_por_sanas": 3,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        },
+        {
+          "umbral_inferior": 0.3,
+          "val": {
+            "n": 569,
+            "sanos": 461,
+            "antracnosis": 108,
+            "porcentaje_revisar": 9.7,
+            "fotos_en_revisar": 55,
+            "sanos_en_revisar": 47,
+            "antracnosis_dadas_por_sanas": 8,
+            "recall_antracnosis": 0.8519,
+            "falsas_alarmas": 25
+          },
+          "test": {
+            "n": 568,
+            "sanos": 461,
+            "antracnosis": 107,
+            "porcentaje_revisar": 10.9,
+            "fotos_en_revisar": 62,
+            "sanos_en_revisar": 47,
+            "antracnosis_dadas_por_sanas": 4,
+            "recall_antracnosis": 0.8224,
+            "falsas_alarmas": 32
+          }
+        }
+      ]
+    }
+  }
+}

@@ -251,6 +251,17 @@ async function seedModule(client) {
     await client.query("UPDATE modelo_versiones SET activo = TRUE WHERE modelo = 'mobilenet_v2' AND version = 'v1-aumento'");
     log('activate_model_version', { modelo: 'mobilenet_v2', version: 'v1-aumento' });
   }
+  // Umbral inferior en 10 % (03/12/2026): se activan una sola vez las versiones «-u10» de ambos modelos.
+  const { rowCount: u10 } = await client.query(
+    "INSERT INTO migraciones_aplicadas (nombre) VALUES ('activar_umbral_inferior_10') ON CONFLICT DO NOTHING",
+  );
+  if (u10) {
+    for (const [modelo, version] of [['mobilenet_v2', 'v1-aumento-u10'], ['efficientnet_b0', 'v0-preliminar-u10']]) {
+      await client.query('UPDATE modelo_versiones SET activo = FALSE WHERE modelo = $1 AND activo', [modelo]);
+      await client.query('UPDATE modelo_versiones SET activo = TRUE WHERE modelo = $1 AND version = $2', [modelo, version]);
+      log('activate_model_version', { modelo, version });
+    }
+  }
 }
 
 // Base de conocimiento (RF07): fichas de manejo y artículos vinculados a cada resultado.

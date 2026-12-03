@@ -184,6 +184,8 @@ Versión **v1-aumento** (24/11/2026, entrenada con aumento de datos; ver «Aumen
 | EfficientNet-B0 | test | 0,969 | 0,785 | 0,778 | 0,781 | 13,7 | 0,05 / 0,70 | No (sigue la v0) |
 | MobileNetV2 | test | 0,972 | 0,878 | 0,783 | 0,828 | 15,5 | 0,01 / 0,69 | **Sí** |
 
+Desde el 03/12/2026 el umbral inferior de ambos modelos es 0,10 (versiones `-u10`): las fotos que van a «revisar» bajan a 7,2 % (MobileNetV2) y 17,8 % (EfficientNet-B0). Detalle en `datos/evaluaciones/LEEME.md`.
+
 MobileNetV2 v1 es significativamente mejor que su v0 (McNemar p = 0,012) y reduce el sesgo de fondo. Detalle en [datos/evaluaciones/LEEME.md](../datos/evaluaciones/LEEME.md).
 
 ### Probar el sistema sin entrenar

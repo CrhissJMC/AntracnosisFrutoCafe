@@ -1093,4 +1093,19 @@ export const MODEL_VERSIONS = [
     num_imagenes: 13515, entrenado_en: '2026-11-24T10:33:00-05:00',
     notas: 'Aumento de datos: 4 variantes de cada foto de entrenamiento (espejo, rotada, zoom y borrosa). Frente a v0 en el conjunto de prueba: AUC 0,960 → 0,972 (diferencia significativa), 19 falsas alarmas menos y menos sesgo de fondo; cumple el recall de 85 %.',
   },
+  // Ajuste del umbral inferior (03/12/2026): el mismo archivo entrenado, con «sano» desde 10 % en lugar de 1 % y 4 %,
+  // para mandar menos fotos a revisión. El umbral superior no cambia, así que AUC, recall, precisión y F1 son los mismos.
+  // Es una versión aparte para que los diagnósticos anteriores conserven los umbrales con que se decidieron (RNF08).
+  {
+    modelo: 'mobilenet_v2', version: 'v1-aumento-u10', archivo: 'ml/modelos/mobilenet_v2.keras',
+    umbral_inferior: 0.1, umbral_superior: 0.69, auc: 0.9722, recall: 0.8785, precision: 0.7833, f1: 0.8282,
+    num_imagenes: 13515, entrenado_en: '2026-11-24T10:33:00-05:00',
+    notas: 'Mismo modelo que v1-aumento con el umbral inferior en 0,10 (antes 0,01). En el conjunto de prueba, las fotos que van a «revisar» bajan de 15,5 % a 7,2 % y los frutos con antracnosis dados por sanos pasan de 2 a 4 de 107 (validación: de 3 a 7 de 108).',
+  },
+  {
+    modelo: 'efficientnet_b0', version: 'v0-preliminar-u10', archivo: 'ml/modelos/efficientnet_b0.keras',
+    umbral_inferior: 0.1, umbral_superior: 0.8, auc: 0.96, recall: 0.8224, precision: 0.7333, f1: 0.7753,
+    num_imagenes: 2703, entrenado_en: '2026-11-15T14:54:00-05:00',
+    notas: 'Mismo modelo que v0-preliminar con el umbral inferior en 0,10 (antes 0,04). En el conjunto de prueba, las fotos que van a «revisar» bajan de 22,0 % a 17,8 % y los frutos con antracnosis dados por sanos siguen en 2 de 107 (validación: 3 de 108).',
+  },
 ];
