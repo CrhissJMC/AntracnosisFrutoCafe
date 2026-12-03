@@ -53,7 +53,7 @@ export const SETTINGS = {
   traz_desc:
     'Seguimiento del avance del proyecto: cada etapa del ciclo del café representa un 5 % de lo realizado, y cada cambio queda registrado en la bitácora.',
   traz_general:
-    'Desarrollar un sistema web de gestión del conocimiento que utilice un modelo de deep learning para detectar la antracnosis en frutos de café mediante imágenes digitales, y que permita registrar, validar y compartir el conocimiento técnico sobre la enfermedad en la empresa cafetalera El Alizal, del distrito de Shipasbamba (Bongará, Amazonas).',
+    'Desarrollar un sistema web de gestión del conocimiento que utilice un modelo de deep learning para detectar la antracnosis en frutos de café mediante imágenes digitales, y que permita registrar, validar y compartir el conocimiento técnico sobre la enfermedad.',
   // Clima y riesgo (datos de Open-Meteo, sin sensores). Coordenadas aproximadas del distrito de
   // Shipasbamba; se ajustan en el panel a la finca. La regla de riesgo es conocimiento experto, no ML.
   clima_nombre: 'Shipasbamba (Bongará, Amazonas)',
@@ -87,6 +87,7 @@ export const LEGACY_DEFAULTS = {
     traz_general: [
       'Desarrollar y evaluar un modelo de Deep Learning basado en redes neuronales convolucionales para detectar antracnosis en frutos de café mediante el análisis de imágenes digitales.',
       'Desarrollar un sistema de gestión del conocimiento que utilice un modelo de deep learning para detectar la antracnosis en frutos de café mediante imágenes digitales, y que permita registrar, validar y compartir el conocimiento técnico sobre la enfermedad.',
+      'Desarrollar un sistema web de gestión del conocimiento que utilice un modelo de deep learning para detectar la antracnosis en frutos de café mediante imágenes digitales, y que permita registrar, validar y compartir el conocimiento técnico sobre la enfermedad en la empresa cafetalera El Alizal, del distrito de Shipasbamba (Bongará, Amazonas).',
     ],
     metodo_propuesta: [
       'Proponemos un modelo CNN que clasifique imágenes de frutos como sanos o con antracnosis, como apoyo a la identificación fitosanitaria.',
