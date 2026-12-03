@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-03T23:44:47.144Z",
+  "exported_at": "2026-12-03T23:48:15.534Z",
   "objectives": [
     {
       "code": 1,
@@ -11,7 +11,7 @@
     },
     {
       "code": 3,
-      "progress": 55
+      "progress": 100
     },
     {
       "code": 4,
@@ -838,6 +838,15 @@
       "seci_phase": "combinacion",
       "author_name": "Administrador",
       "created_at": "2026-12-03T23:44:46.281Z"
+    },
+    {
+      "objective_code": 3,
+      "previous_progress": 55,
+      "new_progress": 100,
+      "note": "Objetivo cumplido con la meta de 85 % sin cambios: el sistema la alcanza con su configuración recomendada. MobileNetV2 v1 (modelo por defecto) detecta el 87,9 % de los frutos con antracnosis en el conjunto de prueba y el resultado combinado de «Comparar ambos», el 90,7 %. EfficientNet-B0 solo no la alcanza (82,2 % con su umbral de 0,80) y queda como opción alternativa, con menos falsas alarmas. La tolerancia a la luz se evalúa aparte en el RNF04, que no se cumple con sombra ni poca luz y figura así en la matriz. La confirmación con fotos de campo, prevista al inicio, se descartó igual que en el objetivo 5.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-12-03T23:48:14.755Z"
     }
   ]
 }
