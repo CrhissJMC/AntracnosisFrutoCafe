@@ -43,7 +43,8 @@ export async function captureDetail(id) {
     `SELECT c.id, c.autor_id, c.tomada_en, c.latitud, c.longitud, u.name AS autor,
             c.altitud_m, c.humedad_pct, c.temperatura_c, c.precipitacion_mm,
             to_char(c.tomada_en AT TIME ZONE 'America/Lima', 'YYYY-MM-DD') AS fecha_local,
-            f.resultado, f.clase_final, f.validado
+            f.resultado, f.clase_final, f.validado,
+            c.prob_combinada, c.resultado_combinado, c.umbrales_combinado
        FROM capturas c
        JOIN v_diagnostico_final f ON f.captura_id = c.id
        LEFT JOIN users u ON u.id = c.autor_id

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Badge, Button, Icon, Text } from '../atoms';
-import { HealthLight, ImageFrame } from '../molecules';
+import { CombinedResult, HealthLight, ImageFrame } from '../molecules';
 import { api } from '../../lib/api.js';
 import { knowledgeClass } from '../../lib/diagnosis.js';
 import { KnowledgeLinks } from './KnowledgeLinks.jsx';
@@ -18,7 +18,10 @@ export function CaptureView({ capture }) {
   const [gradcam, setGradcam] = useState({});
   const current = capture.historial[0];
   // Fichas y productos: según la validación vigente; si no la hay, según el modelo.
-  const kbClass = knowledgeClass(current ? [current.clase_confirmada] : capture.diagnosticos.map((d) => d.resultado));
+  // Al comparar ambos modelos, vale el resultado combinado (promedio) mientras no haya validación.
+  const kbClass = knowledgeClass(
+    current ? [current.clase_confirmada] : capture.resultado_combinado ? [capture.resultado_combinado] : capture.diagnosticos.map((d) => d.resultado),
+  );
 
   const loadGradcam = async (model) => {
     setGradcam((g) => ({ ...g, [model]: { loading: true } }));
@@ -57,6 +60,15 @@ export function CaptureView({ capture }) {
           placeholder="Pídelo con el botón de cada modelo"
         />
       </div>
+
+      {capture.resultado_combinado && (
+        <CombinedResult
+          probability={capture.prob_combinada}
+          cls={capture.resultado_combinado}
+          thresholds={(capture.umbrales_combinado ?? []).map(Number)}
+          agree={new Set(capture.diagnosticos.map((d) => d.resultado)).size === 1}
+        />
+      )}
 
       <div className="cap-view__models">
         {capture.diagnosticos.map((d) => (

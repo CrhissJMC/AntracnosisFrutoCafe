@@ -1,5 +1,5 @@
 import { Icon, Link, Spinner } from '../atoms';
-import { Alert, Callout, EmptyState } from '../molecules';
+import { Alert, Callout, CombinedResult, EmptyState } from '../molecules';
 import { healthClass, knowledgeClass } from '../../lib/diagnosis.js';
 import { DiagnosisResult } from './DiagnosisResult.jsx';
 import { KnowledgeLinks } from './KnowledgeLinks.jsx';
@@ -41,10 +41,14 @@ export function DiagnosisPanel({ status, error, response, photo, descriptions })
   const results = response.results;
   const ready = results.filter((r) => r.available);
   const agree = ready.length > 1 && ready.every((r) => r.class === ready[0].class);
+  const combined = response.combinado;
+  // Fichas y productos: según el resultado combinado al comparar; si no, según el modelo.
+  const kbClass = combined ? combined.class : knowledgeClass(ready.map((r) => r.class));
 
   return (
     <div className="dx-panel">
-      {response.compared && ready.length > 1 && (
+      {combined && <CombinedResult probability={combined.probability} cls={combined.class} thresholds={combined.thresholds} agree={agree} />}
+      {response.compared && ready.length > 1 && !combined && (
         <Callout label="Comparación de modelos">
           <span className="dx-panel__agree">
             <Icon name={agree ? 'check' : 'alert'} size={16} />
@@ -61,8 +65,8 @@ export function DiagnosisPanel({ status, error, response, photo, descriptions })
           </div>
         ))}
       </div>
-      <ProductAdvice clase={knowledgeClass(ready.map((r) => r.class))} />
-      <KnowledgeLinks clase={knowledgeClass(ready.map((r) => r.class))} />
+      <ProductAdvice clase={kbClass} />
+      <KnowledgeLinks clase={kbClass} />
       <p className="dx-panel__note">
         Herramienta de apoyo a la decisión: no reemplaza el diagnóstico de laboratorio. ¿Dudas? <Link to="/ayuda">Ayuda y preguntas frecuentes</Link>.
       </p>

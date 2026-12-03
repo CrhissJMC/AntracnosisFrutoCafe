@@ -9,6 +9,7 @@ import { asyncHandler, HttpError, notFound, parseId } from '../lib/http.js';
 import { canSeeCapture } from '../lib/modulo.js';
 import { climateConfig, refreshForecast } from '../lib/clima.js';
 import { notifyReviewCase } from '../lib/notificaciones.js';
+import { combineResults } from '../lib/combinado.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -137,15 +138,21 @@ router.post(
       throw new HttpError(503, 'El modelo elegido todavía no está entrenado. La foto no se analizó.', { code: 'model_unavailable' });
     }
 
+    // Al comparar ambos modelos, el resultado combinado (promedio) es el vigente de la captura.
+    const combinado = models.length > 1 ? combineResults(results) : null;
+
     // Registro: foto en el volumen; captura y un diagnóstico por modelo en la base de datos.
     const image = await saveImage(data.image);
     let captura;
     try {
       captura = await withTransaction(async (client) => {
         const { rows } = await client.query(
-          `INSERT INTO capturas (autor_id, imagen, latitud, longitud, altitud_m, humedad_pct, temperatura_c, precipitacion_mm)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id, tomada_en`,
-          [req.user.id, image.name, data.latitud, data.longitud, data.altitud_m, data.humedad_pct, data.temperatura_c, data.precipitacion_mm],
+          `INSERT INTO capturas (autor_id, imagen, latitud, longitud, altitud_m, humedad_pct, temperatura_c, precipitacion_mm,
+                                 prob_combinada, resultado_combinado, umbrales_combinado)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id, tomada_en`,
+          [req.user.id, image.name, data.latitud, data.longitud, data.altitud_m, data.humedad_pct, data.temperatura_c, data.precipitacion_mm,
+           combinado?.probability ?? null, combinado?.class ?? null,
+           combinado ? [combinado.thresholds.inferior, combinado.thresholds.superior] : null],
         );
         for (const r of results.filter((x) => x.available)) {
           await client.query(
@@ -170,6 +177,7 @@ router.post(
     res.status(201).json({
       compared: models.length > 1,
       results,
+      combinado,
       captura: {
         id: captura.id,
         tomada_en: captura.tomada_en,

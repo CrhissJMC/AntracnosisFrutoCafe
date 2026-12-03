@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-03T23:25:45.478Z",
+  "exported_at": "2026-12-03T23:44:47.144Z",
   "objectives": [
     {
       "code": 1,
@@ -829,6 +829,15 @@
       "seci_phase": "internalizacion",
       "author_name": "Administrador",
       "created_at": "2026-12-03T23:25:44.638Z"
+    },
+    {
+      "objective_code": 3,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Resultado combinado en «Comparar ambos»: el sistema promedia las probabilidades de los dos modelos y decide con umbrales 0,10 y 0,70 (elegidos con validación). En el conjunto de prueba detecta el 90,7 % de los frutos con antracnosis (MobileNetV2 solo: 87,9 %; EfficientNet-B0 solo: 82,2 %), con 25 falsas alarmas y 2 frutos enfermos dados por sanos, mejor que cada modelo por separado. Se guarda con la captura y es el resultado vigente mientras no haya validación; las capturas anteriores no cambian. También se evaluó bajar el umbral superior de EfficientNet-B0 a 0,75 (recall 91,6 %), pero el equipo decidió mantenerlo en 0,80. Evidencia: datos/evaluaciones/sensibilidad_superior_y_combinado.json. CP01–CP10 aprobados.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-12-03T23:44:46.281Z"
     }
   ]
 }

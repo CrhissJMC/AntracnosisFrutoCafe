@@ -111,6 +111,11 @@ ALTER TABLE capturas ADD COLUMN IF NOT EXISTS altitud_m        INTEGER      CHEC
 ALTER TABLE capturas ADD COLUMN IF NOT EXISTS humedad_pct      NUMERIC(4,1) CHECK (humedad_pct BETWEEN 0 AND 100);
 ALTER TABLE capturas ADD COLUMN IF NOT EXISTS temperatura_c    NUMERIC(4,1) CHECK (temperatura_c BETWEEN -5 AND 45);
 ALTER TABLE capturas ADD COLUMN IF NOT EXISTS precipitacion_mm NUMERIC(6,1) CHECK (precipitacion_mm BETWEEN 0 AND 500);
+-- Resultado combinado (03/12/2026): al comparar ambos modelos, promedio de sus probabilidades con umbrales 0,10 y 0,70.
+-- Se guarda con la captura (con sus umbrales) y es el resultado vigente mientras no haya validación. Vacío si se usó un solo modelo.
+ALTER TABLE capturas ADD COLUMN IF NOT EXISTS prob_combinada      NUMERIC(5,4) CHECK (prob_combinada BETWEEN 0 AND 1);
+ALTER TABLE capturas ADD COLUMN IF NOT EXISTS resultado_combinado VARCHAR(12)  CHECK (resultado_combinado IN ('sano', 'revisar', 'antracnosis'));
+ALTER TABLE capturas ADD COLUMN IF NOT EXISTS umbrales_combinado  NUMERIC(3,2)[] CHECK (umbrales_combinado IS NULL OR array_length(umbrales_combinado, 1) = 2);
 
 -- Bases creadas cuando había parcelas: se quitan (primero las vistas que las usan).
 DROP VIEW IF EXISTS v_dataset_reentrenamiento, v_incidencia_mensual, v_diagnostico_final, v_validacion_vigente CASCADE;
@@ -200,9 +205,11 @@ ORDER BY captura_id, created_at DESC, id DESC;
 CREATE VIEW v_diagnostico_final AS
 SELECT DISTINCT ON (c.id)
        c.id AS captura_id, c.autor_id, c.tomada_en,
-       d.id AS diagnostico_id, d.modelo_id, d.prob_antracnosis, d.resultado,
+       d.id AS diagnostico_id, d.modelo_id,
+       COALESCE(c.prob_combinada, d.prob_antracnosis) AS prob_antracnosis,
+       COALESCE(c.resultado_combinado, d.resultado) AS resultado,
        v.clase_confirmada, v.perfil_validador, v.validador_nombre, v.validada_en,
-       COALESCE(v.clase_confirmada, d.resultado) AS clase_final,
+       COALESCE(v.clase_confirmada, c.resultado_combinado, d.resultado) AS clase_final,
        (v.validacion_id IS NOT NULL) AS validado
 FROM capturas c
 JOIN diagnosticos d ON d.captura_id = c.id

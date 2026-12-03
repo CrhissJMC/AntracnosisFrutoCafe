@@ -25,3 +25,4 @@ export { ImageFrame } from './ImageFrame.jsx';
 export { ModelOption } from './ModelOption.jsx';
 export { ProbabilityList } from './ProbabilityList.jsx';
 export { PersonCard } from './PersonCard.jsx';
+export { CombinedResult } from './CombinedResult.jsx';

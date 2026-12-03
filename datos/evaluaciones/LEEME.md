@@ -112,3 +112,26 @@ que los diagnósticos anteriores conserven los umbrales con que se decidieron (R
 El costo está en MobileNetV2: 2 frutos con antracnosis más (de 107) salen como sanos en lugar de ir al especialista.
 El barrido completo de umbrales está en `umbral_inferior_10.json`; las probabilidades se obtienen con
 `ml/entrenamiento/predicciones_umbral.py`.
+
+## Sensibilidad: resultado combinado en «Comparar ambos» (03/12/2026)
+
+Sin datos nuevos para reentrenar, se probaron dos formas de detectar más frutos con antracnosis usando las
+probabilidades de los modelos ya entrenados (`sensibilidad_superior_y_combinado.json`):
+
+1. **Umbral superior de EfficientNet-B0 en 0,75** (en lugar de 0,80), elegido con validación y un margen de 2 puntos
+   sobre la meta: en prueba, el recall sube de 82,2 % a 91,6 % (falsas alarmas: de 32 a 40). **No se aplicó:** el
+   equipo decidió mantener el umbral en 0,80.
+2. **Resultado combinado (aplicado):** al elegir «Comparar ambos», el sistema promedia las probabilidades de los dos
+   modelos y decide con los umbrales **0,10** y **0,70**, elegidos con validación (recall 86,1 %). Es el resultado
+   vigente de la captura mientras no haya validación, y se guarda con sus umbrales (`capturas.prob_combinada`,
+   `resultado_combinado` y `umbrales_combinado`). Las capturas anteriores no cambian.
+
+| Conjunto de prueba (568 fotos, 107 con antracnosis) | Recall | Precisión | F1 | Falsas alarmas | Antracnosis dadas por sanas | Fotos a «revisar» |
+|---|---|---|---|---|---|---|
+| MobileNetV2 v1 (0,10 / 0,69) | 87,9 % | 78,3 % | 0,828 | 26 | 4 | 7,2 % |
+| EfficientNet-B0 v0 (0,10 / 0,80) | 82,2 % | 73,3 % | 0,775 | 32 | 2 | 17,8 % |
+| **Combinado: promedio (0,10 / 0,70)** | **90,7 %** | **79,5 %** | **0,847** | **25** | **2** | 13,4 % |
+
+El promedio detecta más frutos enfermos, con menos falsas alarmas y menos enfermos dados por sanos que cada modelo
+solo (AUC del promedio: 0,974). El costo: tarda lo que los dos modelos juntos y manda más fotos a «revisar» que
+MobileNetV2 solo. Si los modelos no coinciden, además se avisa al especialista, como antes.

@@ -28,7 +28,7 @@ export function ModelPicker({ models, value, onChange, legend = 'Modelo de anál
         checked={value === COMPARE}
         onChange={onChange}
         title="Comparar ambos"
-        description="Analiza la misma foto con los dos modelos y muestra los resultados lado a lado"
+        description="Analiza la foto con los dos modelos y da un resultado combinado (el más sensible)"
         icon="columns"
         note={models.some((m) => !m.available) ? 'Requiere los dos modelos entrenados' : undefined}
       />

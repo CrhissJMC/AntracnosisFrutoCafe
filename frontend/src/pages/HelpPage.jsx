@@ -27,7 +27,7 @@ const FAQ = [
     q: '¿Qué modelo elijo?',
     a: [
       'Deja el recomendado (MobileNetV2): detecta más frutos enfermos y responde más rápido. EfficientNet-B0 da menos falsas alarmas, pero se le escapan más frutos enfermos.',
-      'Con «Comparar ambos» ves los dos resultados; si no coinciden, conviene que el especialista revise el caso.',
+      'Con «Comparar ambos» el sistema promedia los dos modelos y da un resultado combinado, que detecta más frutos enfermos que cada modelo solo; si los modelos no coinciden, además avisa al especialista.',
     ],
   },
   {

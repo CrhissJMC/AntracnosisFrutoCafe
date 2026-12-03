@@ -1,0 +1,108 @@
+{
+  "fecha": "2026-12-03",
+  "nota": "Probabilidades de ml/entrenamiento/predicciones_umbral.py. Los umbrales se eligen con validación; prueba solo confirma.",
+  "efficientnet_b0": {
+    "val": {
+      "umbral_superior_0.80": {
+        "n": 569,
+        "recall_antracnosis": 0.8519,
+        "precision_antracnosis": 0.7863,
+        "f1_antracnosis": 0.8178,
+        "verdaderos_positivos": 92,
+        "falsas_alarmas": 25,
+        "porcentaje_revisar": 15.1,
+        "antracnosis_dadas_por_sanas": 3,
+        "cumple_RNF01": true
+      },
+      "umbral_superior_0.75": {
+        "n": 569,
+        "recall_antracnosis": 0.8704,
+        "precision_antracnosis": 0.7581,
+        "f1_antracnosis": 0.8103,
+        "verdaderos_positivos": 94,
+        "falsas_alarmas": 30,
+        "porcentaje_revisar": 13.9,
+        "antracnosis_dadas_por_sanas": 3,
+        "cumple_RNF01": true
+      }
+    },
+    "test": {
+      "umbral_superior_0.80": {
+        "n": 568,
+        "recall_antracnosis": 0.8224,
+        "precision_antracnosis": 0.7333,
+        "f1_antracnosis": 0.7753,
+        "verdaderos_positivos": 88,
+        "falsas_alarmas": 32,
+        "porcentaje_revisar": 17.8,
+        "antracnosis_dadas_por_sanas": 2,
+        "cumple_RNF01": false
+      },
+      "umbral_superior_0.75": {
+        "n": 568,
+        "recall_antracnosis": 0.9159,
+        "precision_antracnosis": 0.7101,
+        "f1_antracnosis": 0.8,
+        "verdaderos_positivos": 98,
+        "falsas_alarmas": 40,
+        "porcentaje_revisar": 14.6,
+        "antracnosis_dadas_por_sanas": 2,
+        "cumple_RNF01": true
+      }
+    }
+  },
+  "combinado": {
+    "val": {
+      "promedio_0.10_0.70": {
+        "n": 569,
+        "recall_antracnosis": 0.8611,
+        "precision_antracnosis": 0.8304,
+        "f1_antracnosis": 0.8455,
+        "verdaderos_positivos": 93,
+        "falsas_alarmas": 19,
+        "porcentaje_revisar": 14.2,
+        "antracnosis_dadas_por_sanas": 5,
+        "cumple_RNF01": true
+      },
+      "auc_promedio": 0.9708
+    },
+    "test": {
+      "promedio_0.10_0.70": {
+        "n": 568,
+        "recall_antracnosis": 0.9065,
+        "precision_antracnosis": 0.7951,
+        "f1_antracnosis": 0.8472,
+        "verdaderos_positivos": 97,
+        "falsas_alarmas": 25,
+        "porcentaje_revisar": 13.4,
+        "antracnosis_dadas_por_sanas": 2,
+        "cumple_RNF01": true
+      },
+      "auc_promedio": 0.9736
+    }
+  },
+  "referencia_mobilenet_v2": {
+    "val": {
+      "n": 569,
+      "recall_antracnosis": 0.8519,
+      "precision_antracnosis": 0.844,
+      "f1_antracnosis": 0.8479,
+      "verdaderos_positivos": 92,
+      "falsas_alarmas": 17,
+      "porcentaje_revisar": 9.1,
+      "antracnosis_dadas_por_sanas": 7,
+      "cumple_RNF01": true
+    },
+    "test": {
+      "n": 568,
+      "recall_antracnosis": 0.8785,
+      "precision_antracnosis": 0.7833,
+      "f1_antracnosis": 0.8282,
+      "verdaderos_positivos": 94,
+      "falsas_alarmas": 26,
+      "porcentaje_revisar": 7.2,
+      "antracnosis_dadas_por_sanas": 4,
+      "cumple_RNF01": true
+    }
+  }
+}
