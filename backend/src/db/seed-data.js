@@ -457,11 +457,20 @@ const METHOD_TEXTS_V7 = {
   'estado|Validación del sistema': () => 'Casi listo. Hecho: casos de prueba CP01–CP10 (los diez aprobados); evaluación en el conjunto de prueba independiente; prueba de iluminación simulada (RNF04): con MobileNetV2 v1 el recall se mantiene con sol directo y luz cálida, pero cae con sombra y poca luz, por eso el sistema avisa cuando la foto está oscura; evaluación heurística con los 10 principios de Nielsen (8 hallazgos, ninguno catastrófico); y encuesta SUS en la página /encuesta. Falta: reunir las respuestas de la encuesta SUS. Sin acceso a una finca, la prueba con fotos de campo queda como trabajo futuro.',
 };
 const LIMITACION_ILUMINACION = ['limitaciones', 'Sensible a la iluminación', 'En la prueba de iluminación simulada, MobileNetV2 v1 mantiene el recall con sol directo (78,5 %) y luz cálida (82,2 %), pero con sombra o poca luz cae de 87,9 % a entre 2,8 % y 31,8 %. Con sombra, la mayoría de esos frutos pasan a «revisar»; con poca luz, 32 de 107 salen como sanos. El sistema avisa cuando la foto está oscura, y reentrenar con más variación de luz queda como mejora.'];
-export const METHOD_ITEMS = METHOD_ITEMS_V6.flatMap((i) => {
+const METHOD_ITEMS_V7 = METHOD_ITEMS_V6.flatMap((i) => {
   const t = METHOD_TEXTS_V7[`${i[0]}|${i[1]}`];
   const item = t ? [i[0], i[1], t(i[2])] : i;
   return i[0] === 'limitaciones' && i[1] === 'Modelos sin validar en campo' ? [item, LIMITACION_ILUMINACION] : [item];
 });
+// v8 (04/12/2026): pasos de la arquitectura resumidos (el detalle está en el informe).
+const FLUJO_V8 = {
+  Datos: '3 840 fotos de tres conjuntos públicos (Roboflow y Zenodo): un fruto por imagen, sin duplicados ni fotos borrosas; 768 con antracnosis.',
+  Preprocesamiento: 'Recorte a 224 × 224 píxeles y normalización. En la v1, cada foto de entrenamiento suma 4 variantes: de 2 703 a 13 515 imágenes.',
+  Modelos: 'EfficientNet-B0 y MobileNetV2 preentrenados. MobileNetV2 es el recomendado: mejor AUC (0,972), único con recall de 85 % y más rápido.',
+  Entrenamiento: 'Transferencia de aprendizaje en dos fases con una GPU RTX 4060. Dos umbrales convierten la probabilidad en sano, revisar o antracnosis.',
+  Evaluación: 'Recall, precisión, F1 y AUC en el conjunto de prueba, mapas Grad-CAM, prueba de iluminación simulada, evaluación heurística y encuesta SUS.',
+};
+export const METHOD_ITEMS = METHOD_ITEMS_V7.map((i) => (i[0] === 'flujo' && FLUJO_V8[i[1]] ? [i[0], i[1], FLUJO_V8[i[1]]] : i));
 
 // v5: Arquitectura, métricas y alcance antes de describir la v1 y las funciones de gestión del conocimiento
 // (solo esas secciones; se actualizan si nadie las editó).
@@ -1042,6 +1051,7 @@ export const LEGACY_METHOD_VERSIONS = [
   FLUJO_V1,
   METHOD_ITEMS_V5,
   METHOD_ITEMS_V6,
+  METHOD_ITEMS_V7,
   ESTADO_ITEMS_V17,
   // Alcance cuando existía el perfil «propietario»
   METHOD_ITEMS_V5.map((i) =>
