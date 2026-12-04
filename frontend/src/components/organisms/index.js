@@ -41,3 +41,4 @@ export { WeatherPanel } from './WeatherPanel.jsx';
 export { ModesCard, MODE_OPTIONS } from './ModesCard.jsx';
 export { AnalysisDetails, useExpertView } from './AnalysisDetails.jsx';
 export { LogBook } from './LogBook.jsx';
+export { TechGridSection } from './TechGrid.jsx';

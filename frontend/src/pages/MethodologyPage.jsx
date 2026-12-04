@@ -1,5 +1,5 @@
 import { Callout } from '../components/molecules';
-import { CardGridSection, ListColumnsSection, PageHero, ShowcaseSection, StepsSection } from '../components/organisms';
+import { CardGridSection, ListColumnsSection, PageHero, ShowcaseSection, StepsSection, TechGridSection } from '../components/organisms';
 import { MainLayout } from '../components/templates';
 import { useSite } from '../context/SiteContext.jsx';
 import { HEALTH_COLORS } from '../lib/traceability.js';
@@ -126,7 +126,7 @@ export function MethodologyPage() {
         </StepsSection>
       )}
 
-      <CardGridSection title="Tecnologías y herramientas" id="tecnologias" items={section('tecnologias')} marker="number" min={200} />
+      <TechGridSection title="Tecnologías y herramientas" id="tecnologias" items={section('tecnologias')} min={220} />
 
       <ListColumnsSection title="Alcance del proyecto" id="alcance" items={section('alcance')} min={320} />
 
