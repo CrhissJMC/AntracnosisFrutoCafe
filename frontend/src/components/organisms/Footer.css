@@ -15,3 +15,19 @@
 @media (max-width: 720px) {
   .footer__grid { grid-template-columns: 1fr; gap: var(--space-8); }
 }
+
+.footer__desk { display: none; }
+
+/* PC: pie compacto (no más de un cuarto de la ventana): los enlaces en tres columnas y menos relleno */
+@media (min-width: 900px) {
+  .footer { padding-top: var(--space-5); }
+  .footer__grid { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 0.9fr); gap: var(--space-10); padding-bottom: var(--space-3); }
+  .footer__brand { font-size: 1.2rem; margin-bottom: var(--space-2); }
+  .footer__tagline { margin-bottom: var(--space-2); line-height: 1.5; }
+  .footer__title { margin-bottom: var(--space-2); }
+  nav .footer__list { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: var(--space-8); }
+  .footer__list a { min-height: 26px; }
+  .footer__bottom { display: none; }
+  .footer__desk { display: block; }
+  .footer__legal { margin-top: var(--space-2); font-size: var(--text-xs); color: rgba(255, 255, 255, 0.45); }
+}

@@ -1,0 +1,23 @@
+/*
+ * Inicio en PC: la portada (con sus cifras), «¿Qué es?» y la banda del diagnóstico ocupan cada una
+ * la ventana completa debajo de la barra de navegación; la rueda del mouse salta de una a otra (useScreenJump).
+ * En el celular quedan como antes (su contenido es más alto que la pantalla).
+ */
+@media (min-width: 900px) and (min-height: 560px) {
+  .home-screen {
+    min-height: calc(100svh - var(--navbar-h));
+    display: flex; flex-direction: column;
+  }
+  .home-screen > * { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  /* Portada: la foto llena el espacio y las cifras quedan al pie de la ventana */
+  .home-screen--hero > .hero-stats { flex: 0 0 auto; }
+  .home-screen--hero .hero__grid { width: 100%; padding-block: var(--space-6); }
+  .home-screen--hero .hero__collage { max-height: calc(100svh - var(--navbar-h) - 260px); }
+  .home-screen--hero .hero-stats__list { padding-block: var(--space-6); }
+  /* «¿Qué es?»: la foto no pasa del alto de la ventana */
+  .home-screen .what-is__media { max-height: min(600px, calc(100svh - var(--navbar-h) - 2 * var(--space-12))); }
+  .home-screen > .what-is { padding-block: var(--space-12); }
+  .home-screen > .what-is > .container { width: 100%; }
+  /* Banda del diagnóstico: menos relleno para que quepa en pantallas de 768 px */
+  .home-screen .dx-band__inner { width: 100%; padding-block: var(--space-10); }
+}

@@ -13,6 +13,8 @@ export function Footer() {
           <p className="footer__brand">{s.site_name || 'DiagnostiCafé'}</p>
           <p className="footer__tagline">{s.footer_tagline}</p>
           <p className="footer__loc">{s.contact_location}</p>
+          {/* en PC, la línea final va dentro de las columnas para que el pie sea más bajo */}
+          <p className="footer__legal footer__desk">© {year} {s.site_name || 'DiagnostiCafé'} · Fines educativos</p>
         </div>
         <nav aria-label="Pie de página">
           <p className="footer__title">El proyecto</p>
@@ -43,6 +45,7 @@ export function Footer() {
             )}
             {s.contact_hours && <li className="footer__muted">{s.contact_hours}</li>}
           </ul>
+          {s.footer_note && <p className="footer__legal footer__desk">{s.footer_note}</p>}
         </div>
       </div>
       <div className="container footer__bottom">
