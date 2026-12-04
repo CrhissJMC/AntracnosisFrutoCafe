@@ -1,5 +1,4 @@
 .logo { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-family: var(--font-serif); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; white-space: nowrap; }
-.logo svg { flex-shrink: 0; color: var(--color-accent); }
-.logo--brand { color: var(--color-text); --logo-cut: var(--color-surface); }
-.logo--inverse { color: var(--color-text-inverse); --logo-cut: var(--color-forest-900); }
-.navbar .logo { --logo-cut: var(--color-forest-900); }
+.logo svg { flex-shrink: 0; }
+.logo--brand { color: var(--color-text); }
+.logo--inverse { color: var(--color-text-inverse); }
