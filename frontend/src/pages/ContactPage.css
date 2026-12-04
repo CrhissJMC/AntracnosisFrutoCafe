@@ -1,3 +1,26 @@
 .contact-page { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-16); align-items: start; }
 .contact-page__info { display: flex; flex-direction: column; gap: var(--space-8); }
 @media (max-width: 760px) { .contact-page { grid-template-columns: 1fr; gap: var(--space-10); } }
+.contact-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+
+/*
+ * PC: la barra, el encabezado, el formulario y el pie caben en la ventana sin desplazamiento.
+ * El área del mensaje toma el alto que sobra (crece en pantallas altas).
+ */
+@media (min-width: 900px) and (min-height: 680px) {
+  .main-layout:has(> .contact-screen) { display: flex; flex-direction: column; }
+  .contact-screen { flex: 1; display: flex; flex-direction: column; }
+  .contact-screen > .page-hero { padding-block: var(--space-6); }
+  .contact-screen > .section { flex: 1; display: flex; padding-block: var(--space-6); }
+  .contact-screen > .section > .container { display: flex; flex-direction: column; }
+  .contact-screen .contact-page { flex: 1; align-items: stretch; }
+  .contact-screen .contact-page__info { gap: var(--space-5); justify-content: center; }
+  .contact-screen .contact-form { gap: var(--space-4); }
+  .contact-screen .contact-form__message { flex: 1; display: flex; flex-direction: column; }
+  .contact-screen .contact-form__message textarea { flex: 1 1 0; height: 0; min-height: 72px; resize: none; }
+}
+/* Ventanas bajas (p. ej. 1280 × 720): menos relleno para que siga sin desplazamiento */
+@media (min-width: 900px) and (min-height: 680px) and (max-height: 760px) {
+  .contact-screen > .page-hero { padding-block: var(--space-4); }
+  .contact-screen > .section { padding-block: var(--space-4); }
+}

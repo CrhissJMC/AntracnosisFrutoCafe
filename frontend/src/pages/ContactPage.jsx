@@ -8,6 +8,8 @@ export function ContactPage() {
   const { settings: s } = useSite();
   return (
     <MainLayout>
+      {/* En PC, encabezado y formulario ocupan juntos la ventana, sin desplazamiento (ContactPage.css) */}
+      <div className="contact-screen">
       <PageHero image="/img/encabezados/contacto.jpg" label="Contacto" title="Hablemos" description="¿Tienes preguntas o quieres colaborar? Déjanos un mensaje." />
       <Section>
         <div className="contact-page">
@@ -25,6 +27,7 @@ export function ContactPage() {
           <ContactForm />
         </div>
       </Section>
+      </div>
     </MainLayout>
   );
 }

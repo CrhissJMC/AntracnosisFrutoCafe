@@ -25,19 +25,19 @@ export function ContactForm() {
           <Input {...form.field('email')} type="email" autoComplete="email" inputMode="email" required maxLength={160} />
         </FormField>
       </div>
-      <FormField label="Mensaje" error={form.errors.message}>
+      <FormField label="Mensaje" error={form.errors.message} className="contact-form__message">
         <Textarea {...form.field('message')} rows={6} required maxLength={4000} />
       </FormField>
       {/* Campo trampa para bots: oculto a personas y lectores de pantalla */}
       <input {...form.field('website')} className="contact-form__trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <Text size="sm">Tus datos se usarán únicamente para atender esta consulta.</Text>
       {form.formError && <Alert tone="error">{form.formError}</Alert>}
       {sent && (
         <Alert tone="success" onClose={() => setSent(false)}>
           ¡Mensaje enviado! Te responderemos pronto.
         </Alert>
       )}
-      <div>
+      <div className="contact-form__foot">
+        <Text size="sm">Tus datos se usarán únicamente para atender esta consulta.</Text>
         <Button type="submit" loading={form.submitting}>
           {!form.submitting && <Icon name="mail" size={16} />} Enviar mensaje
         </Button>
