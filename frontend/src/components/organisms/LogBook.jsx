@@ -5,7 +5,6 @@ import { formatDateTime } from '../../lib/format.js';
 import { SECI, objectiveColor } from '../../lib/traceability.js';
 import './LogBook.css';
 
-const RINGS = 7; // anillos de cada grupo del espiral (arriba y abajo, como una libreta apaisada)
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** Manchas de café distintas en cada hoja, pero siempre las mismas para la misma hoja. */
@@ -32,6 +31,11 @@ function Sheet({ entry, number, total }) {
         <span className="logbook__label">Registro N.º {number}</span>
         <time dateTime={entry.created_at}>{formatDateTime(entry.created_at)}</time>
       </div>
+      <span className="logbook__stamp" aria-hidden="true">
+        <small>Registrado</small>
+        <b>{new Date(entry.created_at).toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: '2-digit' })}</b>
+        <small>N.º {number}</small>
+      </span>
       <p className="logbook__target">
         <Dot size={10} color={entry.objective_code ? objectiveColor(entry.objective_code) : 'var(--color-text-muted)'} />
         {entry.objective_code ? `Objetivo ${entry.objective_code}` : 'General'}
@@ -61,7 +65,7 @@ function Sheet({ entry, number, total }) {
 }
 
 /**
- * Bitácora con forma de libreta de espiral apaisada: un registro por hoja, en orden cronológico.
+ * Bitácora con forma de libro de campo del caficultor (tapa de cuero cosida al lomo): un registro por hoja, en orden cronológico.
  * Abre en el registro más reciente; se pasa de hoja con los botones, las flechas del teclado o deslizando.
  */
 export function LogBook({ log }) {
@@ -128,14 +132,17 @@ export function LogBook({ log }) {
           if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
         }}
       >
-        <div className="logbook__spiral" aria-hidden="true">
-          {[0, 1].map((g) => (
-            <div key={g} className="logbook__rings">
-              {Array.from({ length: RINGS }, (_, i) => (
-                <span key={i} className="logbook__ring" />
-              ))}
-            </div>
-          ))}
+        <div className="logbook__spine" aria-hidden="true" />
+        <div className="logbook__cover" aria-hidden="true">
+          <svg className="logbook__bean" viewBox="0 0 24 32" width="18" height="24">
+            <ellipse cx="12" cy="16" rx="10" ry="14" />
+            <path d="M12 3c-4 5 4 9 0 13s4 9 0 13" />
+          </svg>
+          <span>Libro de campo</span>
+          <svg className="logbook__bean" viewBox="0 0 24 32" width="18" height="24">
+            <ellipse cx="12" cy="16" rx="10" ry="14" />
+            <path d="M12 3c-4 5 4 9 0 13s4 9 0 13" />
+          </svg>
         </div>
         <div className="logbook__pages">
           <div className="logbook__page" aria-live="polite">

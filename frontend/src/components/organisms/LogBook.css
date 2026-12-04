@@ -1,46 +1,56 @@
-/* Bitácora como libreta de espiral apaisada: tapa roja con textura, hojas de papel viejo con manchas de café. */
+/* Libro de campo del caficultor: tapa de cuero café con pespunte, lomo cosido, hojas de papel viejo con manchas de café. */
 .logbook { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
 .logbook__intro { text-align: center; max-width: 620px; }
 .logbook__title { margin-bottom: var(--space-2); }
 .logbook__intro p { font-size: var(--text-sm); color: var(--color-text-muted); }
 .logbook__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Tapa: rojo con grano de cartulina (ruido SVG) y un borde algo gastado */
+/* Tapa: cuero café con grano (ruido SVG), pespunte dorado alrededor y borde gastado */
 .logbook__book {
-  --cover: #c8564f;
+  --cover: #7a4a2e;
+  --gold: #e2c48a;
   position: relative;
   width: min(100%, 960px);
-  padding: 22px 22px 26px 52px;
-  border-radius: 6px 10px 10px 6px;
+  padding: 50px 24px 26px 58px;
+  border-radius: 4px 12px 12px 4px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .55 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 90% at 50% 40%, #d0605a 0%, var(--cover) 55%, #a9423d 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 -2px 6px rgba(0, 0, 0, 0.18) inset, 0 18px 36px -18px rgba(70, 30, 20, 0.55), 0 4px 10px rgba(70, 30, 20, 0.18);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .04 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 100% at 45% 30%, #8a5534 0%, var(--cover) 45%, #5a321e 85%, #4a2817 100%);
+  box-shadow: 0 1px 0 rgba(255, 230, 190, 0.18) inset, 0 -3px 8px rgba(0, 0, 0, 0.3) inset, 0 18px 36px -18px rgba(50, 25, 10, 0.65), 0 4px 10px rgba(50, 25, 10, 0.22);
   outline: none;
 }
-.logbook__book:focus-visible { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-brand), 0 18px 36px -18px rgba(70, 30, 20, 0.55); }
+/* pespunte alrededor de la tapa */
+.logbook__book::before {
+  content: ''; position: absolute; inset: 7px 7px 7px 46px; pointer-events: none;
+  border: 1.5px dashed rgba(226, 196, 138, 0.45); border-radius: 3px 8px 8px 3px;
+}
+.logbook__book:focus-visible { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-brand), 0 18px 36px -18px rgba(50, 25, 10, 0.65); }
 
-/* Espiral: dos grupos de anillos sobre el borde izquierdo */
-.logbook__spiral {
-  position: absolute; z-index: 3; left: 8px; top: 18px; bottom: 18px; width: 40px;
-  display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+/* Lomo: cuero más oscuro con una costura de hilo */
+.logbook__spine {
+  position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 40px; pointer-events: none;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(to right, #3c2013 0%, #5a321e 45%, #4a2817 80%, rgba(30, 15, 8, 0.6) 100%);
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35), 2px 0 0 rgba(255, 220, 170, 0.08);
 }
-.logbook__rings { display: flex; flex-direction: column; gap: clamp(6px, 1.4vw, 12px); }
-.logbook__ring { position: relative; display: block; width: 40px; height: 12px; }
-/* el alambre: un óvalo que entra por el agujero de la hoja */
-.logbook__ring::before {
-  content: ''; position: absolute; left: -6px; top: 0; width: 38px; height: 11px;
-  border: 3px solid #1f1c1b; border-left-color: #3a3533; border-radius: 50%;
-  transform: rotate(-8deg); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+.logbook__spine::after {
+  content: ''; position: absolute; left: 19px; top: 14px; bottom: 14px; width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 9px, transparent 9px 16px);
+  opacity: 0.75; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
 }
-/* el agujero en el papel */
-.logbook__ring::after {
-  content: ''; position: absolute; left: 30px; top: 3px; width: 6px; height: 6px; border-radius: 50%;
-  background: #3b2a1e; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+
+/* Título repujado en dorado sobre la tapa */
+.logbook__cover {
+  position: absolute; top: 13px; left: 46px; right: 10px;
+  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+  font-family: var(--font-serif); font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 235, 200, 0.15);
+  pointer-events: none;
 }
+.logbook__bean { fill: none; stroke: var(--gold); stroke-width: 1.6; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5)); }
 
 /* Hojas: la de abajo da la altura; la que se pasa va encima */
-.logbook__pages { position: relative; perspective: 1800px; }
+.logbook__pages { position: relative; z-index: 1; perspective: 1800px; }
 .logbook__page {
   position: relative;
   min-height: clamp(300px, 36vw, 420px);
@@ -98,6 +108,19 @@
 .logbook__author { font-size: var(--text-xs); color: #6e5338; }
 .logbook__folio { margin-left: auto; font-family: var(--font-serif); font-size: var(--text-sm); color: #7a5c3d; font-variant-numeric: tabular-nums; }
 
+/* Sello de tinta de cada registro */
+.logbook__stamp {
+  position: absolute; top: clamp(40px, 5vw, 56px); right: clamp(16px, 3.5vw, 40px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 84px; height: 84px; border-radius: 50%;
+  border: 2px solid currentColor; box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px currentColor;
+  color: rgba(122, 52, 30, 0.62); transform: rotate(-12deg); mix-blend-mode: multiply; pointer-events: none;
+  font-family: var(--font-sans); text-transform: uppercase; text-align: center; line-height: 1.1;
+}
+.logbook__stamp small { font-size: 0.56rem; font-weight: 800; letter-spacing: 0.12em; }
+.logbook__stamp b { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; }
+.logbook__target, .logbook__change { padding-right: 96px; }
+
 /* Controles */
 .logbook__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); width: min(100%, 960px); }
 .logbook__btn {
@@ -113,11 +136,14 @@
 .logbook__count { font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {
-  .logbook__book { padding: 14px 12px 18px 40px; }
-  .logbook__spiral { left: 4px; width: 34px; }
-  .logbook__ring, .logbook__ring::before { width: 32px; }
-  .logbook__ring::after { left: 24px; }
-  .logbook__rings { gap: 5px; }
+  .logbook__book { padding: 42px 10px 16px 34px; }
+  .logbook__book::before { inset: 5px 5px 5px 32px; }
+  .logbook__spine { width: 28px; }
+  .logbook__spine::after { left: 13px; }
+  .logbook__cover { top: 10px; left: 32px; font-size: 0.78rem; letter-spacing: 0.16em; }
+  .logbook__stamp { width: 66px; height: 66px; }
+  .logbook__stamp b { font-size: 0.6rem; }
+  .logbook__target, .logbook__change { padding-right: 70px; }
   .logbook__note { line-height: 1.7rem; }
   .logbook__jump { order: -1; flex-basis: 100%; }
 }

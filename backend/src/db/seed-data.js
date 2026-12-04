@@ -36,7 +36,7 @@ export const SETTINGS = {
   metodo_conocimiento_nota:
     'El sistema sigue el modelo SECI de Nonaka y Takeuchi: el criterio del especialista, que antes quedaba solo en su experiencia, se convierte en validaciones registradas y fichas de manejo que vuelven al productor y alimentan una nueva versión del modelo en cada ciclo.',
   blog_label: 'CUADERNO DE CAMPO · 2026',
-  blog_title: 'Ciencia que cuida el café',
+  blog_title: 'Del campo al conocimiento compartido',
   blog_desc:
     'Artículos sobre sanidad vegetal, prevención y cuidado del fruto. Del conocimiento a la parcela.',
   contact_email: 'nfransa19@gmail.com',
@@ -84,6 +84,7 @@ export const LEGACY_DEFAULTS = {
   // clave → valores anteriores que se reemplazan por el actual de SETTINGS
   settings: {
     site_name: ['Proyecto Antracnosis'],
+    blog_title: ['Ciencia que cuida el café'],
     hero_label: ['FITOPATOLOGÍA DEL CAFÉ'],
     hero_title: ['Antracnosis en el fruto del café'],
     hero_image: ['https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1600&q=80'],
