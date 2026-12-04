@@ -1,0 +1,35 @@
+/*
+ * Pantallas completas en PC (Metodología): cada bloque `.full-screen` ocupa al menos la ventana bajo la barra
+ * de navegación, con su contenido centrado; la rueda del mouse salta de uno a otro (useScreenJump).
+ * Si un bloque es más alto que la ventana, crece y se recorre normal. En el celular no cambia nada.
+ */
+@media (min-width: 900px) and (min-height: 560px) {
+  .full-screen {
+    min-height: calc(100svh - var(--navbar-h));
+    display: flex; flex-direction: column;
+  }
+  .full-screen > * { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .full-screen > * > .container { width: 100%; }
+  .full-screen > .section, .full-screen > .showcase { padding-block: var(--space-8); }
+  /* encabezado + primer bloque: el encabezado conserva su alto y el bloque llena el resto */
+  .full-screen > .page-hero { flex: 0 0 auto; padding-block: var(--space-8); }
+  .full-screen > .page-hero + .section { padding-block: var(--space-6); }
+}
+
+/* Metodología en PC: rejillas más anchas y menos relleno para que cada bloque quepa en la ventana */
+@media (min-width: 900px) and (min-height: 560px) {
+  .full-screen .section__title { margin-bottom: var(--space-6); }
+  .full-screen .showcase__head { margin-bottom: var(--space-6); }
+  .full-screen .showcase__extra { margin-top: var(--space-5); max-width: 980px; }
+  .full-screen .content-section__extra { margin-top: var(--space-5); max-width: 980px; }
+}
+@media (min-width: 1100px) and (min-height: 560px) {
+  /* Arquitectura: los cinco pasos en una fila */
+  .full-screen #arquitectura .grid { grid-template-columns: repeat(5, 1fr); gap: var(--space-5); }
+  /* Tecnologías: catorce tarjetas en dos filas de siete */
+  .full-screen #tecnologias .grid { grid-template-columns: repeat(7, 1fr); gap: var(--space-3); }
+  .full-screen #tecnologias .tech-card { padding: var(--space-4) var(--space-3); }
+  .full-screen #tecnologias .tech-card__logo { width: 40px; height: 40px; }
+  /* Limitaciones: tres columnas con tarjetas más compactas */
+  .full-screen #limitaciones .info-card { padding: var(--space-5); }
+}

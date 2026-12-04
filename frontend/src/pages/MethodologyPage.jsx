@@ -2,6 +2,7 @@ import { Callout } from '../components/molecules';
 import { CardGridSection, ListColumnsSection, PageHero, ShowcaseSection, StepsSection, TechGridSection } from '../components/organisms';
 import { MainLayout } from '../components/templates';
 import { useSite } from '../context/SiteContext.jsx';
+import { useScreenJump } from '../hooks/useScreenJump.js';
 import { HEALTH_COLORS } from '../lib/traceability.js';
 
 const RECALL_GOAL = 85;
@@ -31,7 +32,10 @@ function classCard(item, i) {
 function parseResult(item) {
   const [name, ...tags] = item.title.split('·').map((t) => t.trim());
   const arch = name.replace(/\s+v\d.*$/i, '');
-  const lines = item.body.split('\n').map((l) => l.trim()).filter(Boolean);
+  const lines = item.body
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
   const rows = lines.filter((l) => l.includes(':')).map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]);
   return { arch, version: name.slice(arch.length).trim(), tags, rows };
 }
@@ -80,61 +84,79 @@ function resultCard(item) {
  */
 export function MethodologyPage() {
   const { settings: s, section } = useSite();
+  useScreenJump();
+  // En PC, cada bloque ocupa la ventana completa (styles/screens.css) y la rueda salta entre ellos.
   return (
     <MainLayout centered>
-      <PageHero image="/img/encabezados/metodologia.jpg" label="Metodología" title={s.metodo_title} description={s.metodo_desc} />
+      <div className="full-screen">
+        <PageHero image="/img/encabezados/metodologia.jpg" label="Metodología" title={s.metodo_title} description={s.metodo_desc} />
 
-      <CardGridSection title="El problema" id="problema" items={section('problema')} min={240}>
-        {s.metodo_propuesta && <Callout label="Propuesta">{s.metodo_propuesta}</Callout>}
-      </CardGridSection>
+        <CardGridSection title="El problema" id="problema" items={section('problema')} min={240}>
+          {s.metodo_propuesta && <Callout label="Propuesta">{s.metodo_propuesta}</Callout>}
+        </CardGridSection>
+      </div>
 
-      <ShowcaseSection
-        id="clases"
-        tone="alt"
-        eyebrow="Lo que responde el modelo"
-        title="*Estado* sanitario del fruto"
-        subtitle="Cada foto termina en un color del semáforo, con lo que se observa en el fruto y qué hacer."
-        tabs={[{ id: 'clases', label: 'Clases', items: section('clases') }]}
-        renderCard={classCard}
-      />
+      <div className="full-screen">
+        <ShowcaseSection
+          id="clases"
+          tone="alt"
+          eyebrow="Lo que responde el modelo"
+          title="*Estado* sanitario del fruto"
+          subtitle="Cada foto termina en un color del semáforo, con lo que se observa en el fruto y qué hacer."
+          tabs={[{ id: 'clases', label: 'Clases', items: section('clases') }]}
+          renderCard={classCard}
+        />
+      </div>
 
-      <StepsSection title="Arquitectura experimental" id="arquitectura" items={section('flujo')}>
-        {s.metodo_flujo_nota && <Callout label="Partición de los datos">{s.metodo_flujo_nota}</Callout>}
-      </StepsSection>
+      <div className="full-screen">
+        <StepsSection title="Arquitectura experimental" id="arquitectura" items={section('flujo')}>
+          {s.metodo_flujo_nota && <Callout label="Partición de los datos">{s.metodo_flujo_nota}</Callout>}
+        </StepsSection>
+      </div>
 
-      <CardGridSection title="Evaluación del desempeño" tone="alt" id="evaluacion" items={section('metricas')} marker={null}>
-        {s.metodo_metricas_nota && <Callout label="Meta del proyecto">{s.metodo_metricas_nota}</Callout>}
-      </CardGridSection>
+      <div className="full-screen">
+        <CardGridSection title="Evaluación del desempeño" tone="alt" id="evaluacion" items={section('metricas')} marker={null}>
+          {s.metodo_metricas_nota && <Callout label="Meta del proyecto">{s.metodo_metricas_nota}</Callout>}
+        </CardGridSection>
+      </div>
 
       {section('resultados').length > 0 && (
-        <ShowcaseSection
-          id="resultados"
-          eyebrow="Conjunto de prueba"
-          title="*Resultados* obtenidos"
-          subtitle="Cada versión de los modelos, medida con frutos que nunca vio al entrenar. La cifra grande es el recall: cuántos frutos enfermos detecta."
-          tabs={resultTabs(section('resultados'))}
-          renderCard={resultCard}
-          min={340}
-        >
-          {s.metodo_resultados_nota && <Callout label="Cómo leerlos">{s.metodo_resultados_nota}</Callout>}
-        </ShowcaseSection>
+        <div className="full-screen">
+          <ShowcaseSection
+            id="resultados"
+            eyebrow="Conjunto de prueba"
+            title="*Resultados* obtenidos"
+            subtitle="Cada versión de los modelos, medida con frutos que nunca vio al entrenar. La cifra grande es el recall: cuántos frutos enfermos detecta."
+            tabs={resultTabs(section('resultados'))}
+            renderCard={resultCard}
+            min={340}
+          >
+            {s.metodo_resultados_nota && <Callout label="Cómo leerlos">{s.metodo_resultados_nota}</Callout>}
+          </ShowcaseSection>
+        </div>
       )}
 
       {section('conocimiento').length > 0 && (
-        <StepsSection title="Ciclo de gestión del conocimiento" tone="alt" id="conocimiento" items={section('conocimiento')}>
-          {s.metodo_conocimiento_nota && <Callout label="Modelo SECI">{s.metodo_conocimiento_nota}</Callout>}
-        </StepsSection>
+        <div className="full-screen">
+          <StepsSection title="Ciclo de gestión del conocimiento" tone="alt" id="conocimiento" items={section('conocimiento')}>
+            {s.metodo_conocimiento_nota && <Callout label="Modelo SECI">{s.metodo_conocimiento_nota}</Callout>}
+          </StepsSection>
+        </div>
       )}
 
-      <TechGridSection title="Tecnologías y herramientas" id="tecnologias" items={section('tecnologias')} min={220} />
+      <div className="full-screen">
+        <TechGridSection title="Tecnologías y herramientas" id="tecnologias" items={section('tecnologias')} min={220} />
+      </div>
 
-      <ListColumnsSection title="Alcance del proyecto" id="alcance" items={section('alcance')} min={320} />
-
+      <div className="full-screen">
+        <ListColumnsSection title="Alcance del proyecto" id="alcance" items={section('alcance')} min={320} />
+      </div>
 
       {section('limitaciones').length > 0 && (
-        <CardGridSection title="Limitaciones" id="limitaciones" items={section('limitaciones')} marker="number" min={280} />
+        <div className="full-screen">
+          <CardGridSection title="Limitaciones" id="limitaciones" items={section('limitaciones')} marker="number" min={280} />
+        </div>
       )}
-
     </MainLayout>
   );
 }
