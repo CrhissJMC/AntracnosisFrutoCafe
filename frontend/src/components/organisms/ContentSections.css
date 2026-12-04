@@ -11,3 +11,6 @@
 .result-card__row dt { color: var(--color-text-muted); }
 .result-card__row dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .result-card__note { margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* Columnas de listas (Alcance): ocupan todo el ancho entre ellas, sin dejar huecos vacíos a la derecha */
+.grid.list-columns { grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min), 100%), 1fr)); }

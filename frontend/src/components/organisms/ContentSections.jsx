@@ -49,7 +49,7 @@ export function StepsSection({ title, items, tone = 'default', id, children }) {
 export function ListColumnsSection({ title, items, tone = 'dark', id, min = 200 }) {
   return (
     <Section title={title} tone={tone} id={id}>
-      <Grid min={min} gap="lg">
+      <Grid min={min} gap="lg" className="list-columns">
         {items.map((i) => (
           <ListColumn key={i.id} title={i.title} items={i.body.split('\n').map((l) => l.trim()).filter(Boolean)} />
         ))}

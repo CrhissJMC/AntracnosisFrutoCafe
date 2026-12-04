@@ -1,17 +1,36 @@
 .traz-layout { background: #f7f3ea; }
-.traz-layout__grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ring' 'left' 'right'; align-items: center; }
-.traz-layout__ring { grid-area: ring; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-width: 0; }
+.traz-layout__grid {
+  display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'general' 'ring' 'left' 'right' 'bottom';
+}
+.traz-layout__general { grid-area: general; display: flex; justify-content: center; min-width: 0; }
+.traz-layout__general > * { max-width: 640px; }
+.traz-layout__ring { grid-area: ring; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); min-width: 0; }
 .traz-layout__ring > * { max-width: 440px; }
-.traz-layout__left { grid-area: left; min-width: 0; }
-.traz-layout__right { grid-area: right; min-width: 0; }
+.traz-layout__left { grid-area: left; min-width: 0; display: flex; }
+.traz-layout__right { grid-area: right; min-width: 0; display: flex; }
+.traz-layout__bottom { grid-area: bottom; min-width: 0; display: flex; justify-content: center; }
+/* Las tarjetas de cada lado ocupan el mismo alto; la de abajo, el ancho de una tarjeta lateral */
+.traz-layout__left > *, .traz-layout__right > * { flex: 1; }
+.traz-layout__bottom > * { width: 100%; }
 .traz-layout__log { margin-top: var(--space-12); }
 .traz-layout__matrix { margin-top: var(--space-12); }
 .traz-layout__legend { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
 
 @media (min-width: 760px) {
-  .traz-layout__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'ring ring' 'left right'; align-items: start; }
+  .traz-layout__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'general general' 'ring ring' 'left right' 'bottom bottom';
+  }
+  .traz-layout__bottom > * { width: calc(50% - var(--space-3)); }
 }
-/* Escritorio: el anillo al centro, rodeado por los objetivos */
+/* Escritorio: el anillo al centro; objetivo general arriba, dos objetivos a cada lado y el último debajo */
 @media (min-width: 1100px) {
-  .traz-layout__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: 'left ring right'; align-items: center; }
+  .traz-layout__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: '. general .' 'left ring right' '. bottom .';
+  }
+  .traz-layout__general > *, .traz-layout__bottom > * { width: 100%; max-width: 480px; }
 }
+/* El objetivo general, centrado sobre el anillo, con la franja de acento arriba */
+.traz-layout__general .callout { text-align: center; border-left-width: 1px; border-top: 3px solid var(--color-accent); font-size: var(--text-base); }
