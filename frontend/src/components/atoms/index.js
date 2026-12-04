@@ -11,4 +11,5 @@ export { Link } from './Link.jsx';
 export { Logo } from './Logo.jsx';
 export { Spinner } from './Spinner.jsx';
 export { Tag, Badge, Dot } from './Tag.jsx';
+export { WeatherIcon, weatherLabel, WEATHER } from './WeatherIcon.jsx';
 export { Heading, Text, Eyebrow } from './Typography.jsx';

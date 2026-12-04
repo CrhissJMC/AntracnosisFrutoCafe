@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-03T23:48:15.534Z",
+  "exported_at": "2026-12-04T04:03:05.833Z",
   "objectives": [
     {
       "code": 1,
@@ -847,6 +847,15 @@
       "seci_phase": "combinacion",
       "author_name": "Administrador",
       "created_at": "2026-12-03T23:48:14.755Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Clima donde está el productor: la tarjeta del clima de Nuevo diagnóstico se rediseñó (clima actual con ícono, temperatura, máxima y mínima, próximos días, riesgo de antracnosis con el pronóstico de 7 días y «Hoy en detalle»: sensación térmica, nubosidad, lluvia, humedad, índice UV y viento). Con el botón «Usar mi ubicación», el navegador pide permiso y el sistema muestra el clima y el riesgo de la zona del usuario; la ubicación se redondea a unos 1 km, no se guarda ni se registra, y sin permiso se usa la finca. La regla de riesgo es la misma de conocimiento experto. Nueva ruta GET /api/clima/ahora (Open-Meteo, 30 consultas por minuto). Probado en 375 y 1280 px, con ubicación, sin permiso y volviendo a la finca.",
+      "seci_phase": "socializacion",
+      "author_name": "Administrador",
+      "created_at": "2026-12-04T04:03:05.235Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button, Checkbox, Icon, Text } from '../components/atoms';
 import { Alert, Callout } from '../components/molecules';
-import { ClimateRisk, DiagnosisPanel, ImageCapture, ModelPicker, ModuleTabs, PageHero, SiteConditions } from '../components/organisms';
+import { DiagnosisPanel, ImageCapture, ModelPicker, ModuleTabs, PageHero, SiteConditions, WeatherPanel } from '../components/organisms';
 import { DiagnosisLayout } from '../components/templates';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useSite } from '../context/SiteContext.jsx';
@@ -97,7 +97,7 @@ export function DiagnosisPage() {
           <ModuleTabs />
         </>
       }
-      aside={<ClimateRisk compact />}
+      aside={<WeatherPanel />}
       form={
         <div className="dx-form">
 

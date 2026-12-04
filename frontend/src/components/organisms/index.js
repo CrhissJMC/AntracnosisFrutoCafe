@@ -37,3 +37,4 @@ export { SiteConditions, SiteConditionsSummary } from './SiteConditions.jsx';
 export { Legend, monthLabel, PercentLine, SegmentedBar, StackedColumns, StatTile, ValueColumns } from './DashboardCharts.jsx';
 export { ClimateRisk, CaptureClimate } from './ClimateRisk.jsx';
 export { ShowcaseCard, ShowcaseSection } from './Showcase.jsx';
+export { WeatherPanel } from './WeatherPanel.jsx';

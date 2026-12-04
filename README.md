@@ -191,7 +191,8 @@ Analizar requiere iniciar sesión.
   - El nivel de los próximos 7 días es **alto** con 5 o más días favorables, **medio** con 3 o 4, y **bajo** con menos.
   - Todos los umbrales se editan en el panel.
 - **Dónde aparece:**
-  - en **Nuevo diagnóstico** y en el **Tablero**, la tarjeta de riesgo con el pronóstico de 7 días;
+  - en **Nuevo diagnóstico**, una **barra contraíble** con el clima de hoy, el lugar y, a la derecha, si hay riesgo de antracnosis («Hay riesgo alto», «Hay riesgo medio» o «Sin riesgo importante»); con «Ver detalle» se despliega la tarjeta completa (el estado abierto o cerrado se recuerda en ese navegador): clima actual (ícono, temperatura, máxima y mínima), los próximos días, el riesgo de antracnosis con el pronóstico de 7 días y «Hoy en detalle» (sensación térmica, nubosidad, lluvia, humedad, índice UV y viento). Con el botón **Usar mi ubicación**, el navegador pide permiso y se muestra el clima y el riesgo **donde está el usuario**; la ubicación se redondea a unos 1 km en el navegador y en la API, no se guarda ni se registra, y el permiso se recuerda en ese navegador. Sin permiso, se muestra la finca (`GET /clima/ahora`);
+  - en el **Tablero**, la tarjeta de riesgo de la finca con el pronóstico de 7 días;
   - en el detalle de cada captura (Historial y Validación), el clima de los 7 días previos;
   - en el Tablero, la **lluvia por mes** junto a la incidencia, en gráficos separados, y en la tabla de datos.
 - **Por qué no entra al modelo de las fotos:** el modelo clasifica lo que se ve en el fruto. Las fotos públicas de entrenamiento no tienen datos de clima, y no hay suficientes datos de la finca para aprender esa relación.
@@ -348,6 +349,7 @@ Cada nivel solo usa los niveles inferiores (átomos → moléculas → organismo
 | `GET /historial` (`desde`, `hasta`, `clase`, `estado`, `limit`, `offset`), `GET /historial/:id`, `GET /historial/exportar` (CSV con los mismos filtros) | con sesión: cada usuario ve sus capturas; especialista y admin, todas |
 | `GET /tablero` (`desde`, `hasta`): resumen, incidencia por mes, lluvia y días favorables por mes, y distribución por clase | especialista o admin |
 | `GET /clima`: últimos 7 días, pronóstico de 7 días y nivel de riesgo de antracnosis | público |
+| `GET /clima/ahora?lat=&lon=`: clima actual, 7 días y riesgo donde está el usuario (coordenadas redondeadas a 2 decimales, no se guardan); sin coordenadas, la finca | público (30 por minuto) |
 | `GET /notificaciones` (las 20 más recientes y cuántas no se leyeron), `POST /notificaciones/leer` (`{ id }` o todas) | con sesión: cada usuario, solo las suyas |
 | `GET /encuesta/preguntas`, `POST /encuesta` (`participante`, `respuestas` [10], `usoElSistema`, `comentario`); `GET /encuesta/resultados` y `DELETE /encuesta/:id` | público (las respuestas, con límite por IP); resultados y borrado, solo admin |
 | `GET /cuenta`, `PATCH /cuenta` (nombre, correo, `bio`, `ubicacion`), `PUT /cuenta/foto`, `GET /cuenta/foto/:id`, `PATCH /cuenta/clave` (`actual`, `nueva`), `POST /cuenta/baja` (`password`, `confirmacion: "ELIMINAR"`, `borrarCapturas`) | con sesión; la baja borra la cuenta, comentarios, avisos y postulaciones, y deja las capturas sin autor (o borra las no validadas si se pide). Un administrador no puede darse de baja |

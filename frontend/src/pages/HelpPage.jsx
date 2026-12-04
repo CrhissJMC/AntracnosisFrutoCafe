@@ -47,6 +47,13 @@ const FAQ = [
     ],
   },
   {
+    q: '¿El clima es el de donde estoy?',
+    a: [
+      'Solo si lo permites. En Nuevo diagnóstico pulsa «Usar mi ubicación» y acepta el permiso del navegador: verás el clima y el riesgo de antracnosis de tu zona. Si no das permiso, se muestra el clima de la finca configurada.',
+      'En un teléfono la ubicación es precisa; en una computadora es aproximada. Los datos del clima son estimados para la zona, no medidos en tu parcela.',
+    ],
+  },
+  {
     q: '¿Cómo me vuelvo especialista?',
     a: [
       'Inicia sesión, entra a «Mi perfil» (tu nombre en la barra superior) y completa «Ayuda como especialista» con tu profesión, tu experiencia y por qué quieres ayudar.',
@@ -68,6 +75,7 @@ const FAQ = [
     q: '¿Qué pasa con mis fotos y mi ubicación?',
     a: [
       'Antes de enviarla, el navegador reduce la foto y le quita los metadatos (incluida la ubicación GPS guardada en el archivo). La ubicación de la captura solo se guarda si tú la compartes.',
+      'Para el clima, si pulsas «Usar mi ubicación», se usa tu ubicación aproximada (unos 1 km) solo para consultar el pronóstico: no se guarda.',
     ],
   },
   {

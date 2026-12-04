@@ -5,8 +5,8 @@
 // mediciones en la parcela. Se guardan en `clima_diario` como caché: si Open-Meteo no responde, el
 // sistema usa lo guardado y el resto del sitio funciona igual.
 //
-// Solo se envían a Open-Meteo las coordenadas de la finca (configuradas por el administrador), nunca la
-// ubicación de los usuarios.
+// A Open-Meteo se envían las coordenadas de la finca (configuradas por el administrador) y, solo para la
+// tarjeta «ahora» y con permiso del usuario, su ubicación redondeada a unos 1 km (ver weatherNow).
 //
 // Riesgo: regla de conocimiento experto (no es un modelo de ML). Un día es «favorable» para la
 // antracnosis si la temperatura media está en el rango indicado y llueve o la humedad es muy alta; el
@@ -244,4 +244,75 @@ export async function climateByMonth(desde, hasta) {
   }
   for (const m of Object.values(meses)) m.lluvia_mm = Math.round(m.lluvia_mm * 10) / 10;
   return { meses, completo: complete };
+}
+
+// ── Clima «ahora» para la tarjeta de Nuevo diagnóstico ────────────────────────────────────────────
+// Con permiso del usuario, el navegador entrega su ubicación; se redondea a 2 decimales (unos 1,1 km)
+// antes de consultar Open-Meteo y no se guarda ni se registra en los logs. Sin ubicación, se usa la finca.
+// Incluye el clima actual, el pronóstico de 7 días y el riesgo de antracnosis con la misma regla experta.
+const NOW_CURRENT = 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,is_day';
+const NOW_DAILY =
+  'weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,relative_humidity_2m_mean,precipitation_sum,precipitation_probability_max,uv_index_max';
+const NOW_TTL_MS = 30 * 60 * 1000;
+const nowCache = new Map(); // clave «lat,lon» redondeada → { t, data }
+
+const round2 = (v) => Math.round(v * 100) / 100;
+
+/** Clima actual, 7 días y riesgo para unas coordenadas (o para la finca si no se dan). */
+export async function weatherNow(coords) {
+  const cfg = await climateConfig();
+  const own = coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lon);
+  const lat = own ? round2(coords.lat) : cfg.lat;
+  const lon = own ? round2(coords.lon) : cfg.lon;
+  const key = `${lat},${lon}`;
+  const hit = nowCache.get(key);
+  let raw = hit && Date.now() - hit.t < NOW_TTL_MS ? hit.data : null;
+  if (!raw) {
+    const params = new URLSearchParams({
+      latitude: String(lat), longitude: String(lon), timezone: 'auto', forecast_days: String(WINDOW + 1),
+      current: NOW_CURRENT, daily: NOW_DAILY,
+    });
+    const res = await fetch(`${FORECAST}?${params}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) throw new Error(`Open-Meteo respondió ${res.status}`);
+    raw = await res.json();
+    if (!raw?.daily?.time || !raw?.current) throw new Error('Open-Meteo no devolvió el clima actual');
+    if (nowCache.size > 300) nowCache.delete(nowCache.keys().next().value);
+    nowCache.set(key, { t: Date.now(), data: raw });
+  }
+  const d = raw.daily;
+  const c = raw.current;
+  const today = d.time[0];
+  const days = d.time.map((fecha, i) => {
+    const day = { fecha, temp: d.temperature_2m_mean[i], hr: d.relative_humidity_2m_mean[i], lluvia: d.precipitation_sum[i] };
+    return {
+      ...day,
+      codigo: d.weather_code[i],
+      max: d.temperature_2m_max[i],
+      min: d.temperature_2m_min[i],
+      prob_lluvia: d.precipitation_probability_max?.[i] ?? null,
+      uv: d.uv_index_max?.[i] ?? null,
+      favorable: isFavorable(day, cfg.umbrales),
+    };
+  });
+  return {
+    origen: own ? 'usuario' : 'finca',
+    ubicacion: own ? { nombre: 'Tu ubicación', lat, lon, aproximada: true } : { nombre: cfg.nombre, lat, lon, aproximada: false },
+    zona_horaria: raw.timezone,
+    hora_local: c.time,
+    fuente: 'Open-Meteo (datos estimados por modelos meteorológicos, no medidos en la parcela)',
+    actual: {
+      temp: c.temperature_2m,
+      sensacion: c.apparent_temperature,
+      hr: c.relative_humidity_2m,
+      nubes: c.cloud_cover,
+      lluvia: c.precipitation,
+      viento: c.wind_speed_10m,
+      codigo: c.weather_code,
+      es_dia: c.is_day === 1,
+    },
+    hoy: today,
+    umbrales: cfg.umbrales,
+    riesgo: riskLevel(days, cfg.umbrales, today),
+    dias: days.slice(0, WINDOW),
+  };
 }
