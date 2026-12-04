@@ -12,8 +12,8 @@ function statusOf(o, currentId) {
 }
 
 /** Lista de objetivos específicos con su avance; resalta el que está en curso. */
-export function ObjectiveList({ objectives }) {
-  const currentId = currentObjectiveId(objectives);
+// `currentId` permite partir la lista (p. ej. a cada lado del anillo) sin perder cuál está en curso.
+export function ObjectiveList({ objectives, currentId = currentObjectiveId(objectives) }) {
   return (
     <ol className="objective-list">
       {objectives.map((o) => (

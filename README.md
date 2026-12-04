@@ -37,10 +37,10 @@ El repositorio contiene el sitio del proyecto (React + Node.js + PostgreSQL), el
 |---|---|---|
 | Inicio | `/` | Qué es la antracnosis, síntomas en el fruto, ciclo de la enfermedad y manejo integrado |
 | Nosotros | `/nosotros` | El proyecto como trabajo del curso, la UNTRM (creación, licenciamiento, FISME, curso), equipo y docente |
-| Metodología | `/metodologia` | El problema, estado sanitario del fruto (semáforo), arquitectura experimental, evaluación, resultados de los modelos en el conjunto de prueba, ciclo de gestión del conocimiento (SECI), tecnologías, alcance, estado actual, limitaciones y enlace a este repositorio |
+| Metodología | `/metodologia` | El problema, estado sanitario del fruto (semáforo), arquitectura experimental, evaluación, resultados de los modelos en el conjunto de prueba, ciclo de gestión del conocimiento (SECI), tecnologías, alcance, estado actual y limitaciones |
 | Blog | `/blog` | Base de conocimiento: artículos sobre sanidad del café y **fichas de manejo** vinculadas a cada resultado del diagnóstico (sano, revisar, antracnosis); los usuarios registrados comentan |
 | **Diagnóstico** | `/diagnostico` | Tomar o subir la foto de un fruto, elegir el modelo y ver el resultado con semáforo (sano, revisar o antracnosis), probabilidad, Grad-CAM y recomendación |
-| **Trazabilidad** | `/trazabilidad` | Avance del proyecto: anillo del ciclo del café, objetivos, bitácora con fases SECI y matriz de requisitos |
+| **Trazabilidad** | `/trazabilidad` | Avance del proyecto: anillo del ciclo del café rodeado por los objetivos, bitácora en forma de libreta (un registro por hoja, con su fase SECI) y matriz de requisitos |
 | Contacto | `/contacto` | Formulario de contacto |
 | Encuesta | `/encuesta` | Encuesta de usabilidad SUS (10 afirmaciones de 1 a 5), anónima; los resultados se ven en el panel (`/admin/encuesta`) |
 | Ayuda | `/ayuda` | Preguntas frecuentes: qué significa cada resultado, cómo tomar la foto, perfiles, privacidad, cómo ser especialista |
@@ -216,7 +216,7 @@ La página `/trazabilidad` muestra:
 
 - **Anillo del ciclo del café:** 20 etapas, del botón floral al grano tostado, y cada una vale 5 % del avance total. El anillo exterior muestra el avance de cada objetivo según su peso.
 - **Objetivos específicos** con su barra de avance y el objetivo en curso resaltado.
-- **Bitácora:** cada cambio de avance o nota queda registrado con fecha, autor y **fase SECI** (socialización, externalización, combinación, internalización). Los registros no se editan, solo se agregan.
+- **Bitácora:** cada cambio de avance o nota queda registrado con fecha, autor y **fase SECI** (socialización, externalización, combinación, internalización). Los registros no se editan, solo se agregan. En la página se muestra como una libreta de espiral apaisada, con hojas de papel envejecido: un registro por hoja, del primero al más reciente (abre en el último); se pasa de hoja con los botones, la barra, las flechas del teclado o deslizando en el celular.
 - **Matriz de trazabilidad de requisitos:** los 19 requisitos del informe (10 funcionales y 9 no funcionales), cada uno con su objetivo, el módulo que lo atiende, su caso de prueba (CP01–CP10) y su estado: **pendiente → diseñado → implementado → probado**. Al cambiar un estado desde el panel, el cambio se registra en la bitácora del objetivo.
 
 Desde el panel (`/admin/trazabilidad`) se actualiza el avance de cada objetivo, se agregan notas y se cambia el estado de cada requisito.

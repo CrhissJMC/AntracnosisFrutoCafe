@@ -1,15 +1,17 @@
 .traz-layout { background: #f7f3ea; }
-.traz-layout__grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ring' 'objectives' 'log'; align-items: start; }
+.traz-layout__grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ring' 'left' 'right'; align-items: center; }
 .traz-layout__ring { grid-area: ring; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-width: 0; }
 .traz-layout__ring > * { max-width: 440px; }
-.traz-layout__objectives { grid-area: objectives; min-width: 0; }
-.traz-layout__log { grid-area: log; min-width: 0; }
-.traz-layout__matrix { margin-top: var(--space-8); }
+.traz-layout__left { grid-area: left; min-width: 0; }
+.traz-layout__right { grid-area: right; min-width: 0; }
+.traz-layout__log { margin-top: var(--space-12); }
+.traz-layout__matrix { margin-top: var(--space-12); }
 .traz-layout__legend { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
 
 @media (min-width: 760px) {
-  .traz-layout__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'ring ring' 'objectives log'; }
+  .traz-layout__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'ring ring' 'left right'; align-items: start; }
 }
+/* Escritorio: el anillo al centro, rodeado por los objetivos */
 @media (min-width: 1100px) {
-  .traz-layout__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: 'objectives ring log'; }
+  .traz-layout__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: 'left ring right'; align-items: center; }
 }

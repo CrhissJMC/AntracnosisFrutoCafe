@@ -48,9 +48,6 @@ const GROUPS = [
       ['metodo_metricas_nota', 'Meta del proyecto (Evaluación)', 'area'],
       ['metodo_resultados_nota', 'Cómo leer los resultados (Resultados obtenidos)', 'area'],
       ['metodo_conocimiento_nota', 'Modelo SECI (Ciclo de gestión del conocimiento)', 'area'],
-      ['metodo_repo_title', 'Título del recuadro del repositorio'],
-      ['metodo_repo_text', 'Texto del recuadro del repositorio', 'area'],
-      ['metodo_repo_url', 'Enlace al repositorio (https://…)'],
     ],
   },
   {

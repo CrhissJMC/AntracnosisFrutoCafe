@@ -1,5 +1,5 @@
 import { Callout } from '../components/molecules';
-import { CallToAction, CardGridSection, ListColumnsSection, PageHero, ShowcaseSection, StepsSection } from '../components/organisms';
+import { CardGridSection, ListColumnsSection, PageHero, ShowcaseSection, StepsSection } from '../components/organisms';
 import { MainLayout } from '../components/templates';
 import { useSite } from '../context/SiteContext.jsx';
 import { HEALTH_COLORS } from '../lib/traceability.js';
@@ -81,7 +81,7 @@ function resultCard(item) {
 export function MethodologyPage() {
   const { settings: s, section } = useSite();
   return (
-    <MainLayout>
+    <MainLayout centered>
       <PageHero label="Metodología" title={s.metodo_title} description={s.metodo_desc} />
 
       <CardGridSection title="El problema" id="problema" items={section('problema')} min={240}>
@@ -138,14 +138,6 @@ export function MethodologyPage() {
         <CardGridSection title="Limitaciones" id="limitaciones" items={section('limitaciones')} marker="number" min={280} />
       )}
 
-      <CallToAction
-        id="repositorio"
-        eyebrow="Repositorio"
-        title={s.metodo_repo_title}
-        text={s.metodo_repo_text}
-        href={s.metodo_repo_url}
-        label="Ver repositorio en GitHub"
-      />
     </MainLayout>
   );
 }

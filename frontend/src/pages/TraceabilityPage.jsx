@@ -1,6 +1,6 @@
 import { Spinner, Text } from '../components/atoms';
 import { Alert, Callout, Panel } from '../components/molecules';
-import { CoffeeCycleRing, CycleLegend, ObjectiveList, PageHero, ProgressTimeline, RequirementMatrix } from '../components/organisms';
+import { CoffeeCycleRing, currentObjectiveId, CycleLegend, LogBook, ObjectiveList, PageHero, RequirementMatrix } from '../components/organisms';
 import { TraceabilityLayout } from '../components/templates';
 import { useSite } from '../context/SiteContext.jsx';
 import { useAsync } from '../hooks/useAsync.js';
@@ -13,6 +13,9 @@ export function TraceabilityPage() {
   const { settings: s } = useSite();
   const state = useAsync(() => api.get('/traceability'), []);
   const d = state.data;
+  // Los objetivos rodean el anillo: la primera mitad a la izquierda y el resto a la derecha.
+  const half = d ? Math.ceil(d.objectives.length / 2) : 0;
+  const currentId = d && currentObjectiveId(d.objectives);
 
   return (
     <TraceabilityLayout
@@ -30,20 +33,21 @@ export function TraceabilityPage() {
           </>
         )
       }
-      objectives={
+      objectivesLeft={
         d && (
           <Panel title="Objetivos específicos">
-            <ObjectiveList objectives={d.objectives} />
+            <ObjectiveList objectives={d.objectives.slice(0, half)} currentId={currentId} />
           </Panel>
         )
       }
-      log={
+      objectivesRight={
         d && (
-          <Panel title="Bitácora de avance">
-            <ProgressTimeline log={d.log} />
+          <Panel className="traz-page__right">
+            <ObjectiveList objectives={d.objectives.slice(half)} currentId={currentId} />
           </Panel>
         )
       }
+      log={d && <LogBook log={d.log} />}
       matrix={
         d?.requirements?.length > 0 && (
           <Panel title="Matriz de trazabilidad de requisitos">

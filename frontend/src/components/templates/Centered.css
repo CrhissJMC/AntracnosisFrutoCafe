@@ -1,0 +1,38 @@
+/* Páginas con los textos centrados (Nosotros y Metodología): `MainLayout centered`. */
+.is-centered .page-hero,
+.is-centered .section,
+.is-centered .cta { text-align: center; }
+.is-centered .page-hero .heading,
+.is-centered .page-hero__desc,
+.is-centered .section .heading,
+.is-centered .section .text { margin-inline: auto; }
+.is-centered .page-hero::before,
+.is-centered .page-hero::after { opacity: 0.35; }
+.is-centered .section__title::after { margin-inline: auto; }
+
+/* Tarjetas, pasos y columnas: contenido centrado en su caja */
+.is-centered .info-card,
+.is-centered .step,
+.is-centered .showcase-card,
+.is-centered .university__intro,
+.is-centered .team__advisor,
+.is-centered .cta__text { align-items: center; text-align: center; }
+.is-centered .step__divider { margin-inline: auto; }
+.is-centered .showcase-card__title,
+.is-centered .showcase-card__meta { justify-content: center; }
+.is-centered .list-column { text-align: center; }
+.is-centered .list-column__title::after { margin-inline: auto; }
+.is-centered .list-column li { justify-content: center; }
+.is-centered .list-column li span { display: none; }
+.is-centered .list-column ul { gap: var(--space-3); }
+.is-centered .list-column li + li { padding-top: var(--space-3); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* Notas destacadas y bloques extra: centrados en la página */
+.is-centered .content-section__extra,
+.is-centered .showcase__extra { margin-inline: auto; }
+.is-centered .callout { text-align: center; border-left-width: 1px; border-top: 3px solid var(--color-accent); }
+.is-centered .cta { justify-content: center; flex-direction: column; border-left-width: 1px; border-top: 4px solid var(--color-accent); }
+.is-centered .cta__text { flex: 0 1 auto; max-width: 720px; }
+
+/* Las filas de datos (etiqueta · valor) de los resultados siguen alineadas a los lados para leerse bien */
+.is-centered .showcase-card__rows { width: 100%; text-align: left; }

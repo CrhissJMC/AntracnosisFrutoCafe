@@ -1,0 +1,126 @@
+/* Bitácora como libreta de espiral apaisada: tapa roja con textura, hojas de papel viejo con manchas de café. */
+.logbook { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
+.logbook__intro { text-align: center; max-width: 620px; }
+.logbook__title { margin-bottom: var(--space-2); }
+.logbook__intro p { font-size: var(--text-sm); color: var(--color-text-muted); }
+.logbook__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tapa: rojo con grano de cartulina (ruido SVG) y un borde algo gastado */
+.logbook__book {
+  --cover: #c8564f;
+  position: relative;
+  width: min(100%, 960px);
+  padding: 22px 22px 26px 52px;
+  border-radius: 6px 10px 10px 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .55 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 40%, #d0605a 0%, var(--cover) 55%, #a9423d 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 -2px 6px rgba(0, 0, 0, 0.18) inset, 0 18px 36px -18px rgba(70, 30, 20, 0.55), 0 4px 10px rgba(70, 30, 20, 0.18);
+  outline: none;
+}
+.logbook__book:focus-visible { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-brand), 0 18px 36px -18px rgba(70, 30, 20, 0.55); }
+
+/* Espiral: dos grupos de anillos sobre el borde izquierdo */
+.logbook__spiral {
+  position: absolute; z-index: 3; left: 8px; top: 18px; bottom: 18px; width: 40px;
+  display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+}
+.logbook__rings { display: flex; flex-direction: column; gap: clamp(6px, 1.4vw, 12px); }
+.logbook__ring { position: relative; display: block; width: 40px; height: 12px; }
+/* el alambre: un óvalo que entra por el agujero de la hoja */
+.logbook__ring::before {
+  content: ''; position: absolute; left: -6px; top: 0; width: 38px; height: 11px;
+  border: 3px solid #1f1c1b; border-left-color: #3a3533; border-radius: 50%;
+  transform: rotate(-8deg); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+/* el agujero en el papel */
+.logbook__ring::after {
+  content: ''; position: absolute; left: 30px; top: 3px; width: 6px; height: 6px; border-radius: 50%;
+  background: #3b2a1e; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+/* Hojas: la de abajo da la altura; la que se pasa va encima */
+.logbook__pages { position: relative; perspective: 1800px; }
+.logbook__page {
+  position: relative;
+  min-height: clamp(300px, 36vw, 420px);
+  border-radius: 2px 6px 6px 2px;
+  /* grosor del taco de hojas a la derecha y abajo */
+  box-shadow: 2px 2px 0 #e6d6b4, 4px 4px 0 #d9c79f, 6px 6px 0 #ccb88d, 8px 9px 14px rgba(40, 20, 5, 0.35);
+}
+.logbook__page--turn {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden;
+  transform-origin: left center; backface-visibility: hidden; will-change: transform;
+}
+.logbook__page--turn.is-next { animation: logbook-turn-next 0.65s cubic-bezier(0.4, 0.1, 0.3, 1) forwards; }
+.logbook__page--turn.is-prev { animation: logbook-turn-prev 0.65s cubic-bezier(0.4, 0.1, 0.3, 1) forwards; }
+@keyframes logbook-turn-next {
+  from { transform: rotateY(0deg); filter: brightness(1); }
+  to { transform: rotateY(-180deg); filter: brightness(0.8); }
+}
+@keyframes logbook-turn-prev {
+  from { transform: rotateY(-180deg); filter: brightness(0.8); }
+  to { transform: rotateY(0deg); filter: brightness(1); }
+}
+
+/* Papel viejo, mojado por café: base amarillenta, bordes tostados, grano, renglones y manchas */
+.logbook__sheet {
+  position: relative; height: 100%; min-height: inherit;
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: clamp(18px, 3vw, 34px) clamp(18px, 4vw, 48px) clamp(16px, 2.6vw, 28px) clamp(26px, 4vw, 52px);
+  border-radius: inherit;
+  color: #3b2a1c;
+  background:
+    /* aro de taza */
+    radial-gradient(circle at var(--ring-x) var(--ring-y), transparent 0 calc(var(--ring-size) - 4px), rgba(120, 70, 25, 0.22) calc(var(--ring-size) - 2px), rgba(120, 70, 25, 0.1) calc(var(--ring-size) + 3px), transparent calc(var(--ring-size) + 7px)),
+    /* mancha húmeda */
+    radial-gradient(ellipse 28% 22% at var(--blot-x) var(--blot-y), rgba(140, 88, 38, var(--blot-alpha)), transparent 70%),
+    radial-gradient(ellipse 18% 14% at calc(var(--blot-x) + 10%) calc(var(--blot-y) - 12%), rgba(140, 88, 38, calc(var(--blot-alpha) * 0.7)), transparent 70%),
+    /* grano del papel */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    /* renglones tenues */
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(110, 80, 45, 0.13) 31px 32px),
+    /* bordes tostados */
+    radial-gradient(130% 120% at 50% 45%, #f4e7c9 0%, #ecdbb4 55%, #d8bd8a 88%, #c6a46b 100%);
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 var(--space-8), 0 0;
+  box-shadow: inset 0 0 40px rgba(120, 78, 30, 0.28), inset 10px 0 14px -10px rgba(60, 35, 10, 0.4);
+}
+.logbook__sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: #7a5c3d; }
+.logbook__label { font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #9a4a2e; }
+.logbook__target { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-family: var(--font-serif); font-size: 1.1rem; }
+.logbook__target-title { flex-basis: 100%; padding-left: calc(10px + var(--space-2)); font-family: var(--font-sans); font-size: var(--text-sm); color: #6e5338; }
+.logbook__change { font-size: var(--text-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.logbook__change.is-up { color: #3f6b2a; }
+.logbook__change.is-down { color: #9b2f22; }
+.logbook__change.is-note { color: #7a5c3d; font-style: italic; font-weight: 600; }
+.logbook__note { flex: 1; font-family: var(--font-serif); font-size: clamp(0.92rem, 1.4vw, 1.02rem); line-height: 2rem; white-space: pre-line; overflow-wrap: anywhere; }
+.logbook__sheet-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-top: var(--space-2); border-top: 1px dashed rgba(110, 80, 45, 0.35); }
+.logbook__author { font-size: var(--text-xs); color: #6e5338; }
+.logbook__folio { margin-left: auto; font-family: var(--font-serif); font-size: var(--text-sm); color: #7a5c3d; font-variant-numeric: tabular-nums; }
+
+/* Controles */
+.logbook__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-3); width: min(100%, 960px); }
+.logbook__btn {
+  min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-surface); font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--color-text); cursor: pointer;
+  transition: background var(--duration) ease, border-color var(--duration) ease;
+}
+.logbook__btn:hover:not(:disabled) { border-color: var(--color-brand-light); background: #fbf3e6; }
+.logbook__btn:disabled { opacity: 0.4; cursor: default; }
+.logbook__btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.logbook__jump { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 180px; flex: 0 1 280px; }
+.logbook__jump input { width: 100%; accent-color: var(--cover, #c8564f); }
+.logbook__count { font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .logbook__book { padding: 14px 12px 18px 40px; }
+  .logbook__spiral { left: 4px; width: 34px; }
+  .logbook__ring, .logbook__ring::before { width: 32px; }
+  .logbook__ring::after { left: 24px; }
+  .logbook__rings { gap: 5px; }
+  .logbook__note { line-height: 1.7rem; }
+  .logbook__jump { order: -1; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logbook__page--turn { animation: none; display: none; }
+}
