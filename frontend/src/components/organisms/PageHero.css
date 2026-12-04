@@ -10,3 +10,19 @@
   .page-hero::before { right: -60px; width: 80px; height: 200px; }
   .page-hero::after { display: none; }
 }
+
+/* Con foto: la imagen desenfocada reemplaza al fondo liso; un velo claro mantiene el texto legible */
+.page-hero--image { background: #2f2a26; }
+.page-hero__photo {
+  position: absolute; inset: -30px; z-index: -3;
+  background-size: cover; background-position: center;
+  filter: blur(7px) saturate(1.05);
+  transform: scale(1.04);
+}
+.page-hero__veil {
+  position: absolute; inset: 0; z-index: -2;
+  /* texto a la izquierda: el velo es más denso de ese lado */
+  background: linear-gradient(90deg, rgba(247, 243, 234, 0.86) 0%, rgba(247, 243, 234, 0.74) 45%, rgba(247, 243, 234, 0.42) 100%);
+}
+/* páginas con el texto centrado (Nosotros y Metodología): velo más denso al centro */
+.is-centered .page-hero__veil { background: radial-gradient(70% 90% at 50% 55%, rgba(247, 243, 234, 0.8), rgba(247, 243, 234, 0.55) 70%, rgba(247, 243, 234, 0.42)); }

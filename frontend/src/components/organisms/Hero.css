@@ -1,5 +1,9 @@
 /* Portada: collage de la foto en franjas diagonales a la izquierda y el mensaje a la derecha */
-.hero { background: var(--color-surface-alt); overflow: hidden; }
+.hero { position: relative; isolation: isolate; background: #2f2a26; overflow: hidden; }
+/* Foto desenfocada de fondo y un velo claro (más denso del lado del texto) para que se lea bien */
+.hero__photo { position: absolute; inset: -30px; z-index: -2; background-size: cover; background-position: center; filter: blur(7px) saturate(1.05); transform: scale(1.04); }
+.hero__veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(247, 243, 234, 0.5) 0%, rgba(247, 243, 234, 0.66) 45%, rgba(247, 243, 234, 0.84) 100%); }
+@media (max-width: 860px) { .hero__veil { background: linear-gradient(180deg, rgba(247, 243, 234, 0.84) 0%, rgba(247, 243, 234, 0.72) 55%, rgba(247, 243, 234, 0.55) 100%); } }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: var(--space-10); padding-block: var(--space-10) var(--space-12); }
 .hero__collage { width: 100%; height: auto; max-height: 600px; overflow: visible; }
 .hero__shape { fill: var(--color-accent); }

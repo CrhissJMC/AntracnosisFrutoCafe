@@ -4,6 +4,8 @@ import { renderInline } from '../../lib/markdown.jsx';
 import './Hero.css';
 
 export const DEFAULT_HERO_IMAGE = '/img/frutos-cafe.webp';
+// Fondo de la portada: foto desenfocada en lugar del color liso, como en las cabeceras de las páginas.
+const HERO_BACKGROUND = '/img/encabezados/inicio.webp';
 
 /**
  * Collage de la portada: la foto se ve a través de franjas redondeadas en diagonal
@@ -43,6 +45,8 @@ export function Hero({ label, title, description, image }) {
     .filter(Boolean);
   return (
     <section className="hero">
+      <div className="hero__photo" style={{ backgroundImage: `url(${HERO_BACKGROUND})` }} aria-hidden="true" />
+      <div className="hero__veil" aria-hidden="true" />
       <div className="container hero__grid">
         <HeroCollage image={image || DEFAULT_HERO_IMAGE} />
         <div className="hero__content">

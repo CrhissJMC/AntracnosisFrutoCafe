@@ -8,7 +8,7 @@ export function ContactPage() {
   const { settings: s } = useSite();
   return (
     <MainLayout>
-      <PageHero label="Contacto" title="Hablemos" description="¿Tienes preguntas o quieres colaborar? Déjanos un mensaje." />
+      <PageHero image="/img/encabezados/contacto.jpg" label="Contacto" title="Hablemos" description="¿Tienes preguntas o quieres colaborar? Déjanos un mensaje." />
       <Section>
         <div className="contact-page">
           <div className="contact-page__info">

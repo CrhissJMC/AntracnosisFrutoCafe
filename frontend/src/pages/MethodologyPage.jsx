@@ -76,13 +76,13 @@ function resultCard(item) {
 
 /**
  * Metodología: problema → clases → arquitectura → evaluación → resultados → ciclo del conocimiento →
- * tecnologías → alcance → estado actual → limitaciones.
+ * tecnologías → alcance → limitaciones.
  */
 export function MethodologyPage() {
   const { settings: s, section } = useSite();
   return (
     <MainLayout centered>
-      <PageHero label="Metodología" title={s.metodo_title} description={s.metodo_desc} />
+      <PageHero image="/img/encabezados/metodologia.jpg" label="Metodología" title={s.metodo_title} description={s.metodo_desc} />
 
       <CardGridSection title="El problema" id="problema" items={section('problema')} min={240}>
         {s.metodo_propuesta && <Callout label="Propuesta">{s.metodo_propuesta}</Callout>}
@@ -130,9 +130,6 @@ export function MethodologyPage() {
 
       <ListColumnsSection title="Alcance del proyecto" id="alcance" items={section('alcance')} min={320} />
 
-      {section('estado').length > 0 && (
-        <StepsSection title="Qué estamos haciendo ahora" tone="alt" id="estado" items={section('estado')} />
-      )}
 
       {section('limitaciones').length > 0 && (
         <CardGridSection title="Limitaciones" id="limitaciones" items={section('limitaciones')} marker="number" min={280} />

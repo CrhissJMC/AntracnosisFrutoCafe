@@ -37,7 +37,6 @@ const SECTIONS = {
   },
   conocimiento: { label: 'Ciclo del conocimiento', page: 'Metodología', singular: 'fase', titleLabel: 'Fase', bodyLabel: 'Qué ocurre en el sistema' },
   tecnologias: { label: 'Tecnologías', page: 'Metodología', singular: 'tecnología', titleLabel: 'Herramienta', bodyLabel: 'Uso' },
-  estado: { label: 'Estado actual', page: 'Metodología', singular: 'paso', titleLabel: 'Paso', bodyLabel: 'Qué se hizo o qué falta' },
   limitaciones: { label: 'Limitaciones', page: 'Metodología', singular: 'limitación', titleLabel: 'Limitación', bodyLabel: 'Descripción y cómo se mitiga' },
   productos: {
     label: 'Productos de apoyo',

@@ -97,6 +97,7 @@ export function DiagnosisPage() {
       hero={
         <>
           <PageHero
+            image="/img/encabezados/diagnostico.jpg"
             label="Módulo de diagnóstico"
             title="Diagnóstico de antracnosis"
             description="Fotografía un fruto de café y obtén su estado sanitario con la recomendación de manejo."

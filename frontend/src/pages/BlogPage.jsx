@@ -36,7 +36,7 @@ export function BlogPage() {
 
   return (
     <MainLayout>
-      <PageHero label={s.blog_label} title={s.blog_title} description={s.blog_desc} />
+      <PageHero image="/img/encabezados/blog.jpg" label={s.blog_label} title={s.blog_title} description={s.blog_desc} />
       <Section>
         {clase && (
           <div className="blog-class" style={{ '--blog-class': cls.color }}>

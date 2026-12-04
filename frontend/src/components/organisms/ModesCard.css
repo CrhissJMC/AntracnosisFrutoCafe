@@ -2,8 +2,10 @@
 .modes__table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .modes__table th, .modes__table td { padding: var(--space-3); border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
 .modes__table thead th { color: var(--color-text-muted); font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; }
-.modes__table tbody th { display: flex; flex-direction: column; gap: 2px; font-weight: 400; min-width: 220px; }
-.modes__table tbody th span { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* La celda de la modalidad sigue siendo celda de tabla (con flex, su borde no se alineaba con el de las demás) */
+.modes__table tbody th { font-weight: 400; min-width: 220px; vertical-align: middle; }
+.modes__table tbody th strong { display: block; margin-bottom: 2px; }
+.modes__table tbody th span { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
 .modes__check, .modes__default { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; white-space: nowrap; cursor: pointer; }
 .modes__check input, .modes__default input { width: 18px; height: 18px; accent-color: var(--color-brand); }
 .modes__default { font-size: var(--text-xs); color: var(--color-text-muted); }

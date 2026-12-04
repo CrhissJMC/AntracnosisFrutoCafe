@@ -18,7 +18,7 @@ export function TraceabilityPage() {
 
   return (
     <TraceabilityLayout
-      hero={<PageHero label="Trazabilidad" title={s.traz_title} description={s.traz_desc} />}
+      hero={<PageHero image="/img/encabezados/trazabilidad.jpg" label="Trazabilidad" title={s.traz_title} description={s.traz_desc} />}
       ring={
         d && (
           <>
