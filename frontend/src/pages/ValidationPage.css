@@ -1,7 +1,12 @@
 .vx-layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 900px) {
   .vx-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .vx-detail { position: sticky; top: calc(var(--navbar-h) + 56px); }
+  /* El detalle se desplaza por su cuenta: con el mouse encima, se recorre el detalle y no la lista de capturas. */
+  .vx-detail {
+    position: sticky; top: calc(var(--navbar-h) + 56px + var(--space-3));
+    max-height: calc(100dvh - var(--navbar-h) - 56px - var(--space-6));
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  }
 }
 .vx-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); min-width: 0; }
 @media (max-width: 600px) { .vx-card { padding: var(--space-4); } }

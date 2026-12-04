@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Button, Input, Spinner, Text } from '../components/atoms';
 import { Alert, Callout, EmptyState } from '../components/molecules';
 import {
-  ClimateRisk,
   ValueColumns,
   Legend,
   ModuleTabs,
@@ -107,7 +106,6 @@ function Dashboard() {
   const s = d?.resumen;
   return (
     <div className="dash">
-      <ClimateRisk />
       {/* Filtros: una fila sobre todo el tablero; afectan a todos los indicadores y gráficos */}
       <form className="dash-filters" onSubmit={applyCustom}>
         <div className="dash-presets" role="group" aria-label="Periodo">

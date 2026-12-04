@@ -192,7 +192,6 @@ Analizar requiere iniciar sesión.
   - Todos los umbrales se editan en el panel.
 - **Dónde aparece:**
   - en **Nuevo diagnóstico**, una **barra contraíble** con el clima de hoy, el lugar y, a la derecha, si hay riesgo de antracnosis («Hay riesgo alto», «Hay riesgo medio» o «Sin riesgo importante»); con «Ver detalle» se despliega la tarjeta completa (el estado abierto o cerrado se recuerda en ese navegador): clima actual (ícono, temperatura, máxima y mínima), los próximos días, el riesgo de antracnosis con el pronóstico de 7 días y «Hoy en detalle» (sensación térmica, nubosidad, lluvia, humedad, índice UV y viento). Con el botón **Usar mi ubicación**, el navegador pide permiso y se muestra el clima y el riesgo **donde está el usuario**; la ubicación se redondea a unos 1 km en el navegador y en la API, no se guarda ni se registra, y el permiso se recuerda en ese navegador. Sin permiso, se muestra la finca (`GET /clima/ahora`);
-  - en el **Tablero**, la tarjeta de riesgo de la finca con el pronóstico de 7 días;
   - en el detalle de cada captura (Historial y Validación), el clima de los 7 días previos;
   - en el Tablero, la **lluvia por mes** junto a la incidencia, en gráficos separados, y en la tabla de datos.
 - **Por qué no entra al modelo de las fotos:** el modelo clasifica lo que se ve en el fruto. Las fotos públicas de entrenamiento no tienen datos de clima, y no hay suficientes datos de la finca para aprender esa relación.
