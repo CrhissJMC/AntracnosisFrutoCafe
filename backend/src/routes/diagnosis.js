@@ -10,6 +10,7 @@ import { canSeeCapture } from '../lib/modulo.js';
 import { climateConfig, refreshForecast } from '../lib/clima.js';
 import { notifyReviewCase } from '../lib/notificaciones.js';
 import { combineResults } from '../lib/combinado.js';
+import { modesFor } from '../lib/modos.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -109,7 +110,7 @@ router.get(
     const health = await callMl('/health', {}, 2000);
     const status = Object.fromEntries((health?.ok ? health.body.models : []).map((m) => [m.id, m]));
     const models = MODELS.map((m) => ({ ...m, available: Boolean(status[m.id]?.available), version: status[m.id]?.version ?? null }));
-    res.json({ service: Boolean(health?.ok), models });
+    res.json({ service: Boolean(health?.ok), models, modos: await modesFor(req.user) });
   }),
 );
 
@@ -120,6 +121,11 @@ router.post(
   analyzeLimiter,
   asyncHandler(async (req, res) => {
     const data = analyzeSchema.parse(req.body);
+    // Cada perfil usa solo las modalidades que el administrador habilitó en el panel.
+    const modos = await modesFor(req.user);
+    if (!modos.permitidos.includes(data.model)) {
+      throw new HttpError(403, 'Tu perfil no puede usar esa modalidad de análisis. Elige una de las disponibles.');
+    }
     const models = data.model === 'ambos' ? MODEL_IDS : [data.model];
 
     const result = await callMl(

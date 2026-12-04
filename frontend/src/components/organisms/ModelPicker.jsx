@@ -3,13 +3,30 @@ import './ModelPicker.css';
 
 export const COMPARE = 'ambos';
 
-/** Selector del modelo: siempre visible, con MobileNetV2 (recomendado) por defecto y la opción de comparar ambos. */
-export function ModelPicker({ models, value, onChange, legend = 'Modelo de análisis' }) {
+/**
+ * Selector de la modalidad de análisis. Muestra solo las que el perfil tiene habilitadas (`allowed`; sin lista, todas).
+ * «Ambos modelos» promedia los dos y es la recomendada: es la que detecta más frutos enfermos.
+ */
+export function ModelPicker({ models, allowed, value, onChange, legend = 'Modelo de análisis' }) {
+  const can = (id) => !allowed || allowed.includes(id);
   const pending = (m) => (m.available ? null : 'Aún no entrenado');
   return (
     <fieldset className="model-picker">
       <legend className="model-picker__legend">{legend}</legend>
-      {models.map((m) => (
+      {can(COMPARE) && (
+        <ModelOption
+          name="model"
+          value={COMPARE}
+          checked={value === COMPARE}
+          onChange={onChange}
+          title="Ambos modelos (promedio)"
+          description="Analiza la foto con los dos modelos y da su promedio: el resultado que detecta más frutos enfermos"
+          badge="Recomendado"
+          icon="columns"
+          note={models.some((m) => !m.available) ? 'Requiere los dos modelos entrenados' : undefined}
+        />
+      )}
+      {models.filter((m) => can(m.id)).map((m) => (
         <ModelOption
           key={m.id}
           name="model"
@@ -18,20 +35,9 @@ export function ModelPicker({ models, value, onChange, legend = 'Modelo de anál
           onChange={onChange}
           title={m.name}
           description={m.description}
-          badge={m.recommended ? 'Recomendado' : undefined}
           note={pending(m)}
         />
       ))}
-      <ModelOption
-        name="model"
-        value={COMPARE}
-        checked={value === COMPARE}
-        onChange={onChange}
-        title="Comparar ambos"
-        description="Analiza la foto con los dos modelos y da un resultado combinado (el más sensible)"
-        icon="columns"
-        note={models.some((m) => !m.available) ? 'Requiere los dos modelos entrenados' : undefined}
-      />
     </fieldset>
   );
 }

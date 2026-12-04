@@ -65,6 +65,10 @@ export const SETTINGS = {
   riesgo_hr: '90',
   riesgo_dias_medio: '3',
   riesgo_dias_alto: '5',
+  // Modalidades de análisis por perfil (panel → Modelo de diagnóstico): lista separada por comas; la primera es la
+  // que viene elegida. «ambos» = los dos modelos y su promedio. El administrador siempre puede usar todas.
+  modos_productor: 'ambos',
+  modos_especialista: 'ambos,mobilenet_v2,efficientnet_b0',
 };
 
 // Datos de la universidad (Nosotros). [título, detalle]

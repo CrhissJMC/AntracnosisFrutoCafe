@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button, Checkbox, Icon, Text } from '../components/atoms';
 import { Alert, Callout } from '../components/molecules';
 import { DiagnosisPanel, ImageCapture, ModelPicker, ModuleTabs, PageHero, SiteConditions, WeatherPanel } from '../components/organisms';
@@ -10,8 +10,8 @@ import { api } from '../lib/api.js';
 import { classDescriptions, parseSiteConditions } from '../lib/diagnosis.js';
 import './DiagnosisPage.css';
 
-// MobileNetV2 es el recomendado: en el conjunto de prueba es el único que cumple el recall de 85 % (RNF01).
-const DEFAULT_MODEL = 'mobilenet_v2';
+// Modalidad por defecto mientras carga la configuración del perfil (panel → Modelo de diagnóstico).
+const DEFAULT_MODEL = 'ambos';
 
 /** Pide la ubicación al navegador (solo si el usuario la activa). */
 function getLocation() {
@@ -34,6 +34,10 @@ export function DiagnosisPage() {
 
   const [photo, setPhoto] = useState(null);
   const [model, setModel] = useState(DEFAULT_MODEL);
+  // Al cargar la configuración del perfil, queda elegida su modalidad por defecto.
+  useEffect(() => {
+    if (models.data?.modos) setModel(models.data.modos.defecto);
+  }, [models.data]);
   const [useLocation, setUseLocation] = useState(false);
   const [location, setLocation] = useState({ status: 'off', coords: null, message: '' });
   const [status, setStatus] = useState('idle');
@@ -84,6 +88,9 @@ export function DiagnosisPage() {
 
   const list = models.data?.models ?? [];
   const anyReady = list.some((m) => m.available);
+  // Modalidades que el administrador habilitó para este perfil; con una sola, no se muestra el selector.
+  const allowed = models.data?.modos?.permitidos ?? [];
+  const showPicker = allowed.length > 1;
 
   return (
     <DiagnosisLayout
@@ -92,7 +99,7 @@ export function DiagnosisPage() {
           <PageHero
             label="Módulo de diagnóstico"
             title="Diagnóstico de antracnosis"
-            description="Fotografía un fruto de café, elige el modelo y obtén su estado sanitario con la recomendación de manejo."
+            description="Fotografía un fruto de café y obtén su estado sanitario con la recomendación de manejo."
           />
           <ModuleTabs />
         </>
@@ -123,20 +130,22 @@ export function DiagnosisPage() {
             )}
           </div>
 
+          {showPicker && (
           <div className="dx-form__step">
             <p className="dx-form__title">
               <span>2</span> Modelo
             </p>
-            {list.length > 0 && <ModelPicker models={list} value={model} onChange={setModel} legend="Elige con qué modelo se analizará" />}
-            {models.data && !anyReady && (
-              <Alert tone="info">Los modelos aún no están entrenados: puedes probar la pantalla, pero el análisis no dará un resultado todavía.</Alert>
-            )}
+            {list.length > 0 && <ModelPicker models={list} allowed={allowed} value={model} onChange={setModel} legend="Elige con qué modelo se analizará" />}
           </div>
+          )}
+          {models.data && !anyReady && (
+            <Alert tone="info">Los modelos aún no están entrenados: puedes probar la pantalla, pero el análisis no dará un resultado todavía.</Alert>
+          )}
 
           {user && (
             <div className="dx-form__step">
               <p className="dx-form__title">
-                <span>3</span> Condiciones del lugar <em className="dx-form__optional">(opcional)</em>
+                <span>{showPicker ? 3 : 2}</span> Condiciones del lugar <em className="dx-form__optional">(opcional)</em>
               </p>
               <SiteConditions
                 values={site}
@@ -161,6 +170,7 @@ export function DiagnosisPage() {
                 <Icon name="scan" size={18} /> Analizar fruto
               </Button>
               <Text size="sm" className="dx-form__privacy">
+                {!showPicker && model === 'ambos' && 'La foto se analiza con los dos modelos y el resultado es su promedio. '}
                 La foto se reduce y se le quitan los metadatos (incluida la ubicación GPS) antes de enviarla. Se guarda con la
                 fecha y el resultado; la ubicación, solo si la activas.
               </Text>

@@ -5,7 +5,7 @@ import './CombinedResult.css';
 const pct = (p) => `${Math.round(Number(p) * 100)} %`;
 
 /**
- * Resultado combinado de «Comparar ambos»: promedio de las probabilidades de los dos modelos con sus propios umbrales.
+ * Resultado combinado de «Ambos modelos»: promedio de las probabilidades de los dos modelos con sus propios umbrales.
  * Es el resultado vigente de la captura mientras un especialista no la valide.
  */
 export function CombinedResult({ probability, cls, thresholds, agree }) {

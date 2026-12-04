@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Badge, Button, Icon, Spinner, Text, Textarea } from '../../components/atoms';
 import { Alert } from '../../components/molecules';
+import { ModesCard } from '../../components/organisms';
 import { AdminLayout } from '../../components/templates';
 import { useAsync } from '../../hooks/useAsync.js';
 import { api } from '../../lib/api.js';
@@ -36,6 +37,7 @@ export function ModelAdminPage() {
       {data && (
         <div className="mdl">
           <ServiceCard service={data.servicio} versions={data.versiones} />
+          <ModesCard />
           {Object.keys(MODEL_NAMES).map((m) => (
             <VersionsCard key={m} model={m} versions={data.versiones.filter((v) => v.modelo === m)} onActivate={activate} onSaved={reload} />
           ))}

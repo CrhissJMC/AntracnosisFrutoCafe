@@ -104,6 +104,7 @@ for (const perfil of ['productor', 'especialista']) {
   created.users.push(r.body.user.id);
   users[perfil] = { s, id: r.body.user.id, name: r.body.user.name };
 }
+let modosOriginal = null;
 const articlesBefore = (await sql('SELECT count(*)::int AS n FROM articles')).rows[0].n;
 
 try {
@@ -135,6 +136,24 @@ try {
   }
   const self = await users.productor.s('PATCH', `/admin/users/${users.productor.id}`, { perfil: 'especialista' });
   check(self.status === 403, 'un productor no puede cambiarse el perfil (403)', self.status);
+
+  // Modalidades de análisis por perfil (las fija el administrador en Modelo de diagnóstico).
+  const modosProd = (await users.productor.s('GET', '/diagnostico/modelos')).body.modos;
+  const modosEsp = (await users.especialista.s('GET', '/diagnostico/modelos')).body.modos;
+  check(
+    Array.isArray(modosProd?.permitidos) && modosProd.permitidos.includes(modosProd.defecto) && modosEsp?.permitidos?.length >= 1,
+    'cada perfil recibe las modalidades de análisis que el administrador le habilitó',
+    `productor: ${modosProd?.permitidos?.join(', ')}; especialista: ${modosEsp?.permitidos?.join(', ')}`,
+  );
+  // Para los demás casos, el productor de prueba necesita cada modelo por separado: se habilitan todas y al final se restaura.
+  modosOriginal = (await sql("SELECT value FROM settings WHERE key = 'modos_productor'")).rows[0]?.value ?? null;
+  let put = await admin('PUT', '/settings', { modos_productor: 'ambos' });
+  const denied = await users.productor.s('POST', '/diagnostico/analizar', { image: await dataUrl('sano.jpg'), model: 'mobilenet_v2' });
+  check(put.status === 200 && denied.status === 403, 'con solo «ambos» habilitado, el productor no puede analizar con un solo modelo (403)', `${put.status}, ${denied.status}`);
+  const bad = await admin('PUT', '/settings', { modos_productor: 'ninguno' });
+  check(bad.status === 400, 'no se puede dejar a un perfil sin ninguna modalidad (400)', bad.status);
+  put = await admin('PUT', '/settings', { modos_productor: 'ambos,mobilenet_v2,efficientnet_b0' });
+  check(put.status === 200, 'el administrador habilita las tres modalidades al productor', put.status);
 
   // ── CP01 · ingesta ────────────────────────────────────────────────────
   caso('CP01', 'RF01 · Ingesta de imagen del fruto', 'Cargar una JPG y una PNG, y luego un archivo que no es imagen o pesa más de 8 MB', 'La foto se acepta; el archivo inválido se rechaza con un mensaje claro');
@@ -327,6 +346,7 @@ try {
   check(list.length === 2 && list.every((x) => x.auc && x.recall_antracnosis && x.f1_antracnosis), 'cada versión registra sus métricas (AUC, recall, F1)', list.map((x) => `${x.modelo}: AUC ${x.auc}, recall ${x.recall_antracnosis}`).join('; '));
 } finally {
   // ── limpieza: solo lo creado por esta prueba ──────────────────────────
+  if (modosOriginal !== null) await sql("UPDATE settings SET value = $1 WHERE key = 'modos_productor'", [modosOriginal]);
   for (const id of created.captures) {
     const row = (await sql('SELECT imagen FROM capturas WHERE id = $1', [id])).rows[0];
     if (row) await unlink(path.join(CAPTURES_DIR, row.imagen)).catch(() => {});

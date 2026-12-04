@@ -5,6 +5,7 @@ import { asyncHandler } from '../lib/http.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { httpUrl } from '../lib/schemas.js';
 import { SETTINGS } from '../db/seed-data.js';
+import { MODES, parseModes } from '../lib/modos.js';
 
 const router = Router();
 
@@ -27,7 +28,13 @@ const numeric = ([min, max]) =>
       const n = Number(v.replace(',', '.'));
       return v !== '' && Number.isFinite(n) && n >= min && n <= max;
     }, `Debe ser un número entre ${min} y ${max}`);
-const fieldSchema = (k) => (NUMERIC[k] ? numeric(NUMERIC[k]) : isLinkKey(k) ? z.union([z.literal(''), httpUrl]) : z.string().max(5000));
+// Modalidades por perfil: al menos una, solo de las conocidas («ambos», «mobilenet_v2», «efficientnet_b0»).
+const modesField = z
+  .string()
+  .trim()
+  .max(100)
+  .refine((v) => parseModes(v).length > 0 && v.split(',').every((m) => MODES.includes(m.trim())), 'Elige al menos una modalidad válida');
+const fieldSchema = (k) => (k.startsWith('modos_') ? modesField : NUMERIC[k] ? numeric(NUMERIC[k]) : isLinkKey(k) ? z.union([z.literal(''), httpUrl]) : z.string().max(5000));
 const settingsSchema = z
   .object(Object.fromEntries(KEYS.map((k) => [k, fieldSchema(k).optional()])))
   .strict();

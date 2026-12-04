@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T04:03:05.833Z",
+  "exported_at": "2026-12-04T04:22:06.708Z",
   "objectives": [
     {
       "code": 1,
@@ -856,6 +856,15 @@
       "seci_phase": "socializacion",
       "author_name": "Administrador",
       "created_at": "2026-12-04T04:03:05.235Z"
+    },
+    {
+      "objective_code": 4,
+      "previous_progress": null,
+      "new_progress": null,
+      "note": "Modalidades de análisis por perfil: el administrador decide en Panel → Modelo de diagnóstico qué modalidades tiene el productor y cuáles el especialista (ambos modelos con su promedio, MobileNetV2 o EfficientNet-B0) y cuál viene elegida. Por defecto, el productor ya no elige modelo: su foto pasa por los dos y recibe el resultado combinado, y lo que dio cada modelo queda plegado en «Más detalles del análisis»; el especialista y el administrador lo ven abierto y pueden elegir. La API rechaza con 403 una modalidad no habilitada. Probado: casos CP01–CP10 (con comprobaciones nuevas de las modalidades), 33 comprobaciones de perfil y postulaciones, y en el navegador con un productor, un especialista y el panel, en 363 px.",
+      "seci_phase": "combinacion",
+      "author_name": "Administrador",
+      "created_at": "2026-12-04T04:22:00.172Z"
     }
   ]
 }

@@ -24,10 +24,10 @@ const FAQ = [
     a: ['En las pruebas, con sombra o poca luz el modelo deja pasar muchos frutos enfermos. Si puedes, repite la foto con luz de día pareja.'],
   },
   {
-    q: '¿Qué modelo elijo?',
+    q: '¿Con qué modelo se analiza mi foto?',
     a: [
-      'Deja el recomendado (MobileNetV2): detecta más frutos enfermos y responde más rápido. EfficientNet-B0 da menos falsas alarmas, pero se le escapan más frutos enfermos.',
-      'Con «Comparar ambos» el sistema promedia los dos modelos y da un resultado combinado, que detecta más frutos enfermos que cada modelo solo; si los modelos no coinciden, además avisa al especialista.',
+      'Como productor no tienes que elegir: la foto pasa por los dos modelos y el resultado es su promedio, que detecta más frutos enfermos que cada modelo solo. Si quieres ver lo que dio cada uno, abre «Más detalles del análisis» debajo del resultado.',
+      'El especialista puede elegir: «Ambos modelos (promedio)», el recomendado; MobileNetV2, que responde más rápido, o EfficientNet-B0, que da menos falsas alarmas pero deja pasar más frutos enfermos. El administrador decide qué opciones tiene cada perfil.',
     ],
   },
   {

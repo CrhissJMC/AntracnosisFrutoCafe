@@ -117,7 +117,7 @@ try {
   console.log('Darse de baja');
   r = await b('POST', '/auth/register', { name: 'Otra Persona', email: mailB, password: pass });
   const img = `data:image/jpeg;base64,${(await readFile(FOTO)).toString('base64')}`;
-  r = await b('POST', '/diagnostico/analizar', { image: img, model: 'mobilenet_v2' });
+  r = await b('POST', '/diagnostico/analizar', { image: img, model: 'ambos' });
   const capId = r.data?.captura_id ?? r.data?.capture_id ?? r.data?.captura?.id;
   check('la segunda cuenta registra una captura', r.status === 200 || r.status === 201, `captura ${capId}`);
   r = await b('POST', '/cuenta/baja', { password: pass, confirmacion: 'eliminar' });

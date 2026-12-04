@@ -1,6 +1,7 @@
 import { Icon, Link, Spinner } from '../atoms';
 import { Alert, Callout, CombinedResult, EmptyState } from '../molecules';
 import { healthClass, knowledgeClass } from '../../lib/diagnosis.js';
+import { AnalysisDetails, useExpertView } from './AnalysisDetails.jsx';
 import { DiagnosisResult } from './DiagnosisResult.jsx';
 import { KnowledgeLinks } from './KnowledgeLinks.jsx';
 import { ProductAdvice } from './ProductAdvice.jsx';
@@ -8,6 +9,8 @@ import './DiagnosisPanel.css';
 
 /** Recuadro de resultado: estado vacío, cargando, aviso, un resultado o la comparación de ambos modelos. */
 export function DiagnosisPanel({ status, error, response, photo, descriptions }) {
+  // Hook antes de los retornos tempranos.
+  const expert = useExpertView();
   if (status === 'loading') {
     return (
       <div className="dx-panel dx-panel--center">
@@ -32,7 +35,7 @@ export function DiagnosisPanel({ status, error, response, photo, descriptions })
     return (
       <div className="dx-panel">
         <EmptyState icon="scan" title="El resultado aparecerá aquí">
-          Toma o sube una foto del fruto, elige el modelo y pulsa «Analizar fruto».
+          Toma o sube una foto del fruto y pulsa «Analizar fruto».
         </EmptyState>
       </div>
     );
@@ -58,13 +61,15 @@ export function DiagnosisPanel({ status, error, response, photo, descriptions })
           </span>
         </Callout>
       )}
-      <div className={response.compared ? 'dx-panel__compare' : undefined}>
-        {results.map((r) => (
-          <div key={r.model} className={response.compared ? 'dx-panel__col' : undefined}>
-            <DiagnosisResult result={r} photo={photo} descriptions={descriptions} compact={response.compared} />
-          </div>
-        ))}
-      </div>
+      <AnalysisDetails collapsed={Boolean(combined) && !expert}>
+        <div className={response.compared ? 'dx-panel__compare' : undefined}>
+          {results.map((r) => (
+            <div key={r.model} className={response.compared ? 'dx-panel__col' : undefined}>
+              <DiagnosisResult result={r} photo={photo} descriptions={descriptions} compact={response.compared} />
+            </div>
+          ))}
+        </div>
+      </AnalysisDetails>
       <ProductAdvice clase={kbClass} />
       <KnowledgeLinks clase={kbClass} />
       <p className="dx-panel__note">

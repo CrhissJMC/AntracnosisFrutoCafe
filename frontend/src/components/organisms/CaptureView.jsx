@@ -7,6 +7,7 @@ import { KnowledgeLinks } from './KnowledgeLinks.jsx';
 import { ProductAdvice } from './ProductAdvice.jsx';
 import { CaptureClimate } from './ClimateRisk.jsx';
 import { SiteConditionsSummary } from './SiteConditions.jsx';
+import { AnalysisDetails, useExpertView } from './AnalysisDetails.jsx';
 import { formatDateTime } from '../../lib/format.js';
 import { captureImageUrl, classTone, MODEL_NAMES, validationLabel, validatorLabel } from '../../lib/modulo.js';
 import './CaptureView.css';
@@ -16,6 +17,7 @@ const pct = (p) => `${Math.round(Number(p) * 100)} %`;
 /** Encabezado, foto, Grad-CAM y resultado de cada modelo de una captura guardada (validación e historial). */
 export function CaptureView({ capture }) {
   const [gradcam, setGradcam] = useState({});
+  const expert = useExpertView();
   const current = capture.historial[0];
   // Fichas y productos: según la validación vigente; si no la hay, según el modelo.
   // Al comparar ambos modelos, vale el resultado combinado (promedio) mientras no haya validación.
@@ -70,6 +72,7 @@ export function CaptureView({ capture }) {
         />
       )}
 
+      <AnalysisDetails collapsed={Boolean(capture.resultado_combinado) && !expert}>
       <div className="cap-view__models">
         {capture.diagnosticos.map((d) => (
           <div key={d.id} className="cap-view__model">
@@ -93,6 +96,7 @@ export function CaptureView({ capture }) {
           </div>
         ))}
       </div>
+      </AnalysisDetails>
 
       <SiteConditionsSummary capture={capture} />
       <CaptureClimate clima={capture.clima} />

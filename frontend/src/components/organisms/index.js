@@ -38,3 +38,5 @@ export { Legend, monthLabel, PercentLine, SegmentedBar, StackedColumns, StatTile
 export { ClimateRisk, CaptureClimate } from './ClimateRisk.jsx';
 export { ShowcaseCard, ShowcaseSection } from './Showcase.jsx';
 export { WeatherPanel } from './WeatherPanel.jsx';
+export { ModesCard, MODE_OPTIONS } from './ModesCard.jsx';
+export { AnalysisDetails, useExpertView } from './AnalysisDetails.jsx';
