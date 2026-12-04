@@ -21,3 +21,26 @@
   /* Banda del diagnóstico: menos relleno para que quepa en pantallas de 768 px */
   .home-screen .dx-band__inner { width: 100%; padding-block: var(--space-10); }
 }
+
+/* Síntomas y ciclo: un bloque con la foto del cafetal desenfocada y un velo claro (también en el celular) */
+.home-screen--photo { position: relative; isolation: isolate; overflow: hidden; background: #2f2a26; }
+.home-screen__photo {
+  position: absolute; inset: -30px; z-index: -2;
+  background-size: cover; background-position: center;
+  filter: blur(7px) saturate(1.05); transform: scale(1.04);
+}
+.home-screen__veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(247, 243, 234, 0.84), rgba(247, 243, 234, 0.76)); }
+.home-screen--photo .section { background: transparent; }
+.home-screen--photo .info-card { background: rgba(255, 255, 255, 0.92); }
+
+/* Manejo integrado: fondo café (no el gris oscuro del pie de página) */
+.home-screen--manejo .section--dark { background: radial-gradient(120% 90% at 20% 0%, #6b3a26 0%, #4a271b 55%, #3a1e15 100%); }
+.home-screen--manejo .list-column { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.16); }
+
+@media (min-width: 900px) and (min-height: 560px) {
+  /* Las dos secciones caben juntas en la ventana */
+  .home-screen__stack .section { padding-block: var(--space-8); }
+  .home-screen__stack .section__title { margin-bottom: var(--space-6); }
+  .home-screen__stack .section + .section { padding-top: var(--space-4); }
+  .home-screen--manejo .section { padding-block: var(--space-10); }
+}

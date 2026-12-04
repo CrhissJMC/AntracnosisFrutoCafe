@@ -17,12 +17,21 @@ export function HomePage() {
       <div className="home-screen">
         <WhatIsSection text={s.que_es} points={s.inicio_puntos} image={s.hero_image} />
       </div>
-      <SymptomsSection items={section('sintomas')} />
-      <CycleSection items={section('ciclo')} />
+      {/* Síntomas y ciclo: un solo bloque con la foto del cafetal desenfocada de fondo */}
+      <div className="home-screen home-screen--photo">
+        <div className="home-screen__photo" style={{ backgroundImage: "url(/img/encabezados/sintomas.jpg)" }} aria-hidden="true" />
+        <div className="home-screen__veil" aria-hidden="true" />
+        <div className="home-screen__stack">
+          <SymptomsSection items={section('sintomas')} />
+          <CycleSection items={section('ciclo')} />
+        </div>
+      </div>
       <div className="home-screen">
         <DiagnosisBand />
       </div>
-      <ManagementSection items={section('manejo')} />
+      <div className="home-screen home-screen--manejo">
+        <ManagementSection items={section('manejo')} />
+      </div>
     </MainLayout>
   );
 }
